@@ -287,10 +287,10 @@ html.skip-preloader #preloader {
 	   only: a descendant override would not reach --ip-bar-height, which
 	   .ip_mainpart and .ip_contact_dock also read. No em here – it would
 	   resolve against each consumer's font-size. */
-	--ip-menu-font-size: clamp(.9375rem, .75rem + .35vw, 1.0625rem);
+	--ip-menu-font-size: clamp(.75rem, .9375rem, 1.0625rem);
 	/* Sub-label is a rem knob (never em) so it stays a caption. The whole <a>
 	   scales – hover below active – so the sub grows with the lens. */
-	--ip-menu-sub-size: clamp(.52rem, 1.9vw, .68rem);
+	--ip-menu-sub-size: clamp(.52rem, .68rem, .75rem);
 	--ip-menu-active-scale: 1.5;
 	--ip-menu-hover-scale: 1.2;
 	--ip-bar-pad-block: 4px;
