@@ -570,7 +570,6 @@ html.skip-preloader #preloader {
 	   while the same gap sits unused on the right. Reserve the mark, then
 	   let space-between spend the spare width inside the row. */
 	.ip_header .menu ul {
-		justify-content: space-between;
 		padding-left: calc(var(--ip-logo-mark-size) + var(--ip-logo-menu-gap));
 		padding-right: var(--ip-menu-scale-bleed);
 	}
@@ -613,7 +612,6 @@ html.skip-preloader #preloader {
 	}
 
 	.ip_header .menu ul {
-		justify-content: space-between;
 		padding-left: calc(clamp(12px, 2vw, 32px) + var(--ip-menu-scale-bleed));
 		padding-right: var(--ip-menu-scale-bleed);
 	}
