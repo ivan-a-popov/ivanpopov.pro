@@ -137,7 +137,7 @@ code {
 	padding: 0.75rem 0 3rem;
 }
 
-/* Header with top service nav */
+/* Header: logo only, centered. A leftover nav (404) still sits to the right. */
 .landing-header {
 	display: flex;
 	flex-wrap: wrap;
@@ -147,6 +147,10 @@ code {
 	padding: 0.85rem 0 1rem;
 	border-bottom: 1px solid var(--rule-color);
 	margin-bottom: 1.75rem;
+}
+
+.landing-header:not(:has(nav)) {
+	justify-content: center;
 }
 
 .landing-header__brand {
