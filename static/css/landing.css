@@ -53,8 +53,8 @@ html {
 body {
 	margin: 0;
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-	font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
-	line-height: 1.65;
+	font-size: clamp(0.75rem, 0.75rem + 0.2vw, 1.0625rem);
+	line-height: 1.2;
 	font-weight: 450;
 	color: var(--text-sub);
 	overflow-wrap: break-word;
