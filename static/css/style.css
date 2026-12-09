@@ -284,11 +284,9 @@ html.skip-preloader #preloader {
 	   .ip_mainpart and .ip_contact_dock also read. No em here – it would
 	   resolve against each consumer's font-size. */
 	/* .68rem at the 640px column split, 1.1rem at the 1580px layout cap.
-	   The middle has to track the viewport; a fixed rem would ignore both ends.
-	   Phones replace this below 640px. */
+	   The middle has to track the viewport; phones replace this below 640px. */
 	--ip-menu-font-size: clamp(.68rem, 6.305px + 0.7149vw, 1.1rem);
-	/* Caption, never em (a descendant would resolve em against its own size).
-	   .52rem at 640px, .95rem at the layout cap. The link scale still magnifies it. */
+	/* .52rem at 640px, .95rem at the layout cap. The link scale still magnifies it. */
 	--ip-menu-sub-size: clamp(.52rem, 3.636px + 0.7319vw, .95rem);
 	--ip-menu-active-scale: 1.5;
 	--ip-menu-hover-scale: 1.2;
