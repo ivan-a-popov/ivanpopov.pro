@@ -128,12 +128,12 @@ svg {
 }
 
 h1 {
-	font-weight: 750;
+	font-weight: 700;
 	color: var(--text-main);
 }
 
 h2 {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* Desktop: native pointer replaced by the magic cursor. */
@@ -275,17 +275,14 @@ html.skip-preloader #preloader {
 	--ip-col-left: 36%;
 	--ip-col-right: 64%;
 	--ip-layout-max: 1580px;
-	--ip-footer-height: calc(13px + .5vw);
-	--ip-footer-font-size: calc(10px + .3vw);
+	--ip-footer-height: calc(12px + .5vw);
+	--ip-footer-font-size: calc(9px + .3vw);
 	/* Header sizing chain: bar height -> logo mark size. The bar must
 	   hold the magnified active item (word + sub-label) plus a little air, and
 	   never drop below a 42px touch row. Override these knobs on .ip_all_wrap
 	   only: a descendant override would not reach --ip-bar-height, which
 	   .ip_mainpart and .ip_contact_dock also read. No em here – it would
 	   resolve against each consumer's font-size. */
-	/* .875rem at the 640px column split, 1.1rem at the 1580px layout cap.
-	   The phone rule below caps at the same .875rem, so the size does not
-	   step down when the columns split. */
 	--ip-menu-font-size: clamp(.75rem, 9px + 0.383vw, 1rem);
 	--ip-menu-sub-size: clamp(.52rem, 3.636px + 0.7319vw, .95rem);
 	--ip-menu-active-scale: 1.2;
@@ -295,7 +292,7 @@ html.skip-preloader #preloader {
 	/* Wordmark sets in menu type so it does not compete with the nav; the
 	   mark carries the brand and scales with the bar. */
 	--ip-logo-mark-size: calc(var(--ip-bar-height) * .9);
-	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .8);
+	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .6);
 	--ip-logo-mark-gap: .25rem;
 	--ip-logo-padding-left: 0.2em;
 	--ip-logo-menu-gap: 4px;
@@ -639,8 +636,8 @@ html.skip-preloader #preloader {
 		--ip-menu-hover-scale: 1.2;
 		--ip-menu-active-scale: 1.5;
 		/* The >=640 rule keeps a small fraction of the bar. On a wide screen
-		   the mark grows with the viewport and stops at the 69px asset. */
-		--ip-logo-mark-size: clamp(42px, 4.8vw, 69px);
+		   the mark grows with the viewport and stops at the defined max size. */
+		--ip-logo-mark-size: clamp(42px, 4.8vw, 54px);
 		/* Bar follows the mark, otherwise the square is clipped at the top. */
 		--ip-bar-height: max(var(--ip-logo-mark-size), calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size) + var(--ip-menu-sub-size)) + var(--ip-bar-pad-block)));
 	}
@@ -2463,9 +2460,9 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	background: none;
 	color: var(--text-main);
 	font: inherit;
-	font-size: 0.8125rem;
+	font-size: 0.8rem;
 	font-weight: 600;
-	line-height: 1.3;
+	line-height: 1.2;
 	text-decoration: underline;
 	text-decoration-color: var(--accent);
 	text-underline-offset: 3px;
