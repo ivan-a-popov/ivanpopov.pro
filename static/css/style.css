@@ -295,7 +295,7 @@ html.skip-preloader #preloader {
 	/* Wordmark sets in menu type so it does not compete with the nav; the
 	   mark carries the brand and scales with the bar. */
 	--ip-logo-mark-size: calc(var(--ip-bar-height) * .9);
-	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .5);
+	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .6);
 	--ip-logo-mark-gap: .25rem;
 	--ip-logo-padding-left: 0.2em;
 	--ip-logo-menu-gap: 4px;
