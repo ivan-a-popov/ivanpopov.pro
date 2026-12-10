@@ -287,12 +287,12 @@ html.skip-preloader #preloader {
 	--ip-menu-sub-size: clamp(.52rem, 3.636px + 0.7319vw, .95rem);
 	/* Slot under the idle word. Phones draw a larger caption than this slot. */
 	--ip-menu-sub-slot: var(--ip-menu-sub-size);
-	--ip-menu-active-scale: 1.4;
+	--ip-menu-active-scale: 1.3;
 	--ip-menu-hover-scale: 1.2;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
-	--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .3);
-	--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .2);
+	--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .25);
+	--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .15);
 	--ip-bar-pad-block: 1px;
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size) + var(--ip-menu-sub-size)) +  var(--ip-bar-pad-block)));
 	/* Wordmark sets in menu type so it does not compete with the nav; the
@@ -303,11 +303,7 @@ html.skip-preloader #preloader {
 	--ip-logo-padding-left: 0.2em;
 	--ip-logo-menu-gap: 4px;
 	--ip-menu-padding-right: clamp(9px, calc(8px + 0.4vw), 12px);
-	
-	/*	--ip-menu-link-padding: clamp(4px, 5vw, 8px);
- Room for active/hover scale (up to 1.5) + sub-labels wider than main word.*/
 }
-
 
 .ip_all_wrap,
 .ip_all_wrap * {
