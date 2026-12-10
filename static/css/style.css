@@ -947,7 +947,6 @@ html,
 }
 .ip_home_name{
 	font-size: clamp(24px, calc(20px + 2vw), 42px);
-	font-weight: 650;
 	text-transform: uppercase;
 	margin-bottom: var(--ip-home-name-gap);
 	color: var(--text-main);
@@ -960,9 +959,6 @@ html,
 	margin-bottom: var(--ip-home-rule-gap);
 }
 .ip_headline{
-	font-size: 1.375rem;
-	font-weight: 600;
-	line-height: 1.2;
 	color: var(--text-main);
 }
 .ip_headline_tagline{
