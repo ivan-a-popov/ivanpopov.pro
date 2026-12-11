@@ -420,7 +420,7 @@ html.skip-preloader #preloader {
 	position: relative;
 	display: inline-block;
 	line-height: 1;
-	font-weight: 500;
+	font-weight: 600;
 }
 
 .ip_header .menu ul li .ip_menu_sub {
@@ -2377,13 +2377,11 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	padding: 14px 6px;
 	text-align: center;
 	vertical-align: top;
-	font-weight: inherit;
 	border-bottom: 1px solid var(--card-border);
 	white-space: nowrap;
 }
 .ip_modalbox .price-popup__table thead th{
 	padding: 0 6px 8px;
-	color: var(--text-muted);
 	font-size: 0.75rem;
 	font-weight: 500;
 	line-height: 1.3;
