@@ -489,13 +489,20 @@ html.skip-preloader #preloader {
 }
 
 .ip_footer .copyhuy {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	color: var(--text-main);
-	text-align: center;
+}
+
+.ip_footer .copyhuy a {
+	display: flex;
+	align-items: center;
 }
 
 /* Filled mark from copyhuy.svg – 1em + currentColor keep it in step with footer type/theme. */
 .ip_footer .copyhuy__mark {
-	display: inline-block;
+	display: block;
 	width: 1em;
 	height: 1em;
 	margin-inline-end: 0.3em;

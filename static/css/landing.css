@@ -850,20 +850,24 @@ code {
 	height: 1.28em;
 }
 
-.landing-footer .copyhuy {
+.landing-footer .copyhuy,
+.landing-footer .copyhuy p {
+	display: flex;
+	align-items: center;
 	color: var(--text-main);
 }
 
 .landing-footer .copyhuy a {
+	display: flex;
+	align-items: center;
 	text-decoration: none;
 }
 
 .landing-footer .copyhuy__mark {
-	display: inline-block;
+	display: block;
 	width: 1.05em;
 	height: 1.05em;
 	margin-inline-end: 0.3em;
-	vertical-align: -0.15em;
 	fill: var(--text-main);
 }
 
