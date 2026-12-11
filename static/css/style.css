@@ -296,6 +296,7 @@ html.skip-preloader #preloader {
 .ip_all_wrap,
 .ip_all_wrap * {
 	box-sizing: border-box;
+	margin: 0;
 }
 
 .ip_header {
@@ -863,12 +864,12 @@ html[data-ip-section="testimonials"] #testimonials {
 }
 .ip_section .section_inner{
 	position: relative;
-	padding: clamp(24px, 2.5vw, 30px) clamp(20px, 2.8vw, 30px) 0;
+	padding: clamp(10px, 2.5vw, 30px) clamp(10px, 2.8vw, 30px) 0;
 }
 /* Phones/tablets: room below the last line for fixed swipe dots + home indicator. */
 @media (max-width: 1023px){
 	.ip_section .section_inner{
-		padding-bottom: 48px;
+		padding-bottom: 30px;
 	}
 }
 .ip_full_link{
@@ -1378,14 +1379,17 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	overflow: hidden;
 	margin-bottom: 0.6em;
 }
-/* span and h2 are interchangeable here: inline-block is what anchors the rule
-   below at the end of the text, and font-size/line-height undo the h1-h6 base. */
+/* span and h2 are interchangeable here: inline-block anchors the rule at the
+   end of the text. 1.5em is the user-agent h2 size, set explicitly so a span
+   (about) matches an h2 (whyme) instead of inheriting body text. */
 .ip_title > :is(span, h2){
 	display: inline-block;
 	position: relative;
 	color: var(--text-main);
 	text-transform: uppercase;
+	font-size: 1.5em;
 	font-weight: 600;
+	line-height: normal;
 	letter-spacing: 2px;
 }
 .ip_title > :is(span, h2):after{
@@ -1408,9 +1412,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	margin-left: 0;
 	margin-right: 10px;
 }
-.ip_info .wrapper {
-	margin-top: 0.55em;
-}
+
 .ip_info .left p,
 .ip_info .right p {
 	margin-bottom: 1.2em;
@@ -1428,10 +1430,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	color: var(--text-main);
 	font-weight: 600;
 }
-.ip_info > .wrapper + .ip_title,
-.ip_info > .ip_teaser + .ip_title{
-	margin-top: clamp(1.75rem, 3vw, 2.5rem);
-}
+
 .ip_section p a,
 .ip_section .testimonial-author .info a,
 .ip_modalbox p a {
@@ -1462,9 +1461,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_teaser + .ip_teaser{
 	margin-top: clamp(1.75rem, 3.4vw, 2.75rem);
 }
-.ip_teaser .wrapper{
-	margin-top: 0.2em;
-}
+
 /* TEASERS (about / whyme). Fold height is CSS only – no JS measuring:
 
    .ip_fold          one-track grid: 0fr folded, 1fr once the teaser .is-open.
@@ -1487,14 +1484,13 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	.ip_info .wrapper {
 		display: flex;
 		justify-content: space-between;
-		gap: clamp(28px, 4vw, 56px);
-	}
+		gap: clamp(20px, 1vw, 30px);
 
-	.ip_info .left,
-	.ip_info .right {
-		width: auto;
-		flex: 1 1 0;
-		min-width: 0;
+		> .left,
+		> .right {
+			flex: 1 1 0;
+			min-width: 0;
+		}
 	}
 
 	.ip_info .left {
