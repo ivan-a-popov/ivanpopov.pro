@@ -1821,7 +1821,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 /* TESTIMONIALS – stacked list on every viewport (same as the phone layout). */
 .testimonials .list ul{
-	margin: 10px;
+	padding-inline-start: 0px;
 	list-style-type: none;
 }
 .testimonials .list ul li{
@@ -1835,7 +1835,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	position: relative;
 	border: 2px solid var(--quote-border);
 	padding: 20px;
-	margin-bottom: 30px;
+	margin: 0 20px 30px;
 }
 .testimonials .testimonial-quote:before{
 	position: absolute;
@@ -1846,7 +1846,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	left: 50px;
 	border: solid transparent;
 	border-top-color: var(--quote-border);
-	border-width: 0 18px 0 0;
+	border-width: 0;
 }
 .testimonials .testimonial-quote:after{
 	position: absolute;
@@ -1857,7 +1857,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	width: 0;
 	border: solid transparent;
 	border-top-color: var(--quote-fill);
-	border-width: 0 13px 0 0;
+	border-width: 0;
 	margin-left: 2px;
 }
 .testimonials .testimonial-quote i{
@@ -1913,6 +1913,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 /*	SERVICES */
 .ip_service .service_list ul{
+	padding-inline-start: 0;
 	list-style-type: none;
 	display: flex;
 	flex-wrap: wrap;
