@@ -263,7 +263,7 @@ html.skip-preloader #preloader {
 	--ip-col-left: 36%;
 	--ip-col-right: 64%;
 	--ip-layout-max: 1580px;
-	--ip-footer-font-size: 0.4rem;
+	--ip-footer-font-size: 0.5rem;
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
 	/* Header sizing chain: bar height -> logo mark size. The bar must
 	   hold the magnified active item (word + sub-label) plus a little air, and
