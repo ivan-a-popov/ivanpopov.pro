@@ -107,17 +107,6 @@ body {
 	caret-color: transparent;
 }
 
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-li {
-	margin: 0;
-	padding: 0;
-}
-
 img {
 	vertical-align: middle;
 	max-width: 100%;
@@ -127,13 +116,12 @@ svg {
 	fill: currentcolor;
 }
 
-h1 {
-	font-weight: 700;
+h1,
+h2,
+h3 {
+	margin: 0;
+	padding: 0;
 	color: var(--text-main);
-}
-
-h2 {
-	font-weight: 600;
 }
 
 /* Desktop: native pointer replaced by the magic cursor. */
@@ -182,7 +170,7 @@ html.skip-preloader #preloader {
 }
 
 /* Preloader timing comes from the --preloader-*-ms variables in :root
-   (the same numbers as critical.js): half-grow → blink → full-grow → peel.
+   The same numbers as critical.js: half-grow → blink → full-grow → peel.
    The line box stays 25vh (overflow clips the dim sweep). Half-grow and
    full-grow are scaleY (not height) so the sweep stays composited and CLS
    stays zero. ::after is clipped here so it never paints at the viewport top. */
@@ -513,6 +501,7 @@ html.skip-preloader #preloader {
 	width: 1em;
 	height: 1em;
 	margin-inline-end: 0.2em;
+	margin-left: 1em;
 	fill: var(--text-main);
 }
 
