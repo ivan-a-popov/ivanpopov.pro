@@ -1513,13 +1513,12 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_info .left p,
 .ip_info .right p {
-	margin-bottom: 1.2em;
+	margin: 1em 0.54em;
 	letter-spacing: 0.012em;
 	text-align: justify;
 	hyphens: auto;
 }
 
-.ip_info .left p:last-child,
 .ip_info .right p:last-child {
 	margin-bottom: 20px;
 }
