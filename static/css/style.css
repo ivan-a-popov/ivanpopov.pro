@@ -418,7 +418,7 @@ html.skip-preloader #preloader {
 	position: relative;
 	display: inline-block;
 	line-height: 1;
-	font-weight: 600;
+	font-weight: 700;
 }
 
 .ip_header .menu ul li .ip_menu_sub {
@@ -1486,10 +1486,10 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	position: relative;
 	color: var(--text-main);
 	text-transform: uppercase;
-	font-size: 1.3em;
+	font-size: 1.2em;
 	font-weight: 600;
 	line-height: normal;
-	letter-spacing: 2px;
+	letter-spacing: 0px;
 }
 
 .ip_title> :is(span, h2):after {
@@ -1512,7 +1512,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	left: auto;
 	right: 100%;
 	margin-left: 0;
-	margin-right: 10px;
+	margin: 10px;
 }
 
 .ip_info .left p,
@@ -1523,7 +1523,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_info .left p:last-child,
 .ip_info .right p:last-child {
-	margin-bottom: 0;
+	margin-bottom: 20px;
 }
 
 /* Long-read scan accents: same voice as headings, not extra "importance".
@@ -1842,10 +1842,10 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	z-index: 6;
 	left: 50%;
 	transform: translateX(-50%);
-	font-size: 11px;
+	font-size: 10px;
 	font-weight: 400;
 	letter-spacing: 0.03em;
-	line-height: 1.2;
+	line-height: 1.3;
 	color: var(--text-muted);
 	white-space: nowrap;
 	pointer-events: none;
@@ -2129,7 +2129,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	list-style-type: none;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 5px;
+	gap: 10px;
 }
 
 /* 1-up below 1024px, 2-up from there. Each li is a size container so the card
