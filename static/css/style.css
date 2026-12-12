@@ -287,16 +287,15 @@ html.skip-preloader #preloader {
 	   mark carries the brand and scales with the bar. */
 	--ip-logo-mark-size: calc(var(--ip-bar-height) * .9);
 	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .6);
-	--ip-logo-mark-gap: .25rem;
+	--ip-logo-mark-gap: .2rem;
 	--ip-logo-padding-left: 0.2em;
 	--ip-logo-menu-gap: 4px;
-	--ip-menu-padding-right: clamp(9px, calc(8px + 0.4vw), 12px);
+	--ip-menu-padding-right: clamp(9px, calc(9px + 0.4vw), 12px);
 }
 
 .ip_all_wrap,
 .ip_all_wrap * {
 	box-sizing: border-box;
-	margin: 0;
 }
 
 .ip_header {
@@ -332,7 +331,6 @@ html.skip-preloader #preloader {
 	   otherwise split it mid-word in the narrow 36% column (iPad portrait). */
 	white-space: nowrap;
 	display: inline-flex;
-	align-items: center;
 	gap: var(--ip-logo-mark-gap);
 	height: 100%;
 	position: relative;
@@ -507,7 +505,6 @@ html.skip-preloader #preloader {
 	width: 1em;
 	height: 1em;
 	margin-inline-end: 0.3em;
-	margin-left: 1em;
 	fill: var(--text-main);
 }
 
@@ -522,16 +519,16 @@ html.skip-preloader #preloader {
 		--ip-col-right: 100%;
 		/* Meets the base .875rem at 640px. A 1rem cap stayed flat at 16px
 		   from ~444px, then the base curve started again at .68rem. */
-		--ip-menu-font-size: clamp(.6rem, 3.6vw, .875rem);
-		--ip-menu-sub-size: calc(var(--ip-menu-font-size) * .74);
+		--ip-menu-font-size: clamp(.5rem, 3.5vw, .7rem);
+		--ip-menu-sub-size: calc(var(--ip-menu-font-size) * .7);
 		--ip-menu-sub-slot: clamp(.54rem, 3.636px + 0.7319vw, .95rem);
-		--ip-menu-active-scale: 1.25;
+		--ip-menu-active-scale: 1.2;
 		--ip-menu-hover-scale: 1.1;
 		/* 1.2× barely moves the top. A longer lift shifts the line up and
 		   keeps the caption off the bottom edge of the bar. */
-		--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .36);
+		--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .3);
 		--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .18);
-		--ip-logo-mark-size: calc(var(--ip-bar-height) * .9);
+		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
 	}
 
 	.ip_header {
@@ -541,6 +538,7 @@ html.skip-preloader #preloader {
 
 	.ip_footer {
 		justify-content: center;
+		margin-left: 0;
 	}
 
 	/* Tag sits flush in the viewport corner; same neutral square in both themes. */
@@ -549,7 +547,6 @@ html.skip-preloader #preloader {
 		top: 0;
 		left: 0;
 		z-index: 11;
-		height: auto;
 	}
 
 	/* Mark is out of flow, so a shared end-gap parks the first item on it
@@ -864,7 +861,7 @@ html[data-ip-section="testimonials"] #testimonials {
 }
 .ip_section .section_inner{
 	position: relative;
-	padding: clamp(10px, 2.5vw, 30px) clamp(10px, 2.8vw, 30px) 0;
+	padding: clamp(10px, 2.5vw, 30px) clamp(10px, 2.8vw, 30px) 0 0;
 }
 /* Phones/tablets: room below the last line for fixed swipe dots + home indicator. */
 @media (max-width: 1023px){
@@ -936,7 +933,7 @@ html,
 .ip_home_name{
 	font-size: clamp(24px, calc(20px + 2vw), 42px);
 	text-transform: uppercase;
-	margin-bottom: var(--ip-home-name-gap);
+	margin: var(--ip-home-name-gap) 0;
 }
 .ip_home_rule{
 	display: inline-block;
