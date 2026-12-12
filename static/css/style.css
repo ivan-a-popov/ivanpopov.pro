@@ -1683,8 +1683,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 		transform: none;
 	}
 }
-/* "Открыть описание" – hover/focus with a pointer, always visible on touch.
-   The overlay link stays the hit target. */
+/* "Открыть описание" on hover/focus with a pointer. Touch uses a corner icon
+   below. The overlay link stays the hit target. */
 .partner-card::after,
 .ip_service .service-card .service-card__summary::after{
 	content: "Открыть описание";
@@ -1728,36 +1728,44 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	}
 }
 @media (hover: none){
-	.partner-card::after{
-		opacity: 1;
-	}
-	/* Service cards: a corner glyph instead of the always-on caption.
-	   The whole card stays the hit target. */
+	/* Corner glyph instead of the always-on caption. The card stays the hit target. */
 	.ip_service .service-card .service-card__summary::after{
 		content: none;
 	}
+	.partner-card::after,
 	.ip_service .service-card::after{
 		content: "";
 		position: absolute;
 		z-index: 6;
-		right: 12px;
-		bottom: 12px;
-		width: 22px;
-		height: 22px;
-		background-color: var(--text-muted);
+		top: auto;
+		left: auto;
+		right: 8px;
+		bottom: 8px;
+		transform: none;
+		width: 18px;
+		height: 18px;
+		padding: 0;
+		background: var(--text-muted);
+		opacity: 1;
 		pointer-events: none;
 		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M419-80q-28 0-52.5-12T325-126L107-403l19-20q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v472l-97-60 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H461v-80h219q50 0 85 35t35 85v160q0 66-47 113T640-80H419ZM167-620q-13-22-20-47.5t-7-52.5q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52.5T513-620l-69-40q8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5l-69 40Zm335 280Z'/%3E%3C/svg%3E");
 		mask-repeat: no-repeat;
 		mask-position: center;
 		mask-size: contain;
 	}
+	.ip_service .service-card::after{
+		right: 12px;
+		bottom: 12px;
+		width: 22px;
+		height: 22px;
+	}
 	.ip_service .service-card:hover::after{
 		background-color: var(--card-hover-summary);
 	}
-}
-@media (hover: none) and (width < 640px){
+	/* Logos stay clear of the corner glyph. */
 	.partner-card{
-		min-height: 92px;
+		padding-right: 30px;
+		padding-bottom: 26px;
 	}
 }
 .partner_hidden_details{
