@@ -1513,7 +1513,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_info .left p,
 .ip_info .right p {
-	margin: 1em 0.54em;
+	margin: .5em 0.54em;
 	letter-spacing: 0.012em;
 	text-align: justify;
 	hyphens: auto;
@@ -1543,6 +1543,11 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	font-weight: 500;
 	transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
+
+.testimonial-author {
+	margin: 20px 30px;
+}
+
 
 .ip_section p a:hover,
 .ip_section .testimonial-author .info a:hover,
