@@ -504,6 +504,7 @@ html.skip-preloader #preloader {
 	width: 1em;
 	height: 1em;
 	margin-inline-end: 0.3em;
+	margin-left: 0.5rem;
 	fill: var(--text-main);
 }
 
@@ -530,16 +531,18 @@ html.skip-preloader #preloader {
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
 	}
 
+
+	.ip_footer {
+		justify-content: center;
+	}
+	.ip_footer .copyhuy__mark {
+		margin-left: 0;
+	}
+
 	.ip_header {
 		display: flex;
 		width: 100%;
 	}
-
-	.ip_footer {
-		justify-content: center;
-		margin-left: 0;
-	}
-
 	/* Tag sits flush in the viewport corner; same neutral square in both themes. */
 	.ip_header .logo {
 		position: absolute;
@@ -772,7 +775,7 @@ html.skip-preloader #preloader {
    Lighthouse counts that as CLS. */
 .ip_mainpart {
 	position: absolute;
-	inset: var(--ip-bar-height) 0 var(--ip-footer-height) .5em;
+	inset: var(--ip-bar-height) 0 var(--ip-footer-height) 0.5em;
 	overflow: hidden;
 	visibility: visible;
 }
@@ -891,14 +894,7 @@ html[data-ip-section="testimonials"] #testimonials {
 
 .ip_section .section_inner {
 	position: relative;
-	padding: clamp(10px, 2.5vw, 30px) clamp(10px, 2.8vw, 30px) 0 0;
-}
-
-/* Phones/tablets: room below the last line for fixed swipe dots + home indicator. */
-@media (max-width: 1023px) {
-	.ip_section .section_inner {
-		padding-bottom: 30px;
-	}
+	padding: 0 10px 20px;
 }
 
 .ip_full_link {
@@ -933,6 +929,9 @@ html,
 @media (min-width: 1024px) {
 	.ip_section {
 		scroll-behavior: smooth;
+	}
+	.ip_section .section_inner {
+		padding: 0 20px 20px;
 	}
 }
 
@@ -1487,7 +1486,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	position: relative;
 	color: var(--text-main);
 	text-transform: uppercase;
-	font-size: 1.5em;
+	font-size: 1.3em;
 	font-weight: 600;
 	line-height: normal;
 	letter-spacing: 2px;
@@ -2650,7 +2649,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox .price-popup__amount {
 	color: var(--text-main);
-	font-weight: 700;
+	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
@@ -2667,7 +2666,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox .price-popup__table th,
 .ip_modalbox .price-popup__table td {
-	padding: 14px 6px;
+	padding: 14px 5px;
 	text-align: center;
 	vertical-align: top;
 	border-bottom: 1px solid var(--card-border);
@@ -2677,14 +2676,14 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .price-popup__table thead th {
 	padding: 0 6px 8px;
 	font-size: 0.75rem;
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 1.3;
 	letter-spacing: 0.01em;
 }
 
 .ip_modalbox .price-popup__table tbody th {
 	color: var(--text-main);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .ip_modalbox .price-popup__table td:nth-child(2) {
@@ -2700,7 +2699,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .price-popup__saving {
 	color: var(--price-saving);
 	font-size: 0.8125rem;
-	font-weight: 650;
+	font-weight: 500;
 	line-height: 1.3;
 	font-variant-numeric: tabular-nums;
 }
@@ -2792,7 +2791,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 	.ip_modalbox.ip_modalbox--qr .description_wrap,
 	.ip_modalbox.ip_modalbox--price .description_wrap {
-		padding: 16px 18px 18px;
+		padding: 16px 5px;
 	}
 
 	.ip_modalbox .service_popup_informations .service-popup__title h3 .ip_modalbox .partner-popup__title h3,
