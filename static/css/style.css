@@ -249,7 +249,7 @@ html.skip-preloader #preloader {
 	height: 100vh;
 	height: 100dvh;
 	max-width: var(--ip-layout-max);
-	font-weight: 450;
+	font-weight: 500;
 	/* Desktop-first column split so the LCP portrait has a real box without
 	   waiting on a min-width query (Lantern's pessimistic graph ignores those).
 	   Phones override to 0/100 below 640px. Use width < 640 / width >= 640
@@ -2079,7 +2079,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	top: auto;
 	left: auto;
 	right: 50px;
-	bottom: -29px;
+	bottom: -28px;
 }
 
 .testimonials .testimonial-author {
