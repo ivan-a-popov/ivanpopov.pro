@@ -319,6 +319,20 @@ code {
 	color: var(--text-main);
 }
 
+.landing-hero__lead,
+.landing-section > p:not(.landing-hero__action),
+.landing-section > .landing-list li,
+.landing-card p,
+.landing-highlight,
+.landing-steps li,
+.landing-package__note,
+.landing-quote,
+.landing-alert,
+.landing-author-card__body p {
+	text-align: justify;
+	hyphens: auto;
+}
+
 .landing-hero__action {
 	display: flex;
 	flex-wrap: wrap;
@@ -654,6 +668,8 @@ code {
 	padding: 24px 28px;
 	border: 2px solid var(--quote-border);
 	background: transparent;
+	text-align: justify;
+	hyphens: auto;
 }
 
 .landing-quote::before {

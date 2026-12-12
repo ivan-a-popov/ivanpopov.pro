@@ -1515,6 +1515,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_info .right p {
 	margin-bottom: 1.2em;
 	letter-spacing: 0.012em;
+	text-align: justify;
+	hyphens: auto;
 }
 
 .ip_info .left p:last-child,
@@ -2031,6 +2033,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	border: 2px solid var(--quote-border);
 	padding: 10px;
 	text-align: justify;
+	hyphens: auto;
 	margin: 0;
 }
 
@@ -2359,7 +2362,15 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	padding-top: 20px;
 }
 
-.ip_modalbox .service_popup_informations .descriptions p {
+.ip_modalbox .service_popup_informations .descriptions p:not(.service-popup__more):not(.partner-popup__cta):not(.price-popup__rate):not(.qr-popup__hint) {
+	margin-bottom: 1.2em;
+	margin-right: 10px;
+	letter-spacing: 0.012em;
+	text-align: justify;
+	hyphens: auto;
+}
+
+.ip_modalbox .service_popup_informations .descriptions :is(.service-popup__more, .partner-popup__cta, .price-popup__rate, .qr-popup__hint) {
 	margin-bottom: 1.2em;
 	margin-right: 10px;
 	letter-spacing: 0.012em;
