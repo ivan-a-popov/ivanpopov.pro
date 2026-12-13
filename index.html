@@ -2827,6 +2827,8 @@
 	<!-- INLINE:static/js/critical.js -->
 	<script>"use strict"; (function () { var GROW_HALF_MS = 500; var BLINK_MS = 500; var GROW_FULL_MS = 500; var PEEL_MS = 500; var SEQUENCE_MS = GROW_HALF_MS + BLINK_MS; var DISMISS_MS = GROW_FULL_MS + PEEL_MS; var FALLBACK_MS = SEQUENCE_MS + DISMISS_MS; var SECTION_IDS = { home: 1, about: 1, service: 1, whyme: 1, testimonials: 1 }; function landingHash() { var hash = location.hash; if (!hash || hash === '#') { return '#home'; } var id = hash.charAt(0) === '#' ? hash.slice(1) : hash; if (!SECTION_IDS[id]) { return '#home'; } return '#' + id; } function prefersReducedMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } var SKIP_PLAY = prefersReducedMotion() || landingHash() !== '#home'; if (SKIP_PLAY) { document.documentElement.classList.add('skip-preloader'); } else { document.documentElement.classList.remove('skip-preloader'); } var land = landingHash(); if (land !== '#home') { document.documentElement.setAttribute('data-ip-section', land.slice(1)); } function dismiss(preloader) { preloader.classList.add('preloaded'); setTimeout(function () { if (preloader.parentNode) { preloader.remove(); } }, DISMISS_MS); } function whenHeroReady() { var imgs = [].slice.call(document.querySelectorAll('#author_photo_img, #home .ip_home_photo img')); return Promise.all(imgs.map(function (img) { return new Promise(function (resolve) { if (img.complete) { resolve(); return; } img.addEventListener('load', resolve, { once: true }); img.addEventListener('error', resolve, { once: true }); }); })); } function whenLineSequenceReady() { return new Promise(function (resolve) { var line = document.querySelector('#preloader .loader_line'); if (!line) { resolve(); return; } var settled = false; function finish() { if (settled) { return; } settled = true; resolve(); } line.addEventListener('animationend', function (e) { if (e.animationName === 'lineround') { finish(); } }); setTimeout(finish, SEQUENCE_MS); }); } function start() { var preloader = document.getElementById('preloader'); if (!preloader) { return; } if (SKIP_PLAY) { if (preloader.parentNode) { preloader.remove(); } return; } var done = false; function finish() { if (done) { return; } done = true; dismiss(preloader); } var fallback = setTimeout(finish, FALLBACK_MS); Promise.all([whenHeroReady(), whenLineSequenceReady()]).then(function () { clearTimeout(fallback); requestAnimationFrame(finish); }); } if (document.readyState !== 'loading') { start(); } else { document.addEventListener('DOMContentLoaded', start); } })();</script>
 	<!-- /INLINE:static/js/critical.js -->
+	<!-- init.min.js is generated from init.js by minify.py -->
+	<script defer src="static/js/init.min.js?v=a5707865"></script>
 </head>
 
 <body>
@@ -4095,8 +4097,6 @@
 		<div class="mouse-cursor cursor-inner"></div>
 		<!-- /MAGIC CURSOR -->
 	</div>
-	<!-- init.min.js is generated from init.js by minify.py -->
-	<script src="static/js/init.min.js?v=a5707865"></script>
 </body>
 
 </html>
