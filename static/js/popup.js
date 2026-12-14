@@ -88,9 +88,6 @@ function ip_service_popup() {
 		if (!dock) {
 			return [];
 		}
-		if (dock.classList.contains('is-summon') && !dock.classList.contains('is-summon-in')) {
-			return [];
-		}
 		return ip_all('a[href], button:not([disabled])', dock).filter(function (el) {
 			if (el.closest('[inert]')) {
 				return false;
@@ -180,12 +177,8 @@ function ip_service_popup() {
 	function closePopupModal() {
 		clearPopupFocusTimer();
 		ip_section_focus_token++;
-		var wasPrice = modalBox.classList.contains('ip_modalbox--price');
 		unpinHomePopup();
 		modalBox.classList.remove('opened', 'ip_modalbox--partner', 'ip_modalbox--qr', 'ip_modalbox--price');
-		if (wasPrice) {
-			ip_contact_dock_dismiss_price();
-		}
 		modalBox.removeAttribute('role');
 		modalBox.removeAttribute('aria-modal');
 		modalBox.removeAttribute('aria-labelledby');
@@ -295,9 +288,6 @@ function ip_service_popup() {
 			if (home) {
 				pinHomePopup();
 				requestAnimationFrame(pinHomePopup);
-			}
-			if (price) {
-				ip_contact_dock_summon_price();
 			}
 			schedulePopupFocus();
 		});

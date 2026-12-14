@@ -1,9 +1,9 @@
 "use strict";
 
 // -------------  CONTACT DOCK (off-home envelope)  ---------------
-// Hidden on #home, where the contact icons sit in the copy – except while
-// the price popup covers that row. Section change: the dock dims while the
-// page rolls (is-transit) and settles when the new section lands. The strip
+// Hidden on #home, where the contact icons sit in the copy. Section change:
+// the dock dims while the page rolls (is-transit) and settles when the new
+// section lands. The strip
 // opens 500ms after a popup closes or a subsection collapses back to closed
 // – not when one subsection replaces another, and not when the reader
 // reaches the end of a section. Hover and a tap on the envelope open it the
@@ -25,76 +25,9 @@ var IP_DOCK_FADE_MS = 280;
 var IP_DOCK_HOLD_MS = 2500;
 var IP_DOCK_DEMO_DELAY_MS = 500;
 var ip_dock_demo_timer = null;
-// Price card is .3s delayed then moves for .3s, so it has landed at 600ms.
-// The envelope follows a little after that, then scales out on close.
-var IP_DOCK_PRICE_ARRIVE_MS = 760;
-var IP_DOCK_PRICE_EXIT_MS = 260;
-var ip_dock_summon_timer = null;
 
 function ip_contact_dock_el() {
 	return ip_one('.ip_contact_dock');
-}
-function ip_price_popup_open() {
-	return !!ip_one('.ip_modalbox.opened.ip_modalbox--price');
-}
-function ip_contact_dock_clear_summon() {
-	if (ip_dock_summon_timer) {
-		clearTimeout(ip_dock_summon_timer);
-		ip_dock_summon_timer = null;
-	}
-}
-function ip_contact_dock_end_summon(dock) {
-	if (!dock || !dock.classList.contains('is-summon')) {
-		return;
-	}
-	// is-concealed snaps the shell hidden with no transition. Flush that
-	// style before dropping the class: a pre-paint removal lets the bar's
-	// resting transition run from the tucked size back to full size, so the
-	// envelope flashes in again for a moment.
-	dock.classList.add('is-concealed');
-	dock.classList.remove('is-summon', 'is-summon-ready', 'is-summon-in');
-	void dock.offsetWidth;
-	dock.classList.remove('is-concealed');
-}
-// Hold the envelope at the corner until the price card has landed, then
-// grow it into place. Reduced motion skips the wait.
-function ip_contact_dock_summon_price() {
-	var dock = ip_contact_dock_el();
-	if (!dock) {
-		return;
-	}
-	ip_contact_dock_clear_summon();
-	dock.classList.remove('is-concealed', 'is-summon-in', 'is-summon-ready');
-	dock.classList.add('is-summon');
-	if (!ip_contact_dock_motion_ok()) {
-		dock.classList.add('is-summon-ready', 'is-summon-in');
-		return;
-	}
-	void dock.offsetWidth;
-	dock.classList.add('is-summon-ready');
-	ip_dock_summon_timer = setTimeout(function () {
-		ip_dock_summon_timer = null;
-		if (!ip_price_popup_open()) {
-			return;
-		}
-		dock.classList.add('is-summon-in');
-	}, IP_DOCK_PRICE_ARRIVE_MS);
-}
-function ip_contact_dock_dismiss_price() {
-	var dock = ip_contact_dock_el();
-	ip_contact_dock_clear_summon();
-	if (!dock || !dock.classList.contains('is-summon')) {
-		return;
-	}
-	if (!ip_contact_dock_motion_ok() || !dock.classList.contains('is-summon-in')) {
-		ip_contact_dock_end_summon(dock);
-		return;
-	}
-	dock.classList.remove('is-summon-in');
-	ip_dock_summon_timer = setTimeout(function () {
-		ip_dock_summon_timer = null;
-		ip_contact_dock_end_summon(dock);
-	}, IP_DOCK_PRICE_EXIT_MS);
 }
 function ip_contact_dock_unland() {
 	if (!ip_dock_land) {
@@ -199,14 +132,13 @@ function ip_contact_dock_set_open(open) {
 // demo: slower open (is-demo) used after a popup or subsection closes.
 function ip_contact_dock_reveal(demo) {
 	var dock = ip_contact_dock_el();
-	var priceHome = ip_price_popup_open();
-	if (!document.documentElement.classList.contains('ip-off-home') && !priceHome) {
+	if (!document.documentElement.classList.contains('ip-off-home')) {
 		return;
 	}
 	if (!dock || dock.classList.contains('is-open') || dock.classList.contains('is-transit')) {
 		return;
 	}
-	if (ip_one('.ip_modalbox.opened') && !priceHome) {
+	if (ip_one('.ip_modalbox.opened')) {
 		return;
 	}
 	if (!ip_contact_dock_motion_ok()) {
@@ -252,8 +184,6 @@ function ip_contact_dock_on_section(href) {
 	var offHome = href !== '#home';
 	document.documentElement.classList.toggle('ip-off-home', offHome);
 	ip_contact_dock_cancel_demo();
-	ip_contact_dock_clear_summon();
-	ip_contact_dock_end_summon(ip_contact_dock_el());
 	ip_contact_dock_unland();
 	ip_contact_dock_set_open(false);
 	if (!offHome) {
