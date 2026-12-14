@@ -2241,6 +2241,9 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	z-index: 1;
 	opacity: 0;
 	visibility: hidden;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
 	/* Delayed so the backdrop fades in first (and out last on close). */
 	transition: opacity .3s ease .3s, transform .3s ease .3s, visibility 0s linear .6s;
 }
@@ -2256,6 +2259,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	position: relative;
 	display: flex;
 	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 	overflow: hidden;
 }
 
@@ -2354,6 +2359,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;
+	overscroll-behavior: contain;
 	padding-top: 20px;
 }
 
@@ -2380,29 +2386,30 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	color: var(--text-muted);
 }
 
-/* Compact popups (partner, QR, price): height follows content; article scrolls when taller than the viewport. */
+/* Compact popups (partner, QR, price): height follows content. */
 .ip_modalbox.ip_modalbox--partner .box_inner,
 .ip_modalbox.ip_modalbox--qr .box_inner,
 .ip_modalbox.ip_modalbox--price .box_inner {
 	bottom: auto;
-	display: flex;
-	flex-direction: column;
 	height: fit-content;
-	overflow: hidden;
 }
 
-/* QR and price are centered on the home copy block and at least as large as that block. */
+/* QR and price are centered on the home copy block. Price keeps the wide
+   frame (4 columns); QR shrinks to the code. */
 .ip_modalbox.ip_modalbox--qr .box_inner,
 .ip_modalbox.ip_modalbox--price .box_inner {
-	width: max(var(--ip-pin-min-w, 0px), min(28.5rem, calc(100vw - 16px)));
 	top: var(--ip-pin-top, 50%);
 	left: var(--ip-pin-left, 50%);
 	transform: translate3d(-50%, -50%, 0);
 }
 
 .ip_modalbox.ip_modalbox--price .box_inner {
-	width: fit-content;
+	width: max(var(--ip-pin-min-w, 0px), min(28.5rem, calc(100vw - 16px)));
 	overflow: visible;
+}
+
+.ip_modalbox.ip_modalbox--qr .box_inner {
+	width: min(336px, calc(100vw - 16px));
 }
 
 .ip_modalbox.opened.ip_modalbox--qr .box_inner,
@@ -2512,19 +2519,31 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	border-color: var(--card-hover-bg);
 }
 
+/* Title and close sit in the padding around the code, not in their own row. */
 .ip_modalbox.ip_modalbox--qr .qr-popup {
-	padding: 4px 56px 14px 4px;
-	min-height: 52px;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: auto;
+	padding: 0 32px 0 2px;
+	min-height: 0;
 	box-sizing: border-box;
-	border-bottom: 1px solid var(--card-border);
+	border-bottom: none;
 	align-items: center;
+	z-index: 2;
 }
 
-/* Centered on the title, which sits 5px above the header's middle (4px top vs 14px bottom padding). */
 .ip_modalbox.ip_modalbox--qr .qr-popup .service-popup__close {
-	top: calc(50% - 5px);
-	padding: 0 4px;
-	transform: translateY(-50%);
+	top: 0;
+	right: 0;
+	padding: 0;
+	transform: none;
+}
+
+.ip_modalbox.ip_modalbox--qr .qr-popup .service-popup__close a {
+	width: 26px;
+	height: 26px;
 }
 
 /* No title row: the close sits just above the card's top-right corner, on the overlay. */
@@ -2561,20 +2580,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	background: rgba(0, 0, 0, .5);
 }
 
-.ip_modalbox.ip_modalbox--qr .description_wrap,
-.ip_modalbox.ip_modalbox--price .description_wrap {
-	height: 100%;
-	min-height: 0;
-}
-
 .ip_modalbox.ip_modalbox--price .description_wrap {
 	overflow: visible;
-}
-
-.ip_modalbox.ip_modalbox--qr .service_popup_informations,
-.ip_modalbox.ip_modalbox--price .service_popup_informations {
-	height: 100%;
-	min-height: 0;
 }
 
 .ip_modalbox.ip_modalbox--qr .service_popup_informations .descriptions {
@@ -2585,13 +2592,14 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	flex: 1 1 auto;
 	min-height: 0;
 	overflow: hidden;
-	padding: 16px;
+	padding: 0;
 }
 
 .ip_modalbox .qr-popup__code {
-	width: 280px;
+	width: 100%;
+	max-width: 280px;
 	height: auto;
-	margin: 4px 20px 0;
+	margin: 0;
 	background: #fff;
 	border-radius: 8px;
 }
@@ -2603,12 +2611,6 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	color: var(--text-muted);
 	font-size: 0.5rem;
 	line-height: 1.45;
-}
-
-.ip_modalbox
-.ip_modalbox--price .service_popup_informations .descriptions {
-	padding: 5px;
-	overscroll-behavior: contain;
 }
 
 .ip_modalbox.ip_modalbox--price .price-popup__section+.price-popup__section {
@@ -2767,15 +2769,19 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	line-height: 1.45;
 }
 
-.ip_modalbox.ip_modalbox--qr .description_wrap,
+.ip_modalbox.ip_modalbox--qr .description_wrap {
+	padding: 28px;
+}
+
 .ip_modalbox.ip_modalbox--price .description_wrap {
 	padding: 16px;
 }
 
-.ip_modalbox .service_popup_informations .service-popup__title h3 .ip_modalbox .partner-popup__title h3,
 .ip_modalbox .qr-popup__title h3,
 .ip_modalbox .price-popup__title h3 {
-	font-size: 1.375rem;
+	margin: 0;
+	font-size: 1.25rem;
+	line-height: 1;
 }
 
 .ip_modalbox .partner-popup__logo {
