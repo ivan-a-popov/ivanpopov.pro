@@ -3,7 +3,7 @@
 // INLINE markers) as a blocking <script> so skip-preloader is decided before
 // #preloader.
 // Dismisses the preloader once the line has blinked and the hero has decoded,
-// independent of init.js. Page CSS is already inlined in <head>.
+// independent of the later page scripts. Page CSS is already inlined in <head>.
 // .preloaded starts full-grow; the peel is delayed by that same duration.
 // A hard timeout guarantees the overlay never traps the user.
 //
@@ -29,7 +29,7 @@
 
 	// Keep in sync with html[data-ip-section=…] in style.css. Unknown or
 	// selector-like hashes must not set the attr: html[data-ip-section] hides
-	// #home, and a throw in init.js would leave a blank first paint.
+	// #home, and a throw in a later page script would leave a blank first paint.
 	var SECTION_IDS = { home: 1, about: 1, service: 1, whyme: 1, testimonials: 1 };
 	function landingHash(){
 		var hash = location.hash;
@@ -49,7 +49,7 @@
 	}
 	// First-paint stand-in for :target. :target stays stuck on the original
 	// fragment after history.pushState, which blocked rollIn/rollOut on the
-	// landing section for the rest of the session. init.js clears this.
+	// landing section for the rest of the session. sections.js clears this.
 	var land = landingHash();
 	if(land !== '#home'){
 		document.documentElement.setAttribute('data-ip-section', land.slice(1));
