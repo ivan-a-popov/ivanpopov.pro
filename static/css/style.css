@@ -2409,7 +2409,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 }
 
 .ip_modalbox.ip_modalbox--qr .box_inner {
-	width: min(336px, calc(100vw - 16px));
+	width: min(376px, calc(100vw - 16px));
 }
 
 .ip_modalbox.opened.ip_modalbox--qr .box_inner,
@@ -2526,7 +2526,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	left: 0;
 	right: 0;
 	width: auto;
-	padding: 0 32px 0 2px;
+	height: 48px;
+	padding: 0 44px 0 14px;
 	min-height: 0;
 	box-sizing: border-box;
 	border-bottom: none;
@@ -2535,10 +2536,10 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 }
 
 .ip_modalbox.ip_modalbox--qr .qr-popup .service-popup__close {
-	top: 0;
-	right: 0;
+	top: 50%;
+	right: 11px;
 	padding: 0;
-	transform: none;
+	transform: translateY(-50%);
 }
 
 .ip_modalbox.ip_modalbox--qr .qr-popup .service-popup__close a {
@@ -2770,7 +2771,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 }
 
 .ip_modalbox.ip_modalbox--qr .description_wrap {
-	padding: 28px;
+	padding: 48px;
 }
 
 .ip_modalbox.ip_modalbox--price .description_wrap {
@@ -2781,7 +2782,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .price-popup__title h3 {
 	margin: 0;
 	font-size: 1.25rem;
-	line-height: 1;
+	line-height: 1.2;
 }
 
 .ip_modalbox .partner-popup__logo {
