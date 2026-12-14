@@ -7,10 +7,9 @@
 // .preloaded starts full-grow; the peel is delayed by that same duration.
 // A hard timeout guarantees the overlay never traps the user.
 //
-// The curtain plays only for humans landing on / or /#home. Deep links
-// (#testimonials, …) and prefers-reduced-motion skip it – same HTML, no
-// theatrical wait. html starts with skip-preloader (fail-closed); this
-// script removes it when the curtain should play.
+// The curtain plays only when landing on / or /#home. Deep links
+// (#about, …) and prefers-reduced-motion skip it. html starts with skip-preloader
+// (fail-closed); this script removes it when the curtain should play.
 (function(){
 	// Preloader timing matches :root --preloader-*-ms in style.css (unitless
 	// milliseconds). minify.py refuses to build if the two copies drift.
