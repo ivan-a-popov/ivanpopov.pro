@@ -2629,7 +2629,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox.ip_modalbox--price .service_popup_informations .descriptions {
 	flex: 1 1 auto;
-	padding-top: 2px;
+	padding: 5px 10px;
 	overscroll-behavior: contain;
 }
 
@@ -2679,10 +2679,15 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .price-popup__table th,
 .ip_modalbox .price-popup__table td {
 	padding: 14px 5px;
-	text-align: center;
+	text-align: left;
 	vertical-align: top;
 	border-bottom: 1px solid var(--card-border);
 	white-space: nowrap;
+}
+
+.ip_modalbox .price-popup__table th:last-child,
+.ip_modalbox .price-popup__table td:last-child {
+	text-align: center;
 }
 
 .ip_modalbox .price-popup__table thead th {
