@@ -9,14 +9,15 @@ tokens with spaces only when needed, and insert a semicolon where a
 newline in the source would have triggered ASI. No renaming.
 
 Run with no arguments from the site root (or any cwd – the script cds to
-its own directory). Edit the sources (style.css, landing.css, critical.js,
-init.js), not the *.min.* files. Stamps root index.html, 404.html, and
+its own directory). Edit the sources (style.css, landing.css, and every
+static/js/*.js), not the *.min.* files. Stamps root index.html, 404.html, and
 every */index.html landing. Understands both static/... and /static/... hrefs.
 
-style.css and critical.js are not written to *.min.* files: index.html embeds
-their minified text between <!-- INLINE:<path> --> and <!-- /INLINE:<path> -->
-markers (as <style> / <script>). Everything between the markers is replaced
-on every run; the markers themselves are the only thing to keep.
+style.css and every static/js/*.js source are not written to *.min.* files:
+index.html embeds their minified text between <!-- INLINE:<path> --> and
+<!-- /INLINE:<path> --> markers (as <style> / <script>). Everything between
+the markers is replaced on every run; the markers themselves are the only
+thing to keep. landing.css is still written to landing.min.css and linked.
 """
 from __future__ import annotations
 
@@ -471,12 +472,18 @@ def _stamp(html: str) -> str:
 _CSS_SOURCES = (
     Path("static/css/landing.css"),
 )
-_JS_SOURCES = (
-    Path("static/js/init.js"),
-)
 # Minified and embedded into index.html instead of being linked.
 _INLINE_CSS = (Path("static/css/style.css"),)
-_INLINE_JS = (Path("static/js/critical.js"),)
+
+
+def _inline_js_sources() -> tuple[Path, ...]:
+    """Every static/js/*.js source. Generated *.min.js files are not sources."""
+    return tuple(sorted(
+        p for p in Path("static/js").glob("*.js")
+        if p.is_file() and not p.name.endswith(".min.js")
+    ))
+
+
 _INLINE_RE = re.compile(
     r"([ \t]*)<!-- INLINE:(?P<name>[^\s>]+) -->.*?<!-- /INLINE:(?P=name) -->",
     re.S,
@@ -513,12 +520,6 @@ def _rewrite_min_refs(html: str) -> str:
         minrel = dest.as_posix()
         html = html.replace(f'href="{rel}"', f'href="{minrel}"')
         html = html.replace(f'href="/{rel}"', f'href="/{minrel}"')
-    for src in _JS_SOURCES:
-        dest = _min_path(src)
-        rel = src.as_posix()
-        minrel = dest.as_posix()
-        html = html.replace(f'src="{rel}"', f'src="{minrel}"')
-        html = html.replace(f'src="/{rel}"', f'src="/{minrel}"')
     return html
 
 
@@ -550,13 +551,16 @@ def _check_preloader_timings() -> None:
 def build() -> None:
     _check_preloader_timings()
     html_paths = [_require(p) for p in _html_files()]
-    for src in (*_CSS_SOURCES, *_JS_SOURCES, *_INLINE_CSS, *_INLINE_JS):
+    inline_js = _inline_js_sources()
+    if not inline_js:
+        raise SystemExit("error: no static/js/*.js sources")
+    for src in (*_CSS_SOURCES, *_INLINE_CSS, *inline_js):
         _require(src)
 
     inline: dict[str, tuple[Path, str]] = {}
     for src in _INLINE_CSS:
         inline[src.as_posix()] = (src, minify_css(src.read_text(encoding="utf-8")))
-    for src in _INLINE_JS:
+    for src in inline_js:
         inline[src.as_posix()] = (src, minify_js_checked(src))
     for name, (_, mini) in inline.items():
         print(f"minified {name} ({len(mini)} bytes, inlined)")
@@ -564,10 +568,6 @@ def build() -> None:
     for src in _CSS_SOURCES:
         dest = _min_path(src)
         dest.write_text(minify_css(src.read_text(encoding="utf-8")) + "\n", encoding="utf-8")
-        print(f"wrote {dest} ({dest.stat().st_size} bytes)")
-    for src in _JS_SOURCES:
-        dest = _min_path(src)
-        dest.write_text(minify_js_checked(src) + "\n", encoding="utf-8")
         print(f"wrote {dest} ({dest.stat().st_size} bytes)")
 
     for html_path in html_paths:
