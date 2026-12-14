@@ -2279,6 +2279,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .service_popup_informations .service-popup {
 	flex-shrink: 0;
 	width: 54vw;
+	min-width: min(280px, calc(100vw - 16px));
 	position: relative;
 }
 
