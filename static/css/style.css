@@ -106,10 +106,10 @@ body {
 	caret-color: transparent;
 }
 
-img {
+/* img {
 	vertical-align: middle;
 	max-width: 100%;
-}
+} */
 
 svg {
 	fill: currentcolor;
@@ -240,6 +240,7 @@ html.skip-preloader #preloader {
 /* /PRELOADER */
 /* LAYOUT SHELL – wrapper variables, fixed header and footer */
 .ip_all_wrap {
+	box-sizing: border-box;
 	position: relative;
 	width: 100%;
 	/* 100vh includes mobile browser chrome; 100dvh tracks the visible viewport. */
@@ -254,9 +255,9 @@ html.skip-preloader #preloader {
 	   Phones override to 0/100 below 640px. Use width < 640 / width >= 640
 	   (not max-width: 639 / min-width: 640): that pair misses fractional
 	   viewports, which Firefox reports at a “640px” window. */
-	--ip-col-left: 36%;
-	--ip-col-right: 64%;
-	--ip-layout-max: 1580px;
+	--ip-col-left: 33%;
+	--ip-col-right: 67%;
+	--ip-layout-max: 1590p;
 	--ip-footer-font-size: 0.5rem;
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
 	/* Header sizing chain: bar height -> logo mark size. The bar must
@@ -270,10 +271,10 @@ html.skip-preloader #preloader {
 	/* Slot under the idle word. Phones draw a larger caption than this slot. */
 	--ip-menu-sub-slot: var(--ip-menu-sub-size);
 	--ip-menu-active-scale: 1.3;
-	--ip-menu-hover-scale: 1.2;
+	--ip-menu-hover-scale: 1.15;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
-	--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .25);
+	--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .2);
 	--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .15);
 	--ip-bar-pad-block: 1px;
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size) + var(--ip-menu-sub-size)) + var(--ip-bar-pad-block)));
@@ -286,8 +287,6 @@ html.skip-preloader #preloader {
 	--ip-logo-menu-gap: 4px;
 	--ip-menu-padding-right: clamp(9px, calc(9px + 0.4vw), 12px);
 }
-
-.ip_all_wrap,
 .ip_all_wrap * {
 	box-sizing: border-box;
 }
@@ -428,7 +427,7 @@ html.skip-preloader #preloader {
 	pointer-events: none;
 	/* Starts under the displayed size and scales up from the seam, so the
 	   caption grows downward as the word lifts. */
-	--ip-menu-sub-grow: .78;
+	--ip-menu-sub-grow: .7;
 	transform: translateX(-50%) scale(var(--ip-menu-sub-grow));
 	transition: opacity .22s ease, transform .32s cubic-bezier(.33, 1, .68, 1);
 }
@@ -443,7 +442,7 @@ html.skip-preloader #preloader {
 }
 
 .ip_header .menu ul li.active .ip_menu_sub {
-	--ip-menu-sub-grow: 1;
+	--ip-menu-sub-grow: 1.15;
 	opacity: 1;
 }
 
@@ -461,7 +460,7 @@ html.skip-preloader #preloader {
 
 	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
 	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
-		--ip-menu-sub-grow: 1;
+		--ip-menu-sub-grow: 1.15;
 		opacity: 1;
 	}
 }
@@ -557,11 +556,6 @@ html.skip-preloader #preloader {
 
 @media (width >=640px) {
 
-	.ip_all_wrap {
-		--ip-menu-active-scale: 1.3;
-		--ip-menu-hover-scale: 1.1;
-	}
-
 	.ip_footer {
 		justify-content: flex-start;
 	}
@@ -599,7 +593,7 @@ html.skip-preloader #preloader {
 /* Tablet: active sub slightly smaller than desktop; hover stays below active.
    The mark stays a fraction of the bar until the left column can hold the
    desktop wordmark — about 900px, not the 1024px layout split. */
-@media (width >=768px) and (width < 1024px) {
+@media (width >=768px) {
 	.ip_all_wrap {
 		--ip-menu-active-scale: 1.3;
 		--ip-menu-hover-scale: 1.2;
@@ -607,11 +601,11 @@ html.skip-preloader #preloader {
 }
 
 /* Desktop mouse: stronger hover magnify, still below active. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+/* @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
 	.ip_all_wrap {
-		--ip-menu-hover-scale: 1.2;
+		--ip-menu-h☺over-scale: 1.2;
 	}
-}
+} */
 
 @media (min-width: 1024px) {
 	.ip_all_wrap {
