@@ -106,11 +106,6 @@ body {
 	caret-color: transparent;
 }
 
-/* img {
-	vertical-align: middle;
-	max-width: 100%;
-} */
-
 svg {
 	fill: currentcolor;
 }
@@ -392,7 +387,7 @@ html.skip-preloader #preloader {
 	justify-items: baseline;
 	/* The invisible sub slot is part of the box, so flex centering parks the
 	   idle word a little above the bar midline. Scale origin is the seam:
-	   the word grows up, the caption grows down. --ip-menu-rise then lifts
+	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
 	   that seam, so the line itself shifts up instead of only stretching. */
 	--ip-menu-scale: 1;
 	--ip-menu-rise: 1px;
@@ -501,7 +496,6 @@ html.skip-preloader #preloader {
 	margin-left: 0.5rem;
 	fill: var(--text-main);
 }
-
 
 /* Phones: columns collapse, logo mark sits in the corner, menu fills the bar.
    inline-flex shrink-wraps to the link row, so space-between never sees the
@@ -1499,8 +1493,6 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_title--right> :is(span, h2):after {
 	left: auto;
 	right: 100%;
-	margin-left: 0;
-	margin: 10px;
 }
 
 .ip_info .left p,
