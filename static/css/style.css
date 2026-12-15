@@ -110,7 +110,7 @@ svg {
 	fill: currentcolor;
 }
 
-h1,
+
 h2,
 h3 {
 	margin: 0;
@@ -126,6 +126,7 @@ h3 {
 		cursor: none !important;
 	}
 }
+
 /* PRELOADER */
 #preloader {
 	position: fixed;
@@ -136,11 +137,13 @@ h3 {
 	z-index: 99999;
 	display: flex;
 }
+
 /* Set in <head> by critical.js before #preloader is parsed: bots, reduced
    motion, and non-home hashes must not paint a black first frame  */
 html.skip-preloader #preloader {
 	display: none !important;
 }
+
 /* Two half-screen curtains that scale away once loaded. */
 #preloader:before,
 #preloader:after {
@@ -154,6 +157,7 @@ html.skip-preloader #preloader {
 	background-color: var(--preloader-bg);
 	transform-origin: left center;
 }
+
 #preloader:after {
 	left: auto;
 	right: 0;
@@ -232,6 +236,7 @@ html.skip-preloader #preloader {
 		transform: scaleX(0);
 	}
 }
+
 /* /PRELOADER */
 /* LAYOUT SHELL – wrapper variables, fixed header and footer */
 .ip_all_wrap {
@@ -282,6 +287,7 @@ html.skip-preloader #preloader {
 	--ip-logo-menu-gap: 4px;
 	--ip-menu-padding-right: clamp(9px, calc(9px + 0.4vw), 12px);
 }
+
 .ip_all_wrap * {
 	box-sizing: border-box;
 }
@@ -390,7 +396,7 @@ html.skip-preloader #preloader {
 	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
 	   that seam, so the line itself shifts up instead of only stretching. */
 	--ip-menu-scale: 1;
-	--ip-menu-rise: 1px;
+	--ip-menu-rise: 2px;
 	padding-bottom: var(--ip-menu-sub-slot);
 	transform: translateY(calc(var(--ip-menu-rise) * -1)) scale(var(--ip-menu-scale));
 	transition: transform .32s cubic-bezier(.33, 1, .68, 1), color .2s ease;
@@ -509,10 +515,8 @@ html.skip-preloader #preloader {
 		   from ~444px, then the base curve started again at .68rem. */
 		--ip-menu-font-size: clamp(.5rem, 3.5vw, .7rem);
 		--ip-menu-sub-size: calc(var(--ip-menu-font-size) * .7);
-		--ip-menu-sub-slot: clamp(.54rem, 3.636px + 0.7319vw, .95rem);
+		--ip-menu-sub-slot: clamp(.54rem, calc(3.636px + 0.7319vw), .95rem);
 		--ip-menu-active-scale: 1.15;
-		/* 1.2× barely moves the top. A longer lift shifts the line up and
-		   keeps the caption off the bottom edge of the bar. */
 		--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .3);
 		--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .18);
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
@@ -522,14 +526,16 @@ html.skip-preloader #preloader {
 	.ip_footer {
 		justify-content: center;
 	}
-	.ip_footer .copyhuy__mark {
+
+	/* .ip_footer .copyhuy__mark {
 		margin-left: 0;
-	}
+	} */
 
 	.ip_header {
 		display: flex;
 		width: 100%;
 	}
+
 	/* Tag sits flush in the viewport corner; same neutral square in both themes. */
 	.ip_header .logo {
 		position: absolute;
@@ -593,13 +599,6 @@ html.skip-preloader #preloader {
 	}
 }
 
-/* Desktop mouse: stronger hover magnify, still below active. */
-/* @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-	.ip_all_wrap {
-		--ip-menu-h☺over-scale: 1.2;
-	}
-} */
-
 @media (min-width: 1024px) {
 	.ip_all_wrap {
 		/* Grows with the viewport and stops at the defined max size asset.
@@ -632,7 +631,10 @@ html.skip-preloader #preloader {
 	mask-position: center;
 	mask-size: contain;
 }
-.icon-quote-left:before {vertical-align: -0.2em;}
+
+.icon-quote-left:before {
+	vertical-align: -0.2em;
+}
 
 .icon-cancel:before {
 	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z'/%3E%3C/svg%3E");
@@ -912,6 +914,7 @@ html,
 	.ip_section {
 		scroll-behavior: smooth;
 	}
+
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
 	}
@@ -2124,16 +2127,16 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	container-type: inline-size;
 }
 
-/* --u is 1px on a 340px-wide card; every inner size is a multiple of it, so
+/* --dot is 1px on a 340px-wide card; every inner size is a multiple of it, so
    the card keeps its proportions. The clamp stops cards from turning cramped
    on narrow 2-up rows or oversized on wide screens. */
 .ip_service .service-card {
-	--u: clamp(.8px, .294cqi, 1.15px);
+	--dot: clamp(.8px, .294cqi, 1.15px);
 	width: 100%;
 	height: 100%;
 	position: relative;
 	border: 1px solid var(--card-border);
-	padding: calc(60 * var(--u)) calc(28 * var(--u)) calc(54 * var(--u));
+	padding: calc(60 * var(--dot)) calc(28 * var(--dot)) calc(54 * var(--dot));
 	text-align: center;
 }
 
@@ -2149,10 +2152,10 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 }
 
 .ip_service .service-card .svg {
-	width: calc(60 * var(--u));
-	height: calc(60 * var(--u));
+	width: calc(60 * var(--dot));
+	height: calc(60 * var(--dot));
 	color: var(--text-main);
-	margin-bottom: calc(24 * var(--u));
+	margin-bottom: calc(24 * var(--dot));
 }
 
 .ip_service .service-card:hover .svg {
@@ -2161,13 +2164,13 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_service .service-card .title {
 	font-weight: 500;
-	font-size: calc(24 * var(--u));
+	font-size: calc(24 * var(--dot));
 	color: var(--text-main);
-	margin-bottom: calc(14 * var(--u));
+	margin-bottom: calc(14 * var(--dot));
 }
 
 .ip_service .service-card .service-card__summary {
-	font-size: max(.875rem, calc(16 * var(--u)));
+	font-size: max(.875rem, calc(16 * var(--dot)));
 }
 
 .ip_service .service-card:hover .title {
@@ -2192,7 +2195,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	/* A card is ~277u tall, so three 2-up rows take ~830u; the dvh term keeps
 	   them inside the viewport below the header/footer (~140px) when possible. */
 	.ip_service .service-card {
-		--u: clamp(.8px, min(.294cqi, (100dvh - 140px) / 830), 1.15px);
+		--dot: clamp(.8px, min(.294cqi, (100dvh - 140px) / 830), 1.15px);
 	}
 }
 
@@ -2710,14 +2713,11 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	border-bottom: none;
 }
 
-.ip_modalbox .partner-popup__cta {
-	margin-top: 8px;
-}
-
 .ip_modalbox .partner-popup__cta a {
 	color: var(--text-main);
 	text-decoration: none;
 	font-weight: 500;
+	margin: 1.2em;
 }
 
 .ip_modalbox .partner-popup__cta-text {
@@ -2725,10 +2725,6 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	text-decoration-color: var(--accent);
 	text-underline-offset: 3px;
 	text-decoration-thickness: 1px;
-}
-
-.ip_modalbox .partner-popup__cta a:hover .partner-popup__cta-text {
-	text-decoration-color: transparent;
 }
 
 .ip_modalbox .partner-popup__star,
@@ -2743,7 +2739,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .partner-popup__note,
 .ip_modalbox .price-popup__note {
 	display: block;
-	margin-top: 25px;
+	margin: 25px;
 	color: var(--text-muted);
 	font-size: 0.4rem;
 	line-height: 1.35;
@@ -2866,7 +2862,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 .ip_swipe_nav {
 	display: block;
 	position: fixed;
-	left: 50%;
+	left: 45%;
 	bottom: 14px;
 	transform: translateX(-50%);
 	z-index: 14;
