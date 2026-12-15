@@ -2021,7 +2021,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	padding: 10px;
 	text-align: justify;
 	hyphens: auto;
-	margin: 0;
+	margin: 10px;
 }
 
 .testimonials .testimonial-quote:before {
