@@ -322,7 +322,7 @@ html.skip-preloader #preloader {
 	font-size: var(--ip-logo-font-size);
 	line-height: var(--ip-bar-height);
 	/* Wordmark is a single line, always: body{overflow-wrap:break-word} would
-	   otherwise split it mid-word in the narrow 36% column (iPad portrait). */
+	   otherwise split it mid-word in the narrow 33% column (iPad portrait). */
 	white-space: nowrap;
 	display: inline-flex;
 	gap: var(--ip-logo-mark-gap);
@@ -755,8 +755,7 @@ html.skip-preloader #preloader {
 
 /*	MAINPART + SECTIONS */
 /* Geometry is final from first paint. The fixed opaque preloader covers it
-   while the hero image settles. Do not toggle visibility on this subtree:
-   Lighthouse counts that as CLS. */
+   while the hero image settles. */
 .ip_mainpart {
 	position: absolute;
 	inset: var(--ip-bar-height) 0 var(--ip-footer-height) 0;
