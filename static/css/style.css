@@ -2170,7 +2170,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	caret-color: transparent;
 }
 
-/* The 320×160 banner stays centered, with 16px around it. */
+/* Banner fills the modal, with 10px around it. */
 .ip_modalbox .service_popup_informations .service-popup {
 	flex: none;
 	width: 100%;
@@ -2180,8 +2180,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox .service_popup_informations .service-popup__frame {
 	position: relative;
-	width: min(320px, 100%);
-	margin-inline: auto;
+	width: 100%;
 }
 
 .ip_modalbox .service_popup_informations .service-popup__image {
