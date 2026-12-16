@@ -2186,7 +2186,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 4 / 1;
+	aspect-ratio: 3 / 1;
 	object-fit: cover;
 	object-position: center;
 }
