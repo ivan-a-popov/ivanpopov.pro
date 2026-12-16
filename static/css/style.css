@@ -2170,11 +2170,10 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	caret-color: transparent;
 }
 
-/* Banner fills the modal, with 10px around it. */
+/* Banner is the full modal width at 4:1 (640×160), cropped from the 2:1 photo. */
 .ip_modalbox .service_popup_informations .service-popup {
 	flex: none;
 	width: 100%;
-	padding: 10px;
 	position: relative;
 }
 
@@ -2186,8 +2185,11 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .service_popup_informations .service-popup__image {
 	display: block;
 	width: 100%;
-	height: fit-content;
-	}
+	height: auto;
+	aspect-ratio: 4 / 1;
+	object-fit: cover;
+	object-position: center;
+}
 
 .ip_modalbox .service_popup_informations .service-popup__frame::after {
 	content: '';

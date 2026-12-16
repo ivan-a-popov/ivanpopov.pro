@@ -277,7 +277,7 @@ function ip_service_popup() {
 					var elImage = (popupImg && (popupImg.getAttribute('data-popup-img') || popupImg.getAttribute('src'))) || '';
 					var titleEl = parent.querySelector('.title');
 					var title = titleEl ? titleEl.innerHTML : '';
-					infos.insertAdjacentHTML('afterbegin', '<div class="service-popup"><div class="service-popup__frame"><img class="service-popup__image" src="' + elImage + '" alt="" width="640" height="320" /><div class="service-popup__title"><h3>' + title + '</h3></div>' + closeHtml + '</div></div>');
+					infos.insertAdjacentHTML('afterbegin', '<div class="service-popup"><div class="service-popup__frame"><img class="service-popup__image" src="' + elImage + '" alt="" width="640" height="160" /><div class="service-popup__title"><h3>' + title + '</h3></div>' + closeHtml + '</div></div>');
 				}
 				var heading = price ? null : infos.querySelector('h3');
 				if (heading) {
