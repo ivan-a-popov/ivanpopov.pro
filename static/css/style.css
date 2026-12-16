@@ -2253,10 +2253,6 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	line-height: 1;
 }
 
-/* .ip_modalbox .service_popup_informations .service-popup__close a i:before {
-	vertical-align: 0;
-} */
-
 .ip_modalbox .service_popup_informations .descriptions {
 	flex: 1 1 auto;
 	min-height: 0;
@@ -2580,7 +2576,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox .price-popup__saving {
 	color: var(--price-saving);
-	font-size: 0.8125rem;
+	font-size: 0.8rem;
 	font-weight: 600;
 	line-height: 1.3;
 	font-variant-numeric: tabular-nums;
@@ -2588,13 +2584,13 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 .ip_modalbox .price-popup__choose {
 	display: flex;
-	/* width: fit-content; */
 	margin: 0px;
-	padding: 0 1em 5px 1rem;
+	/* padding: 0 1em 5px 1.5rem; */
+	justify-content: center;
 	border: 0;
 	background: none;
 	color: var(--text-main);
-	font-size: 0.4em;
+	font-size: 0.4rem;
 	font-weight: 600;
 	line-height: .6;
 	text-decoration: underline;
