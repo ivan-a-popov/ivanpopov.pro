@@ -2046,7 +2046,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
    body-level overflow-wrap: break-word. */
 .ip_service .service-card .title,
 .ip_service .service-card .service-card__summary {
-	overflow-wrap: normal;
+	text-wrap: stable;
 }
 
 .ip_service .service-card:hover {
@@ -2172,9 +2172,9 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 
 /* The 320×160 banner stays centered, with 16px around it. */
 .ip_modalbox .service_popup_informations .service-popup {
-	flex: 0 0 auto;
+	flex: none;
 	width: 100%;
-	padding: 16px;
+	padding: 10px;
 	position: relative;
 }
 
@@ -2187,8 +2187,8 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .service_popup_informations .service-popup__image {
 	display: block;
 	width: 100%;
-	height: auto;
-}
+	height: fit-content;
+	}
 
 .ip_modalbox .service_popup_informations .service-popup__frame::after {
 	content: '';
@@ -2303,6 +2303,7 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 }
 
 .ip_modalbox.ip_modalbox--price .box_inner {
+	display: table;
 	width: min(390px, calc(100vw - 10px));
 	overflow: visible;
 }
@@ -2344,7 +2345,20 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 	height: auto;
 	max-height: none;
 	min-height: 0;
-	width: auto;
+	width: 100%;
+}
+
+/* Price stays a table. A flex scroller makes desktop Chrome reserve a
+   scrollbar gutter, shrink the four columns, and add a horizontal bar. */
+.ip_modalbox.ip_modalbox--price .description_wrap,
+.ip_modalbox.ip_modalbox--price .service_popup_informations,
+.ip_modalbox.ip_modalbox--price .descriptions {
+	display: table;
+	flex: none;
+	width: 100%;
+	height: auto;
+	min-height: auto;
+	overflow: visible;
 }
 
 .ip_modalbox .partner-popup,
