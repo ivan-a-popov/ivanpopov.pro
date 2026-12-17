@@ -2585,17 +2585,17 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 .ip_modalbox .price-popup__choose {
 	display: flex;
 	margin: 0px;
-	/* padding: 0 1em 5px 1.5rem; */
+	padding: 0 0 1em;
 	justify-content: center;
 	border: 0;
 	background: none;
 	color: var(--text-main);
-	font-size: 0.4rem;
+	font-size: 0.5em;
 	font-weight: 600;
 	line-height: .6;
 	text-decoration: underline;
 	text-decoration-color: var(--accent);
-	text-underline-offset: 3px;
+	text-underline-offset: 1px;
 	text-decoration-thickness: 1px;
 	cursor: pointer;
 }
