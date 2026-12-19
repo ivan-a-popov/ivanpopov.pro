@@ -506,7 +506,30 @@ html.skip-preloader #preloader {
 @media (width >=640px) {
 
 	.ip_footer {
+		display: grid;
+		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+		justify-content: stretch;
+	}
+
+	.ip_footer_fit {
+		width: 100%;
+		min-width: 0;
+		/* Column box, same width as the photo. The line inside reads this
+		   width: a container cannot size its own type from cqi. */
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.ip_footer .copyhuy {
 		justify-content: flex-start;
+		white-space: nowrap;
+		/* Keep 8px while the line fits, then shrink with the portrait so
+		   the INN never grows wider than the photo. */
+		font-size: min(var(--ip-footer-font-size), calc(100cqi / 26.2));
+	}
+
+	.ip_footer .copyhuy__mark {
+		margin-left: 1em;
 	}
 
 	.ip_header {
