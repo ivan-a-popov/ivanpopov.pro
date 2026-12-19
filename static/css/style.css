@@ -518,7 +518,25 @@ html.skip-preloader #preloader {
 	.ip_header .logo {
 		display: block;
 		min-width: 0;
+		width: 100%;
 		padding-left: var(--ip-logo-padding-left);
+		/* Column width is the photo width; the lockup reads that box and
+		   shrinks with it, the same way .author_photo does. */
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.ip_header .logo .text {
+		align-items: center;
+		max-width: 100%;
+		/* 9.8em covers the mark (1/0.6), the gap, and "Ivan Popov. Pro."
+		   Keep the designed size while the column is wide enough. */
+		font-size: min(var(--ip-logo-font-size), calc(100cqi / 9.8));
+	}
+
+	.ip_header .logo-mark {
+		width: calc(1em / .6);
+		height: calc(1em / .6);
 	}
 
 	.ip_header .logo-label {
