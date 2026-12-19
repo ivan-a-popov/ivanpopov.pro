@@ -9,15 +9,17 @@ tokens with spaces only when needed, and insert a semicolon where a
 newline in the source would have triggered ASI. No renaming.
 
 Run with no arguments from the site root (or any cwd – the script cds to
-its own directory). Edit the sources (style.css, landing.css, and every
-static/js/*.js), not the *.min.* files. Stamps root index.html, 404.html, and
-every */index.html landing. Understands both static/... and /static/... hrefs.
+its own directory). Edit the sources (style.css, phone.css, landing.css, and
+every static/js/*.js), not the *.min.* files. Stamps root index.html, 404.html,
+and every */index.html landing. Understands both static/... and /static/... hrefs.
 
-style.css and every static/js/*.js source are not written to *.min.* files:
-index.html embeds their minified text between <!-- INLINE:<path> --> and
-<!-- /INLINE:<path> --> markers (as <style> / <script>). Everything between
-the markers is replaced on every run; the markers themselves are the only
-thing to keep. landing.css is still written to landing.min.css and linked.
+style.css, phone.css, and every static/js/*.js source are not written to
+*.min.* files: index.html embeds their minified text between
+<!-- INLINE:<path> --> and <!-- /INLINE:<path> --> markers (as <style> /
+<script>). phone.css is inlined after style.css so the phone overrides win.
+Everything between the markers is replaced on every run; the markers
+themselves are the only thing to keep. landing.css is still written to
+landing.min.css and linked.
 """
 from __future__ import annotations
 
@@ -473,7 +475,11 @@ _CSS_SOURCES = (
     Path("static/css/landing.css"),
 )
 # Minified and embedded into index.html instead of being linked.
-_INLINE_CSS = (Path("static/css/style.css"),)
+# Order is cascade order: phone.css must follow style.css.
+_INLINE_CSS = (
+    Path("static/css/style.css"),
+    Path("static/css/phone.css"),
+)
 
 
 def _inline_js_sources() -> tuple[Path, ...]:
