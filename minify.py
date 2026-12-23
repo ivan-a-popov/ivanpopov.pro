@@ -471,16 +471,19 @@ def _stamp(html: str) -> str:
     return html
 
 
-_CSS_SOURCES = (
-    Path("static/css/landing.css"),
-)
 # Minified and embedded into index.html instead of being linked.
 # Order is cascade order: phone.css must follow style.css.
 _INLINE_CSS = (
     Path("static/css/style.css"),
+    Path("static/css/preloader.css"),
+    Path("static/css/dock.css"),
     Path("static/css/phone.css"),
 )
 
+# Minified and linked css
+_CSS_SOURCES = (
+    Path("static/css/landing.css"),
+)
 
 def _inline_js_sources() -> tuple[Path, ...]:
     """Every static/js/*.js source. Generated *.min.js files are not sources."""

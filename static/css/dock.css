@@ -1,0 +1,188 @@
+/* CONTACT DOCK */
+/* Persistent contact dock – chrome, not in-flow. Visible on every section. */
+.ip_contact_dock {
+  --ip-paper: #efe6d0;
+  --ip-paper-ink: #1a1510;
+  --ip-dock-fold: 1.6s cubic-bezier(.45, .05, .55, .95);
+  position: absolute;
+  inset: var(--ip-bar-height) 0 var(--ip-footer-height) .5em;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .28s ease, visibility 0s linear 0s;
+}
+
+.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+
+.ip_contact_dock__bar {
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transform-origin: 100% 100%;
+  transition:
+    background var(--ip-dock-fold),
+    box-shadow var(--ip-dock-fold),
+    padding var(--ip-dock-fold),
+    border-color var(--ip-dock-fold),
+    backdrop-filter var(--ip-dock-fold),
+    -webkit-backdrop-filter var(--ip-dock-fold),
+    opacity .5s cubic-bezier(.22, .61, .36, 1),
+    transform .7s cubic-bezier(.34, 1.4, .64, 1);
+}
+
+.ip_contact_dock.is-transit .ip_contact_dock__bar {
+  opacity: .35;
+  transform: translateY(8px) scale(.94);
+  transition:
+    background var(--ip-dock-fold),
+    box-shadow var(--ip-dock-fold),
+    padding var(--ip-dock-fold),
+    border-color var(--ip-dock-fold),
+    backdrop-filter var(--ip-dock-fold),
+    -webkit-backdrop-filter var(--ip-dock-fold),
+    opacity .3s ease,
+    transform .3s ease;
+}
+
+.ip_contact_dock.is-open .ip_contact_dock__bar {
+  padding: 4px;
+  background: color-mix(in srgb, var(--ip-paper) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ip-paper) 28%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+}
+
+.ip_contact_dock__actions {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 1.6s cubic-bezier(.45, .05, .55, .95),
+    opacity 1.5s cubic-bezier(.62, 0, .82, 1);
+}
+
+.ip_contact_dock.is-open .ip_contact_dock__actions {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-columns 1s cubic-bezier(.22, .61, .36, 1),
+    opacity .45s ease;
+}
+
+/* Unattended demo after a popup or subsection closes. Slower than hover. */
+.ip_contact_dock.is-demo.is-open .ip_contact_dock__actions {
+  transition:
+    grid-template-columns 1.55s cubic-bezier(.33, .12, .24, 1),
+    opacity .85s ease;
+}
+
+/* min-width: 0 lets the 0fr track collapse. Three 44px contacts; the track
+   grows to that content when the strip opens. */
+.ip_contact_dock__actions-inner {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.ip_contact_dock__actions a,
+.ip_contact_dock__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ip_contact_dock__actions a {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  padding: 6px;
+  border-radius: 50%;
+  opacity: .92;
+  transition: opacity .2s ease;
+}
+
+.ip_contact_dock__toggle {
+  position: relative;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ip-paper-ink) 14%, var(--ip-paper));
+  border-radius: 4px;
+  background: var(--ip-paper);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 45%, transparent),
+    0 8px 20px color-mix(in srgb, #000 18%, transparent);
+  z-index: 1;
+  transition:
+    box-shadow var(--ip-dock-fold),
+    border-color var(--ip-dock-fold);
+}
+
+.ip_contact_dock.is-open .ip_contact_dock__toggle {
+  border-color: color-mix(in srgb, var(--ip-paper-ink) 10%, var(--ip-paper));
+  box-shadow: 0 1px 2px color-mix(in srgb, #000 12%, transparent);
+}
+
+.ip_contact_dock__envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ip_contact_dock__envelope img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ip_contact_dock__actions a:focus-visible,
+.ip_contact_dock__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* Inset in the larger slot so neighbors keep a gap. viewBox scales the glyph. */
+.ip_contact_dock__actions a img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform .2s ease;
+}
+
+/* CONTACT DOCK END */

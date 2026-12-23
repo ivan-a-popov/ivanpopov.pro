@@ -1,0 +1,111 @@
+/* PRELOADER */
+#preloader {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 99999;
+  display: flex;
+}
+
+/* Set in <head> by critical.js before #preloader is parsed: reduced
+   motion, and non-home hashes must not paint a black first frame  */
+html.skip-preloader #preloader {
+  display: none !important;
+}
+
+/* Two half-screen curtains that scale away once loaded. */
+#preloader:before,
+#preloader:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: -1;
+  background-color: var(--preloader-bg);
+  transform-origin: left center;
+}
+
+#preloader:after {
+  left: auto;
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Preloader timing comes from the --preloader-*-ms variables in :root
+   The same numbers as critical.js: half-grow → blink → full-grow → peel.
+   The line box stays 25vh (overflow clips the dim sweep). Half-grow and
+   full-grow are scaleY (not height) so the sweep stays composited and CLS
+   stays zero. ::after is clipped here so it never paints at the viewport top. */
+#preloader .loader_line {
+  margin: auto;
+  width: 1px;
+  height: 25vh;
+  position: relative;
+  /* Load-bearing: the parked dim sweep (translateY(-100%) before the
+	   animation, translateY(200%) after it) is hidden by this clip alone. */
+  overflow: hidden;
+  /* Opacity uses 1ms, not 0s: a zero-duration effect has "unsupported timing
+	   parameters" and Lighthouse reports it as a non-composited animation. */
+  transition: transform calc(var(--preloader-grow-full-ms) * 1ms) ease 0s,
+    opacity 1ms linear calc(var(--preloader-grow-full-ms) * 1ms);
+}
+
+#preloader .loader_line:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 100%;
+  background-color: var(--preloader-line);
+  transform: translateY(-50%) scaleY(0);
+  transform-origin: center center;
+  animation: calc(var(--preloader-grow-half-ms) * 1ms) ease-in-out forwards lineheight;
+}
+
+#preloader .loader_line:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background-color: var(--preloader-line-dim);
+  transform: translateY(-100%);
+  animation: calc(var(--preloader-blink-ms) * 1ms) linear calc(var(--preloader-grow-half-ms) * 1ms) 1 forwards lineround;
+}
+
+/* 0% frames fall back to the elements' base styles. */
+@keyframes lineheight {
+  100% {
+    transform: translateY(-50%) scaleY(1);
+  }
+}
+
+@keyframes lineround {
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+#preloader.preloaded .loader_line {
+  opacity: 0;
+  transform: scaleY(4);
+}
+
+#preloader.preloaded:before,
+#preloader.preloaded:after {
+  animation: calc(var(--preloader-peel-ms) * 1ms) ease-in-out calc(var(--preloader-grow-full-ms) * 1ms) forwards preloadedzero;
+}
+
+@keyframes preloadedzero {
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* PRELOADER END */

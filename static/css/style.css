@@ -60,7 +60,6 @@
 	--preloader-grow-full-ms: 500;
 	--preloader-peel-ms: 500;
 }
-
 @media (prefers-color-scheme: dark) {
 	:root {
 		--bg-color: #131516;
@@ -91,6 +90,7 @@
 		/* darkreader #777 */
 	}
 }
+/* THEME TOKENS END */
 
 /* BASE */
 html {
@@ -118,117 +118,6 @@ h3 {
 	color: var(--text-main);
 }
 
-/* PRELOADER */
-#preloader {
-	position: fixed;
-	left: 0;
-	top: 0;
-	height: 100vh;
-	width: 100%;
-	z-index: 99999;
-	display: flex;
-}
-
-/* Set in <head> by critical.js before #preloader is parsed: reduced
-   motion, and non-home hashes must not paint a black first frame  */
-html.skip-preloader #preloader {
-	display: none !important;
-}
-
-/* Two half-screen curtains that scale away once loaded. */
-#preloader:before,
-#preloader:after {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 50%;
-	height: 100%;
-	z-index: -1;
-	background-color: var(--preloader-bg);
-	transform-origin: left center;
-}
-
-#preloader:after {
-	left: auto;
-	right: 0;
-	transform-origin: right center;
-}
-
-/* Preloader timing comes from the --preloader-*-ms variables in :root
-   The same numbers as critical.js: half-grow → blink → full-grow → peel.
-   The line box stays 25vh (overflow clips the dim sweep). Half-grow and
-   full-grow are scaleY (not height) so the sweep stays composited and CLS
-   stays zero. ::after is clipped here so it never paints at the viewport top. */
-#preloader .loader_line {
-	margin: auto;
-	width: 1px;
-	height: 25vh;
-	position: relative;
-	/* Load-bearing: the parked dim sweep (translateY(-100%) before the
-	   animation, translateY(200%) after it) is hidden by this clip alone. */
-	overflow: hidden;
-	/* Opacity uses 1ms, not 0s: a zero-duration effect has "unsupported timing
-	   parameters" and Lighthouse reports it as a non-composited animation. */
-	transition: transform calc(var(--preloader-grow-full-ms) * 1ms) ease 0s,
-		opacity 1ms linear calc(var(--preloader-grow-full-ms) * 1ms);
-}
-
-#preloader .loader_line:before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 50%;
-	width: 1px;
-	height: 100%;
-	background-color: var(--preloader-line);
-	transform: translateY(-50%) scaleY(0);
-	transform-origin: center center;
-	animation: calc(var(--preloader-grow-half-ms) * 1ms) ease-in-out forwards lineheight;
-}
-
-#preloader .loader_line:after {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 1px;
-	height: 100%;
-	background-color: var(--preloader-line-dim);
-	transform: translateY(-100%);
-	animation: calc(var(--preloader-blink-ms) * 1ms) linear calc(var(--preloader-grow-half-ms) * 1ms) 1 forwards lineround;
-}
-
-/* 0% frames fall back to the elements' base styles. */
-@keyframes lineheight {
-	100% {
-		transform: translateY(-50%) scaleY(1);
-	}
-}
-
-@keyframes lineround {
-	100% {
-		transform: translateY(200%);
-	}
-}
-
-#preloader.preloaded .loader_line {
-	opacity: 0;
-	transform: scaleY(4);
-}
-
-#preloader.preloaded:before,
-#preloader.preloaded:after {
-	animation: calc(var(--preloader-peel-ms) * 1ms) ease-in-out calc(var(--preloader-grow-full-ms) * 1ms) forwards preloadedzero;
-}
-
-@keyframes preloadedzero {
-	100% {
-		transform: scaleX(0);
-	}
-}
-/* PRELOADER END */
-
 /* LAYOUT SHELL – wrapper variables, fixed header and footer */
 .ip_all_wrap {
 	box-sizing: border-box;
@@ -251,7 +140,7 @@ html.skip-preloader #preloader {
 	--ip-layout-max: 1500px;
 	--ip-footer-font-size: clamp(.3rem, 3vw, .5rem);
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
-	/* Header sizing chain: bar height -> logo mark size. The bar must
+	/* Header sizing chain: bar height -> logo mark size . The bar must
 	   hold the magnified active item (word + sub-label) plus a little air, and
 	   never drop below a 42px touch row. Override these knobs on .ip_all_wrap
 	   only: a descendant override would not reach --ip-bar-height, which
@@ -264,14 +153,11 @@ html.skip-preloader #preloader {
 	--ip-menu-hover-scale: 1.2;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
-	--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .3);
-	--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .2);
-	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * calc(var(--ip-menu-font-size) * 2)));
+	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 2));
 	--ip-logo-mark-size: calc(var(--ip-bar-height) * .8);
 	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .6);
 	--ip-logo-padding-left: 0.5rem;
 }
-
 .ip_all_wrap * {
 	box-sizing: border-box;
 }
@@ -351,6 +237,7 @@ html.skip-preloader #preloader {
 
 .ip_header .menu ul li {
 	margin: 0;
+	padding: 0;
 	flex: 0 0 auto;
 	overflow: visible;
 }
@@ -361,7 +248,14 @@ html.skip-preloader #preloader {
 	display: flex;
 }
 
-.ip_header .menu ul li a {
+.ip_header .menu ul li b {
+}
+.ip_header .menu ul li a{
+	/* The invisible sub slot is part of the box, so flex centering parks the
+	   idle word a little above the bar midline. Scale origin is the seam:
+	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
+	   that seam, so the line itself shifts up instead of only stretching. */
+	padding-bottom: var(--ip-menu-sub-slot);
 	text-decoration: none;
 	text-transform: uppercase;
 	/* Idle sits between body mute and the wordmark so it still reads on phones. */
@@ -373,22 +267,9 @@ html.skip-preloader #preloader {
 	display: inline-grid;
 	grid-template-rows: 1em;
 	align-items: end;
-	justify-items: baseline;
-	/* The invisible sub slot is part of the box, so flex centering parks the
-	   idle word a little above the bar midline. Scale origin is the seam:
-	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
-	   that seam, so the line itself shifts up instead of only stretching. */
-	--ip-menu-rise: 2px;
-	padding-bottom: var(--ip-menu-sub-slot);
-	transform: translateY(calc(var(--ip-menu-rise) * -1)) scale(var(--ip-menu-scale));
+	justify-items: first baseline;
+	transform: scale(var(--ip-menu-scale));
 	transition: transform .32s cubic-bezier(.33, 1, .68, 1), color .2s ease;
-}
-
-/* Tap target spans the full bar height, centred on this link. */
-.ip_header .menu ul li a::before {
-	content: '';
-	position: absolute;
-	inset: calc((100% - var(--ip-bar-height)) / 2) 0;
 }
 
 .ip_header .menu ul li a b {
@@ -410,22 +291,17 @@ html.skip-preloader #preloader {
 	pointer-events: none;
 	/* Starts under the displayed size and scales up from the seam, so the
 	   caption grows downward as the word lifts. */
-	--ip-menu-sub-grow: .7;
-	transform: translateX(-50%) scale(var(--ip-menu-sub-grow));
+	transform: translateX(-50%); 
 	transition: opacity .22s ease, transform .32s cubic-bezier(.33, 1, .68, 1);
 }
 
 /* Magnify the whole link (main + sub) – lens sits on the active item. */
-.ip_header .menu ul li.active a {
+.ip_header .menu ul li.active a,
+.ip_header .menu ul li.active .ip_menu_sub {
 	--ip-menu-scale: var(--ip-menu-active-scale);
-	--ip-menu-rise: var(--ip-menu-rise-active);
 	z-index: 2;
 	color: var(--logo-color);
 	font-weight: 700;
-}
-
-.ip_header .menu ul li.active .ip_menu_sub {
-	--ip-menu-sub-grow: 1.15;
 	opacity: 1;
 }
 
@@ -565,41 +441,6 @@ html.skip-preloader #preloader {
 
 .rollOutBack {
 	animation-name: rollOutBack;
-}
-
-/*	HOME HEADLINE (clip rotation) */
-.ip_headline_words {
-	display: inline-block;
-	position: relative;
-	overflow: hidden;
-	padding: .2em 0;
-	text-align: left;
-	vertical-align: baseline;
-}
-
-.ip_headline_words b {
-	display: inline-block;
-	position: absolute;
-	left: 0;
-	top: 0;
-	white-space: nowrap;
-	opacity: 0;
-}
-
-.ip_headline_words b.is-visible {
-	position: relative;
-	opacity: 1;
-}
-
-.ip_headline_words::after {
-	content: '';
-	position: absolute;
-	top: 50%;
-	right: 0;
-	width: 2px;
-	height: 70%;
-	transform: translateY(-50%);
-	background-color: var(--caret-color);
 }
 
 /*	MAINPART + SECTIONS */
@@ -792,6 +633,42 @@ html,
 	margin-bottom: var(--ip-home-rule-gap);
 }
 
+/*	HOME HEADLINE (clip rotation) */
+.ip_headline_words {
+	display: inline-block;
+	position: relative;
+	overflow: hidden;
+	padding: .2em 0;
+	text-align: left;
+	vertical-align: baseline;
+}
+
+.ip_headline_words b {
+	display: inline-block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	white-space: nowrap;
+	opacity: 0;
+}
+
+.ip_headline_words b.is-visible {
+	position: relative;
+	opacity: 1;
+}
+
+.ip_headline_words::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: 0;
+	width: 2px;
+	height: 70%;
+	transform: translateY(-50%);
+	background-color: var(--caret-color);
+}
+
+
 .ip_headline_tagline {
 	margin-top: 8px;
 	margin-bottom: 0;
@@ -801,8 +678,7 @@ html,
 	--ip-tagline-shimmer-peak: color-mix(in srgb, var(--text-main) 6%, #fff 94%);
 	--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 35%, #fff 65%);
 }
-
-/* Left-to-right gleam on “с человеческим лицом” during each clip hold (see init.js). */
+/* Left-to-right gleam on “с человеческим лицом” during each clip hold (see headline.js). */
 @keyframes ip-tagline-shimmer {
 	0% {
 		background-position: 130% center;
@@ -839,195 +715,6 @@ html,
 	height: 42px;
 	display: block;
 }
-
-/* CONTACT DOCK */
-/* Persistent contact dock – chrome, not in-flow. Visible on every section. */
-.ip_contact_dock {
-	--ip-paper: #efe6d0;
-	--ip-paper-ink: #1a1510;
-	--ip-dock-fold: 1.6s cubic-bezier(.45, .05, .55, .95);
-	position: absolute;
-	inset: var(--ip-bar-height) 0 var(--ip-footer-height) .5em;
-	width: auto;
-	height: auto;
-	overflow: visible;
-	z-index: 16;
-	pointer-events: none;
-	opacity: 1;
-	visibility: visible;
-	transition: opacity .28s ease, visibility 0s linear 0s;
-}
-
-.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock {
-	opacity: 0;
-	visibility: hidden;
-	transition: opacity .2s ease, visibility 0s linear .2s;
-}
-
-.ip_contact_dock__bar {
-	pointer-events: auto;
-	position: absolute;
-	right: 12px;
-	bottom: 12px;
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 0;
-	padding: 0;
-	border-radius: 8px;
-	background: transparent;
-	border: 1px solid transparent;
-	box-shadow: none;
-	backdrop-filter: blur(0);
-	-webkit-backdrop-filter: blur(0);
-	transform-origin: 100% 100%;
-	transition:
-		background var(--ip-dock-fold),
-		box-shadow var(--ip-dock-fold),
-		padding var(--ip-dock-fold),
-		border-color var(--ip-dock-fold),
-		backdrop-filter var(--ip-dock-fold),
-		-webkit-backdrop-filter var(--ip-dock-fold),
-		opacity .5s cubic-bezier(.22, .61, .36, 1),
-		transform .7s cubic-bezier(.34, 1.4, .64, 1);
-}
-
-.ip_contact_dock.is-transit .ip_contact_dock__bar {
-	opacity: .35;
-	transform: translateY(8px) scale(.94);
-	transition:
-		background var(--ip-dock-fold),
-		box-shadow var(--ip-dock-fold),
-		padding var(--ip-dock-fold),
-		border-color var(--ip-dock-fold),
-		backdrop-filter var(--ip-dock-fold),
-		-webkit-backdrop-filter var(--ip-dock-fold),
-		opacity .3s ease,
-		transform .3s ease;
-}
-
-.ip_contact_dock.is-open .ip_contact_dock__bar {
-	padding: 4px;
-	background: color-mix(in srgb, var(--ip-paper) 18%, transparent);
-	border: 1px solid color-mix(in srgb, var(--ip-paper) 28%, transparent);
-	box-shadow: none;
-	backdrop-filter: blur(14px) saturate(1.05);
-	-webkit-backdrop-filter: blur(14px) saturate(1.05);
-}
-
-.ip_contact_dock__actions {
-	display: grid;
-	grid-template-columns: 0fr;
-	opacity: 0;
-	transition:
-		grid-template-columns 1.6s cubic-bezier(.45, .05, .55, .95),
-		opacity 1.5s cubic-bezier(.62, 0, .82, 1);
-}
-
-.ip_contact_dock.is-open .ip_contact_dock__actions {
-	grid-template-columns: 1fr;
-	opacity: 1;
-	transition:
-		grid-template-columns 1s cubic-bezier(.22, .61, .36, 1),
-		opacity .45s ease;
-}
-
-/* Unattended demo after a popup or subsection closes. Slower than hover. */
-.ip_contact_dock.is-demo.is-open .ip_contact_dock__actions {
-	transition:
-		grid-template-columns 1.55s cubic-bezier(.33, .12, .24, 1),
-		opacity .85s ease;
-}
-
-/* min-width: 0 lets the 0fr track collapse. Three 44px contacts; the track
-   grows to that content when the strip opens. */
-.ip_contact_dock__actions-inner {
-	min-width: 0;
-	overflow: hidden;
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-}
-
-.ip_contact_dock__actions a,
-.ip_contact_dock__toggle {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	touch-action: manipulation;
-	-webkit-tap-highlight-color: transparent;
-}
-
-.ip_contact_dock__actions a {
-	width: 48px;
-	height: 48px;
-	flex: 0 0 48px;
-	padding: 6px;
-	border-radius: 50%;
-	opacity: .92;
-	transition: opacity .2s ease;
-}
-
-.ip_contact_dock__toggle {
-	position: relative;
-	flex: 0 0 64px;
-	width: 64px;
-	height: 46px;
-	margin: 0;
-	padding: 0;
-	border: 1px solid color-mix(in srgb, var(--ip-paper-ink) 14%, var(--ip-paper));
-	border-radius: 4px;
-	background: var(--ip-paper);
-	cursor: pointer;
-	overflow: hidden;
-	box-shadow:
-		0 1px 0 color-mix(in srgb, #fff 45%, transparent),
-		0 8px 20px color-mix(in srgb, #000 18%, transparent);
-	z-index: 1;
-	transition:
-		box-shadow var(--ip-dock-fold),
-		border-color var(--ip-dock-fold);
-}
-
-.ip_contact_dock.is-open .ip_contact_dock__toggle {
-	border-color: color-mix(in srgb, var(--ip-paper-ink) 10%, var(--ip-paper));
-	box-shadow: 0 1px 2px color-mix(in srgb, #000 12%, transparent);
-}
-
-.ip_contact_dock__envelope {
-	position: relative;
-	display: block;
-	width: 100%;
-	height: 100%;
-	pointer-events: none;
-}
-
-.ip_contact_dock__envelope img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	max-width: none;
-	object-fit: cover;
-	object-position: center;
-}
-
-.ip_contact_dock__actions a:focus-visible,
-.ip_contact_dock__toggle:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 2px;
-	opacity: 1;
-}
-
-/* Inset in the larger slot so neighbors keep a gap. viewBox scales the glyph. */
-.ip_contact_dock__actions a img {
-	width: 100%;
-	height: 100%;
-	display: block;
-	transition: transform .2s ease;
-}
-
-/* CONTACT DOCK END */
 
 .qr_hidden_details {
 	display: none;
@@ -2377,7 +2064,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		margin-right: 20px;
 	}
 
-	/* Single column below 1024px, two columns from there. */
+	/* Single column below 1024px, two columns from here. */
 	.ip_info .wrapper {
 		display: flex;
 		justify-content: space-between;
@@ -2451,17 +2138,13 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 @media (hover: hover) {
 	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
 	.ip_header .menu ul li:not(.active) a:hover,
-	.ip_header .menu ul li:not(.active) a:focus-visible {
-		--ip-menu-scale: var(--ip-menu-hover-scale);
-		--ip-menu-rise: var(--ip-menu-rise-hover);
-		z-index: 1;
-		color: var(--logo-color);
-		font-weight: 600;
-	}
-
+	.ip_header .menu ul li:not(.active) a:focus-visible,
 	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
 	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
-		--ip-menu-sub-grow: 1.2;
+		--ip-menu-scale: var(--ip-menu-hover-scale);
+		z-index: 1;
+		color: var(--logo-color);
+		font-weight: 700;
 		opacity: 1;
 	}
 
