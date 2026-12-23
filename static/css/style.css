@@ -129,7 +129,7 @@ h3 {
 	display: flex;
 }
 
-/* Set in <head> by critical.js before #preloader is parsed: bots, reduced
+/* Set in <head> by critical.js before #preloader is parsed: reduced
    motion, and non-home hashes must not paint a black first frame  */
 html.skip-preloader #preloader {
 	display: none !important;

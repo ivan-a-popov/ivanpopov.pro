@@ -10,15 +10,17 @@
 // The curtain plays only when landing on / or /#home. Deep links
 // (#about, …) and prefers-reduced-motion skip it. html starts with skip-preloader
 // (fail-closed); this script removes it when the curtain should play.
+
+// Preloader timing matches :root --preloader-*-ms in style.css (unitless
+// milliseconds). minify.py refuses to build if the two copies drift.
+// Do not read these with getComputedStyle: on DOMContentLoaded that
+// flushes layout for the whole page (PageSpeed forced reflow).
+// Choreography is fixed: half-grow → blink → full-grow → peel. The hero
+// decodes under the curtain; .preloaded is added only once that and the
+// blink are both done, and the peel waits out full-grow so the line and
+// the curtains stay in step.
+
 (function(){
-	// Preloader timing matches :root --preloader-*-ms in style.css (unitless
-	// milliseconds). minify.py refuses to build if the two copies drift.
-	// Do not read these with getComputedStyle: on DOMContentLoaded that
-	// flushes layout for the whole page (PageSpeed forced reflow).
-	// Choreography is fixed: half-grow → blink → full-grow → peel. The hero
-	// decodes under the curtain; .preloaded is added only once that and the
-	// blink are both done, and the peel waits out full-grow so the line and
-	// the curtains stay in step.
 	var GROW_HALF_MS = 500;
 	var BLINK_MS = 500;
 	var GROW_FULL_MS = 500;
@@ -26,10 +28,7 @@
 	var SEQUENCE_MS = GROW_HALF_MS + BLINK_MS;
 	var DISMISS_MS = GROW_FULL_MS + PEEL_MS;
 	var FALLBACK_MS = SEQUENCE_MS + DISMISS_MS;
-
-	// Keep in sync with html[data-ip-section=…] in style.css. Unknown or
-	// selector-like hashes must not set the attr: html[data-ip-section] hides
-	// #home, and a throw in a later page script would leave a blank first paint.
+	// Keep in sync with html[data-ip-section=…] in style.css. 
 	var SECTION_IDS = { home: 1, about: 1, service: 1, whyme: 1, testimonials: 1 };
 	function landingHash(){
 		var hash = location.hash;
