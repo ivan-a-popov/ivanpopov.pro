@@ -80,7 +80,7 @@ function ip_animated_headline() {
 					window.setTimeout(function () { hideWord(word); }, revealAnimationDelay);
 				}, 'linear');
 			}
-			wrapper.style.width = (visible.offsetWidth + 10) + 'px';
+			wrapper.style.width = (visible.offsetWidth) + 'px';
 			hideWord(visible);
 		}, startDelay);
 	});

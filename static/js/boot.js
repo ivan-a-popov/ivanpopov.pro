@@ -5,7 +5,7 @@ ip_ready(function () {
 	ip_apply_landing_section();
 	ip_init_section_focus();
 	// Dots are display:none on desktop; inserting them still dirties layout
-	// before the headline/focus reads (Forced reflow on 1350px Lighthouse).
+	// (Forced reflow on 1350px Lighthouse).
 	if (ip_one('.ip_all_wrap.has-touch')) {
 		ip_build_swipe_nav();
 	}
