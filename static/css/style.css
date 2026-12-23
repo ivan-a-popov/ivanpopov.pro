@@ -149,8 +149,8 @@ h3 {
 	--ip-menu-font-size: clamp(0.85rem, 10px + 0.35vw, 1.05rem);
 	/* Slot under the idle word. Phones draw a larger caption than this slot. */
 	--ip-menu-sub-slot: var(--ip-menu-font-size);
-	--ip-menu-active-scale: 1.4;
-	--ip-menu-hover-scale: 1.2;
+	--ip-menu-active-scale: 1.9;
+	--ip-menu-hover-scale: 1.3;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 2));
@@ -248,8 +248,9 @@ h3 {
 	display: flex;
 }
 
-.ip_header .menu ul li b {
-}
+/* .ip_header .menu ul li b {
+} */
+
 .ip_header .menu ul li a{
 	/* The invisible sub slot is part of the box, so flex centering parks the
 	   idle word a little above the bar midline. Scale origin is the seam:
@@ -258,6 +259,7 @@ h3 {
 	padding-bottom: var(--ip-menu-sub-slot);
 	text-decoration: none;
 	text-transform: uppercase;
+	line-height: 1;
 	/* Idle sits between body mute and the wordmark so it still reads on phones. */
 	color: color-mix(in srgb, var(--logo-color) 78%, var(--text-sub));
 	font-size: var(--ip-menu-font-size);
@@ -283,13 +285,12 @@ h3 {
 	transform-origin: top center;
 	text-align: center;
 	font-size: var(--ip-menu-font-size);
-	line-height: 1;
 	white-space: nowrap;
 	opacity: 0;
 	pointer-events: none;
 	/* Starts under the displayed size and scales up from the seam, so the
 	   caption grows downward as the word lifts. */
-	transform: translateX(-50%) translateY(-25%); 
+	transform: translateX(-50%);
 	transition: opacity .22s ease, transform .32s cubic-bezier(.33, 1, .68, 1);
 }
 
@@ -302,6 +303,22 @@ h3 {
 	color: var(--logo-color);
 	font-weight: 800;
 	opacity: 1;
+}
+
+@media (hover: hover) {
+
+	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
+	.ip_header .menu ul li:not(.active) a:hover,
+	.ip_header .menu ul li:not(.active) a:hover b,
+	.ip_header .menu ul li:not(.active) a:focus-visible,
+	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
+	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
+		--ip-menu-scale: var(--ip-menu-hover-scale);
+		z-index: 1;
+		color: var(--logo-color);
+		font-weight: 750;
+		opacity: 1;
+	}
 }
 
 .ip_footer {
@@ -2025,7 +2042,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 
 	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
 	.ip_header .menu ul {
-		padding-left: var(--ip-menu-padding-right);
+		margin: 0 var(--ip-menu-padding-right);
 		justify-content: space-around;
 	}
 
@@ -2135,17 +2152,6 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 
 /* Hover-capable pointers. */
 @media (hover: hover) {
-	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
-	.ip_header .menu ul li:not(.active) a:hover,
-	.ip_header .menu ul li:not(.active) a:focus-visible,
-	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
-	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
-		--ip-menu-scale: var(--ip-menu-hover-scale);
-		z-index: 1;
-		color: var(--logo-color);
-		font-weight: 700;
-		opacity: 1;
-	}
 
 	.ip_contact_dock__actions a:hover {
 		opacity: 1;
