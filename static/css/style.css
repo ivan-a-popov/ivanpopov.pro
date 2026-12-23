@@ -910,7 +910,7 @@ html,
 	--ip-home-rule-gap: clamp(16px, calc(18px + 1.2vw), 30px);
 	--ip-home-rule-width: clamp(40px, calc(25px + 2.5vw), 70px);
 	--ip-home-rule-height: clamp(3px, calc(2px + 0.15vw), 5px);
-	--ip-home-headline-gap: clamp(24px, calc(12px + 1.4vw), 35px);
+	--ip-home-social-gap: clamp(36px, calc(20px + 1.8vw), 48px);
 	padding: 20px;
 }
 
@@ -930,7 +930,7 @@ html,
 
 .ip_headline_tagline {
 	margin-top: 8px;
-	margin-bottom: var(--ip-home-headline-gap);
+	margin-bottom: 0;
 	font-size: 1.2rem;
 	font-weight: 500;
 	line-height: 1.2;
@@ -980,6 +980,7 @@ html,
 	flex-direction: row;
 	align-items: center;
 	gap: 22px;
+	margin-top: var(--ip-home-social-gap);
 }
 
 .ip_home_social a {
