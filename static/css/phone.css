@@ -13,10 +13,8 @@
 		--ip-col-right: 100%;
 		/* Meets the base .875rem at 640px. A 1rem cap stayed flat at 16px
 		   from ~444px, then the base curve started again at .68rem. */
-		/* --ip-menu-font-size: clamp(.5rem, 3.5vw, .7rem);
-		--ip-menu-sub-size: calc(var(--ip-menu-font-size) * .7);
-		--ip-menu-sub-slot: clamp(.54rem, calc(3.636px + 0.7319vw), .95rem);
-		--ip-menu-active-scale: 1.4; */
+		--ip-menu-font-size: clamp(.7rem, 3.5vw, .875rem);
+		--ip-menu-active-scale: 1.5;
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 	}
 
@@ -43,8 +41,8 @@
 	   while the same gap sits unused on the right. Reserve the mark, then
 	   let space-between spend the spare width inside the row. */
 	.ip_header .menu ul {
-		padding-left: calc(var(--ip-logo-mark-size) + var(--ip-logo-menu-gap));
-		padding-right: var(--ip-menu-padding-right);
+		margin: 0 var(--ip-menu-padding-right);
+		justify-content: space-between;
 	}
 
 	.ip_mainpart .author_image {
