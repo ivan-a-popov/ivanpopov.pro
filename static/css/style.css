@@ -93,10 +93,10 @@
 /* THEME TOKENS END */
 
 /* BASE */
+/* Layout shell – wrapper variables, fixed header and footer */
 html {
 	background-color: var(--bg-color);
 }
-
 body {
 	margin: 0;
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
@@ -106,11 +106,9 @@ body {
 	color: var(--text-sub);
 	caret-color: transparent;
 }
-
 svg {
 	fill: currentcolor;
 }
-
 h2,
 h3 {
 	margin: 0;
@@ -118,7 +116,6 @@ h3 {
 	color: var(--text-main);
 }
 
-/* LAYOUT SHELL – wrapper variables, fixed header and footer */
 .ip_all_wrap {
 	box-sizing: border-box;
 	position: relative;
@@ -248,9 +245,6 @@ h3 {
 	display: flex;
 }
 
-/* .ip_header .menu ul li b {
-} */
-
 .ip_header .menu ul li a{
 	/* The invisible sub slot is part of the box, so flex centering parks the
 	   idle word a little above the bar midline. Scale origin is the seam:
@@ -357,6 +351,7 @@ h3 {
 	margin-left: 0.5rem;
 	fill: var(--text-main);
 }
+/* BASE END */
 
 /* ICONS */
 /* The icons are painted from inline SVG masks and inherit currentColor like a font glyph. */
@@ -390,6 +385,7 @@ h3 {
 .icon-quote-right:before {
 	transform: rotate(180deg);
 }
+/* ICONS END*/
 
 /*	ANIMATION (rollIn / rollOut) */
 .animated {
@@ -458,6 +454,8 @@ h3 {
 .rollOutBack {
 	animation-name: rollOutBack;
 }
+/*	ANIMATION END (rollIn / rollOut) */
+
 
 /*	MAINPART + SECTIONS */
 /* Geometry is final from first paint. The fixed opaque preloader covers it
@@ -468,7 +466,6 @@ h3 {
 	overflow: hidden;
 	visibility: visible;
 }
-
 /* Side portrait: real box by default (desktop LCP). Phones collapse it. */
 .ip_mainpart .author_image {
 	position: absolute;
@@ -1936,6 +1933,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	}
 
 	.ip_header .logo-label {
+		margin: 0 2px;
 		position: relative;
 		width: auto;
 		height: auto;
@@ -2030,22 +2028,22 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		cursor: none !important;
 	}
 }
+/* Desktop enhancements from 1200px. */
+@media (min-width: 1200px) {
+	.ip_all_wrap {
+	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
+	/* Grows with the viewport and stops at the defined max size asset.
+	   Bar follows the mark, otherwise the square is clipped at the top. */
+		--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size)) * 2));
+	}
+}
 
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
-	.ip_all_wrap {
-		/* Grows with the viewport and stops at the defined max size asset.
-			   Bar follows the mark, otherwise the square is clipped at the top. */
-		--ip-logo-mark-size: clamp(42px, 5vw, 54px);
-		--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size)) * 2));
-	}
-
-	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
 	.ip_header .menu ul {
 		margin: 0 var(--ip-menu-padding-right);
 		justify-content: space-around;
 	}
-
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
 	}
