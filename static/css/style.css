@@ -1013,10 +1013,7 @@ html,
 }
 
 /* CONTACT DOCK */
-/* Persistent contact dock – chrome, not in-flow. Hidden on #home (icons
-   already sit in the copy), except while the price popup covers those
-   icons. Visible when another section is .active, and on deep-link first
-   paint via html[data-ip-section]. */
+/* Persistent contact dock – chrome, not in-flow. Visible on every section. */
 .ip_contact_dock {
 	--ip-paper: #efe6d0;
 	--ip-paper-ink: #1a1510;
@@ -1028,13 +1025,6 @@ html,
 	overflow: visible;
 	z-index: 16;
 	pointer-events: none;
-	opacity: 0;
-	visibility: hidden;
-	transition: opacity .28s ease, visibility 0s linear .28s;
-}
-
-html[data-ip-section] .ip_contact_dock,
-html.ip-off-home .ip_contact_dock {
 	opacity: 1;
 	visibility: visible;
 	transition: opacity .28s ease, visibility 0s linear 0s;
@@ -1044,21 +1034,6 @@ html.ip-off-home .ip_contact_dock {
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity .2s ease, visibility 0s linear .2s;
-}
-
-
-/* Snap the shell away after the exit scale. transition: none has to win
-   here, including over the home/off-home show rules, or the bar's resting
-   spring plays on the way out and the envelope flashes back. */
-html:not(.ip-off-home) .ip_contact_dock.is-concealed,
-html.ip-off-home .ip_contact_dock.is-concealed,
-.ip_contact_dock.is-concealed,
-.ip_contact_dock.is-concealed .ip_contact_dock__bar {
-	opacity: 0;
-	visibility: hidden;
-	transform: none;
-	pointer-events: none;
-	transition: none;
 }
 
 .ip_contact_dock__bar {
@@ -1243,7 +1218,6 @@ html.ip-off-home .ip_contact_dock.is-concealed,
 @media (prefers-reduced-motion: reduce) {
 
 	.ip_contact_dock,
-	html.ip-off-home .ip_contact_dock,
 	.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock,
 	.ip_contact_dock__bar,
 	.ip_contact_dock__actions,

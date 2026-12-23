@@ -63,14 +63,9 @@ function ip_service_popup() {
 		descWrap.setAttribute('tabindex', '-1');
 	}
 	function setChromeInert(on) {
-		var keepDock = on && modalBox.classList.contains('ip_modalbox--price');
 		['.ip_header', '.ip_mainpart', '.ip_footer', '.ip_contact_dock'].forEach(function (sel) {
 			var el = ip_one(sel);
 			if (!el) {
-				return;
-			}
-			if (keepDock && sel === '.ip_contact_dock') {
-				el.removeAttribute('inert');
 				return;
 			}
 			if (on) {
@@ -78,26 +73,6 @@ function ip_service_popup() {
 			} else {
 				el.removeAttribute('inert');
 			}
-		});
-	}
-	function dockTabbables() {
-		if (!modalBox.classList.contains('ip_modalbox--price')) {
-			return [];
-		}
-		var dock = ip_contact_dock_el();
-		if (!dock) {
-			return [];
-		}
-		return ip_all('a[href], button:not([disabled])', dock).filter(function (el) {
-			if (el.closest('[inert]')) {
-				return false;
-			}
-			var hidden = el.closest('[aria-hidden="true"]');
-			if (hidden && dock.contains(hidden)) {
-				return false;
-			}
-			var style = getComputedStyle(el);
-			return style.visibility !== 'hidden' && style.display !== 'none';
 		});
 	}
 	function popupTabbables() {
@@ -198,13 +173,8 @@ function ip_service_popup() {
 				ip_focus_section(ip_active_section());
 			}
 			// After this keydown, so Escape that closed the popup does not
-			// also fold the strip it just opened. On #home the dock only
-			// stands in for the price list, so fold it with the popup.
-			if (document.documentElement.classList.contains('ip-off-home')) {
-				ip_contact_dock_schedule_demo();
-			} else {
-				ip_contact_dock_set_open(false);
-			}
+			// also fold the strip it just opened.
+			ip_contact_dock_schedule_demo();
 		}, 0);
 	}
 	serviceCards.forEach(function (card) {
@@ -303,7 +273,7 @@ function ip_service_popup() {
 		if (e.key !== 'Tab' || !modalBox.classList.contains('opened')) {
 			return;
 		}
-		var list = popupTabbables().concat(dockTabbables());
+		var list = popupTabbables();
 		if (!list.length) {
 			e.preventDefault();
 			if (descWrap) {
@@ -314,8 +284,7 @@ function ip_service_popup() {
 		var first = list[0];
 		var last = list[list.length - 1];
 		var active = document.activeElement;
-		var dock = ip_contact_dock_el();
-		var inside = modalBox.contains(active) || (dock && modalBox.classList.contains('ip_modalbox--price') && dock.contains(active));
+		var inside = modalBox.contains(active);
 		if (e.shiftKey) {
 			if (!inside || active === first || active === descWrap) {
 				e.preventDefault();

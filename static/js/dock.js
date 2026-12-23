@@ -1,16 +1,16 @@
 "use strict";
 
-// -------------  CONTACT DOCK (off-home envelope)  ---------------
-// Hidden on #home, where the contact icons sit in the copy. Section change:
-// the dock dims while the page rolls (is-transit) and settles when the new
-// section lands. The strip
-// opens 500ms after a popup closes or a subsection collapses back to closed
+// -------------  CONTACT DOCK  ---------------
+// Envelope in the corner on every section. Dims while a section rolls
+// (is-transit) and settles when the new section lands. The strip opens
+// 500ms after a popup closes or a subsection collapses back to closed
 // – not when one subsection replaces another, and not when the reader
-// reaches the end of a section. Hover and a tap on the envelope open it the
-// same way. Nothing keeps it open: it holds while the pointer is on it or a
-// contact link has focus, otherwise it folds.
+// reaches the end of a section. Hover and a tap on the envelope open it
+// the same way. Nothing keeps it open: it holds while the pointer is on
+// it or a contact link has keyboard focus, otherwise it folds.
 var ip_dock_land = null;
 var ip_dock_fold_timer = null;
+var ip_dock_demo_timer = null;
 // Mouse is over the dock. The hold timer does not run while this is set.
 var ip_dock_hover = false;
 // Tab moved focus. A pointer tap also focuses a link, and that must not
@@ -18,16 +18,28 @@ var ip_dock_hover = false;
 var ip_dock_keynav = false;
 // Matches .animated { animation-duration: 1.2s } – fallback if animationend misses.
 var IP_SECTION_ROLL_MS = 1200;
-// Dock fade-in when there is no roll (deep-link instant land).
-var IP_DOCK_FADE_MS = 280;
 // Unattended open, counted from the start of the unfold. Fold is the
 // closed-state transition.
 var IP_DOCK_HOLD_MS = 2500;
 var IP_DOCK_DEMO_DELAY_MS = 500;
-var ip_dock_demo_timer = null;
 
 function ip_contact_dock_el() {
 	return ip_one('.ip_contact_dock');
+}
+function ip_contact_dock_motion_ok() {
+	return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function ip_contact_dock_clear_fold() {
+	if (ip_dock_fold_timer) {
+		clearTimeout(ip_dock_fold_timer);
+		ip_dock_fold_timer = null;
+	}
+}
+function ip_contact_dock_cancel_demo() {
+	if (ip_dock_demo_timer) {
+		clearTimeout(ip_dock_demo_timer);
+		ip_dock_demo_timer = null;
+	}
 }
 function ip_contact_dock_unland() {
 	if (!ip_dock_land) {
@@ -39,68 +51,9 @@ function ip_contact_dock_unland() {
 	clearTimeout(ip_dock_land.timer);
 	ip_dock_land = null;
 }
-function ip_contact_dock_motion_ok() {
-	return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-function ip_contact_dock_clear_fold() {
-	if (ip_dock_fold_timer) {
-		clearTimeout(ip_dock_fold_timer);
-		ip_dock_fold_timer = null;
-	}
-}
-function ip_contact_dock_fold_if_idle() {
-	ip_dock_fold_timer = null;
-	if (ip_dock_hover) {
-		return;
-	}
-	var dock = ip_contact_dock_el();
-	if (!dock || !dock.classList.contains('is-open')) {
-		return;
-	}
-	// Keyboard focus on a contact link holds the strip. The envelope button
-	// stays focused after a tap, and a tapped link does too – neither holds.
+function ip_contact_dock_link_focused(dock) {
 	var actions = ip_one('.ip_contact_dock__actions', dock);
-	if (ip_dock_keynav && actions && actions.contains(document.activeElement)) {
-		return;
-	}
-	ip_contact_dock_set_open(false);
-}
-// Hover, a tap, and the demo share this. A pointer on the dock holds it.
-function ip_contact_dock_schedule_fold() {
-	ip_contact_dock_clear_fold();
-	if (ip_dock_hover) {
-		return;
-	}
-	var dock = ip_contact_dock_el();
-	if (!dock || !dock.classList.contains('is-open')) {
-		return;
-	}
-	ip_dock_fold_timer = setTimeout(ip_contact_dock_fold_if_idle, IP_DOCK_HOLD_MS);
-}
-function ip_contact_dock_cancel_demo() {
-	if (ip_dock_demo_timer) {
-		clearTimeout(ip_dock_demo_timer);
-		ip_dock_demo_timer = null;
-	}
-}
-// After a popup or a subsection finishes closing. Hover and a click still
-// open immediately; this only delays the unattended strip.
-function ip_contact_dock_schedule_demo() {
-	ip_contact_dock_cancel_demo();
-	if (!document.documentElement.classList.contains('ip-off-home')) {
-		return;
-	}
-	ip_dock_demo_timer = setTimeout(function () {
-		ip_dock_demo_timer = null;
-		if (ip_one('.ip_modalbox.opened')) {
-			return;
-		}
-		var section = ip_one('.ip_section.active');
-		if (section && section.querySelector('.ip_teaser.is-open')) {
-			return;
-		}
-		ip_contact_dock_reveal(true);
-	}, IP_DOCK_DEMO_DELAY_MS);
+	return ip_dock_keynav && actions && actions.contains(document.activeElement);
 }
 function ip_contact_dock_set_open(open) {
 	var dock = ip_contact_dock_el();
@@ -128,20 +81,48 @@ function ip_contact_dock_set_open(open) {
 		}
 	}
 }
+function ip_contact_dock_fold_if_idle() {
+	ip_dock_fold_timer = null;
+	if (ip_dock_hover) {
+		return;
+	}
+	var dock = ip_contact_dock_el();
+	if (!dock || !dock.classList.contains('is-open')) {
+		return;
+	}
+	// Keyboard focus on a contact link holds the strip. The envelope button
+	// stays focused after a tap, and a tapped link does too – neither holds.
+	if (ip_contact_dock_link_focused(dock)) {
+		return;
+	}
+	ip_contact_dock_set_open(false);
+}
+// Hover, a tap, and the demo share this. A pointer on the dock holds it.
+function ip_contact_dock_schedule_fold() {
+	ip_contact_dock_clear_fold();
+	if (ip_dock_hover) {
+		return;
+	}
+	var dock = ip_contact_dock_el();
+	if (!dock || !dock.classList.contains('is-open')) {
+		return;
+	}
+	ip_dock_fold_timer = setTimeout(ip_contact_dock_fold_if_idle, IP_DOCK_HOLD_MS);
+}
+function ip_contact_dock_popup_open() {
+	return !!ip_one('.ip_modalbox.opened');
+}
 // Full strip, then fold unless the pointer is already on it.
 // demo: slower open (is-demo) used after a popup or subsection closes.
 function ip_contact_dock_reveal(demo) {
 	var dock = ip_contact_dock_el();
-	if (!document.documentElement.classList.contains('ip-off-home')) {
-		return;
-	}
 	if (!dock || dock.classList.contains('is-open') || dock.classList.contains('is-transit')) {
 		return;
 	}
-	if (ip_one('.ip_modalbox.opened')) {
+	if (ip_contact_dock_popup_open()) {
 		return;
 	}
-	if (!ip_contact_dock_motion_ok()) {
+	if (demo && !ip_contact_dock_motion_ok()) {
 		return;
 	}
 	dock.classList.toggle('is-demo', !!demo);
@@ -149,6 +130,22 @@ function ip_contact_dock_reveal(demo) {
 	if (!ip_dock_hover) {
 		ip_contact_dock_schedule_fold();
 	}
+}
+// After a popup or a subsection finishes closing. Hover and a click still
+// open immediately; this only delays the unattended strip.
+function ip_contact_dock_schedule_demo() {
+	ip_contact_dock_cancel_demo();
+	ip_dock_demo_timer = setTimeout(function () {
+		ip_dock_demo_timer = null;
+		if (ip_contact_dock_popup_open()) {
+			return;
+		}
+		var section = ip_one('.ip_section.active');
+		if (section && section.querySelector('.ip_teaser.is-open')) {
+			return;
+		}
+		ip_contact_dock_reveal(true);
+	}, IP_DOCK_DEMO_DELAY_MS);
 }
 function ip_contact_dock_land(section) {
 	var dock = ip_contact_dock_el();
@@ -170,28 +167,25 @@ function ip_contact_dock_land(section) {
 			settle();
 		}
 	}
-	dock.classList.toggle('is-transit', rolling);
+	if (!rolling) {
+		settle();
+		return;
+	}
+	dock.classList.add('is-transit');
 	ip_dock_land = {
 		section: section,
-		onEnd: rolling ? onEnd : null,
-		timer: setTimeout(settle, rolling ? IP_SECTION_ROLL_MS + 50 : IP_DOCK_FADE_MS)
+		onEnd: onEnd,
+		timer: setTimeout(settle, IP_SECTION_ROLL_MS + 50)
 	};
-	if (rolling) {
-		section.addEventListener('animationend', onEnd);
-	}
+	section.addEventListener('animationend', onEnd);
 }
 function ip_contact_dock_on_section(href) {
-	var offHome = href !== '#home';
-	document.documentElement.classList.toggle('ip-off-home', offHome);
+	var dock = ip_contact_dock_el();
 	ip_contact_dock_cancel_demo();
 	ip_contact_dock_unland();
 	ip_contact_dock_set_open(false);
-	if (!offHome) {
-		var dock = ip_contact_dock_el();
-		if (dock) {
-			dock.classList.remove('is-transit');
-		}
-		return;
+	if (dock) {
+		dock.classList.remove('is-transit');
 	}
 	ip_contact_dock_land(ip_section_from_href(href));
 }
@@ -246,8 +240,7 @@ function ip_contact_dock_bind() {
 	});
 	dock.addEventListener('focusout', function () {
 		setTimeout(function () {
-			var actions = ip_one('.ip_contact_dock__actions', dock);
-			if (ip_dock_keynav && actions && actions.contains(document.activeElement)) {
+			if (ip_contact_dock_link_focused(dock)) {
 				return;
 			}
 			ip_contact_dock_schedule_fold();
@@ -260,7 +253,7 @@ function ip_contact_dock_bind() {
 		if (e.key !== 'Escape') {
 			return;
 		}
-		if (ip_one('.ip_modalbox.opened')) {
+		if (ip_contact_dock_popup_open()) {
 			return;
 		}
 		if (!dock.classList.contains('is-open')) {
@@ -268,7 +261,4 @@ function ip_contact_dock_bind() {
 		}
 		ip_contact_dock_set_open(false);
 	});
-	if (!document.documentElement.classList.contains('ip-off-home')) {
-		ip_contact_dock_set_open(false);
-	}
 }
