@@ -261,7 +261,7 @@ h3 {
 	/* Idle sits between body mute and the wordmark so it still reads on phones. */
 	color: color-mix(in srgb, var(--logo-color) 78%, var(--text-sub));
 	font-size: var(--ip-menu-font-size);
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1;
 	position: relative;
 	display: inline-grid;
@@ -275,7 +275,6 @@ h3 {
 .ip_header .menu ul li a b {
 	position: relative;
 	display: inline-block;
-	line-height: .8;
 	font-weight: 700;
 }
 
@@ -297,11 +296,12 @@ h3 {
 
 /* Magnify the whole link (main + sub) – lens sits on the active item. */
 .ip_header .menu ul li.active a,
+.ip_header .menu ul li a b,
 .ip_header .menu ul li.active .ip_menu_sub {
 	--ip-menu-scale: var(--ip-menu-active-scale);
 	z-index: 2;
 	color: var(--logo-color);
-	font-weight: 700;
+	font-weight: 800;
 	opacity: 1;
 }
 
