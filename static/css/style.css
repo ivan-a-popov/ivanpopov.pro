@@ -111,21 +111,11 @@ svg {
 	fill: currentcolor;
 }
 
-
 h2,
 h3 {
 	margin: 0;
 	padding: 0;
 	color: var(--text-main);
-}
-
-/* Desktop: native pointer replaced by the magic cursor. */
-@media (min-width: 768px) {
-
-	.ip_all_wrap[data-magic-cursor="show"],
-	.ip_all_wrap[data-magic-cursor="show"] * {
-		cursor: none !important;
-	}
 }
 
 /* PRELOADER */
@@ -447,25 +437,6 @@ html.skip-preloader #preloader {
 	opacity: 1;
 }
 
-@media (hover: hover) {
-
-	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
-	.ip_header .menu ul li:not(.active) a:hover,
-	.ip_header .menu ul li:not(.active) a:focus-visible {
-		--ip-menu-scale: var(--ip-menu-hover-scale);
-		--ip-menu-rise: var(--ip-menu-rise-hover);
-		z-index: 1;
-		color: var(--logo-color);
-		font-weight: 600;
-	}
-
-	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
-	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
-		--ip-menu-sub-grow: 1.2;
-		opacity: 1;
-	}
-}
-
 .ip_footer {
 	position: fixed;
 	bottom: 0;
@@ -502,99 +473,6 @@ html.skip-preloader #preloader {
 	margin-left: 0.5rem;
 	fill: var(--text-main);
 }
-
-@media (width >=640px) {
-
-	.ip_footer {
-		display: grid;
-		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		justify-content: stretch;
-	}
-
-	.ip_footer_fit {
-		width: 100%;
-		min-width: 0;
-		/* Column box, same width as the photo. The line inside reads this
-		   width: a container cannot size its own type from cqi. */
-		container-type: inline-size;
-		overflow: hidden;
-	}
-
-	.ip_footer .copyhuy {
-		justify-content: flex-start;
-		white-space: nowrap;
-		/* Keep 8px while the line fits, then shrink with the portrait so
-		   the INN never grows wider than the photo. */
-		font-size: min(var(--ip-footer-font-size), calc(100cqi / 26.2));
-	}
-
-	.ip_footer .copyhuy__mark {
-		margin-left: 1em;
-	}
-
-	.ip_header {
-		display: grid;
-		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		column-gap: 0;
-	}
-
-	.ip_header .logo {
-		display: block;
-		min-width: 0;
-		width: 100%;
-		padding-left: var(--ip-logo-padding-left);
-		/* Column width is the photo width; the lockup reads that box and
-		   shrinks with it, the same way .author_photo does. */
-		container-type: inline-size;
-		overflow: hidden;
-	}
-
-	.ip_header .logo .text {
-		align-items: center;
-		max-width: 100%;
-		/* 9.8em covers the mark (1/0.6), the gap, and "Ivan Popov. Pro."
-		   Keep the designed size while the column is wide enough. */
-		font-size: min(var(--ip-logo-font-size), calc(100cqi / 9.8));
-	}
-
-	.ip_header .logo-mark {
-		width: calc(1em / .6);
-		height: calc(1em / .6);
-	}
-
-	.ip_header .logo-label {
-		position: relative;
-		width: auto;
-		height: auto;
-		overflow: visible;
-		clip-path: none;
-	}
-
-	.ip_header .menu {
-		grid-column: 2;
-	}
-
-	.ip_header .menu ul {
-		padding-left: calc(clamp(12px, 2vw, 32px) + var(--ip-menu-padding-right));
-		padding-right: var(--ip-menu-padding-right);
-	}
-}
-
-@media (min-width: 1024px) {
-	.ip_all_wrap {
-		/* Grows with the viewport and stops at the defined max size asset.
-			   Bar follows the mark, otherwise the square is clipped at the top. */
-		--ip-logo-mark-size: clamp(42px, 5vw, 54px);
-		--ip-bar-height: max(var(--ip-logo-mark-size), calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size) + var(--ip-menu-sub-size)) + var(--ip-bar-pad-block)));
-	}
-
-	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
-	.ip_header .menu ul {
-		padding-left: var(--ip-menu-padding-right);
-		justify-content: space-around;
-	}
-}
-
 
 /* ICONS */
 /* The icons are painted from inline SVG masks and inherit currentColor like a font glyph. */
@@ -874,12 +752,6 @@ html,
 	scroll-behavior: smooth;
 }
 
-@media (min-width: 1024px) {
-	.ip_section .section_inner {
-		padding: 0 20px 20px;
-	}
-}
-
 /*	HOME */
 /* Phones: square photo stacked above the content. */
 .ip_home {
@@ -938,13 +810,6 @@ html,
 	--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 35%, #fff 65%);
 }
 
-@media (prefers-color-scheme: dark) {
-	.ip_headline_tagline {
-		--ip-tagline-shimmer-peak: #fff;
-		--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 12%, #fff 88%);
-	}
-}
-
 /* Left-to-right gleam on “с человеческим лицом” during each clip hold (see init.js). */
 @keyframes ip-tagline-shimmer {
 	0% {
@@ -953,25 +818,6 @@ html,
 
 	100% {
 		background-position: -30% center;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.ip_headline_tagline.is-shimmer {
-		background-image: linear-gradient(90deg,
-				var(--text-main) 0%,
-				var(--text-main) 32%,
-				var(--ip-tagline-shimmer-shoulder) 42%,
-				var(--ip-tagline-shimmer-peak) 50%,
-				var(--ip-tagline-shimmer-shoulder) 58%,
-				var(--text-main) 68%,
-				var(--text-main) 100%);
-		background-size: 340% 100%;
-		background-clip: text;
-		-webkit-background-clip: text;
-		color: transparent;
-		-webkit-text-fill-color: transparent;
-		animation: ip-tagline-shimmer 2000ms ease-out 1;
 	}
 }
 
@@ -1000,17 +846,6 @@ html,
 	width: 42px;
 	height: 42px;
 	display: block;
-}
-
-/* QR, price and mail glyphs are dark fills on transparent – <img>, so they
-   can't inherit currentColor. Invert them in dark mode. */
-@media (prefers-color-scheme: dark) {
-
-	.ip_home_social a.ip_qr_open img,
-	.ip_home_social a.ip_price_open img,
-	.ip_home_social a.ip_mail img {
-		filter: invert(1);
-	}
 }
 
 /* CONTACT DOCK */
@@ -1200,80 +1035,10 @@ html,
 	transition: transform .2s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-	.ip_contact_dock__actions a.ip_mail img {
-		filter: invert(1);
-	}
-}
-
-@media (hover: hover) {
-	.ip_contact_dock__actions a:hover {
-		opacity: 1;
-	}
-
-	.ip_contact_dock__actions a:hover img {
-		transform: scale(1.3);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	.ip_contact_dock,
-	.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock,
-	.ip_contact_dock__bar,
-	.ip_contact_dock__actions,
-	.ip_contact_dock__actions a,
-	.ip_contact_dock__toggle {
-		transition: none;
-	}
-
-	.ip_contact_dock.is-transit .ip_contact_dock__bar {
-		opacity: 1;
-		transform: none;
-	}
-
-	.ip_contact_dock.is-demo.is-open .ip_contact_dock__actions {
-		transition: none;
-	}
-
-	.ip_contact_dock__actions a:hover,
-	.ip_contact_dock__actions a:hover img {
-		transform: none;
-	}
-}
 /* CONTACT DOCK END */
 
 .qr_hidden_details {
 	display: none;
-}
-
-
-/* 640px+: side portrait replaces the stacked photo; content centers vertically. */
-@media (width >= 640px) {
-	.ip_home {
-		height: 100%;
-		min-height: 0;
-		flex-direction: row;
-		align-items: center;
-	}
-
-	.ip_home_photo {
-		display: none;
-	}
-}
-
-@media (min-width: 1024px) {
-	.ip_home_copy {
-		padding:50px;
-	}
-
-	.ip_headline {
-		font-size: 1.375rem;
-	}
-
-	.ip_headline_tagline {
-		font-size: 1.25rem;
-	}
 }
 
 /* ABOUT / WHY (text sections) */
@@ -1353,37 +1118,11 @@ html,
 	transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.testimonial-author {
-	margin: 20px 30px;
-}
-
-
 .ip_section p a:hover,
 .ip_section .testimonial-author .info a:hover,
 .ip_modalbox p a:hover {
 	color: var(--accent);
 	text-decoration-color: transparent;
-}
-
-@media (min-width: 1024px) {
-
-	/* Pull the title row (word + clipped hairline) off both column edges. */
-	.ip_title {
-		margin-inline: clamp(16px, 2.5vw, 40px);
-	}
-
-	.ip_title> :is(span, h2) {
-		letter-spacing: 3px;
-	}
-
-	.ip_title> :is(span, h2):after {
-		margin-left: 20px;
-	}
-
-	.ip_title--right> :is(span, h2):after {
-		margin-left: 0;
-		margin-right: 20px;
-	}
 }
 
 .ip_teaser+.ip_teaser {
@@ -1405,21 +1144,6 @@ html,
 
 .ip_info .left {
 	margin-bottom: 0.75em;
-}
-
-/* Single column below 1024px, two columns from there. */
-@media (width >=1024px) {
-	.ip_info .wrapper {
-		display: flex;
-		justify-content: space-between;
-		gap: clamp(20px, 1vw, 30px);
-
-		>.left,
-		>.right {
-			flex: 1 1 0;
-			min-width: 0;
-		}
-	}
 }
 
 .ip_fold {
@@ -1449,17 +1173,6 @@ html,
 
 	.ip_fold--lines {
 		--ip-peek: 4lh;
-	}
-}
-
-@media (width < 1024px) {
-	.ip_fold--narrow {
-		display: grid;
-		grid-template-rows: 0fr;
-	}
-
-	.ip_teaser.is-open .ip_fold--narrow {
-		grid-template-rows: 1fr;
 	}
 }
 
@@ -1541,19 +1254,6 @@ html,
 	left: 0.15em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-	.ip_fold,
-	.ip_fold--narrow,
-	.ip_fold>.ip_fold__clip::after {
-		transition: none;
-	}
-
-	.ip_teaser .ip_title> :is(span, h2)::before {
-		transition: none;
-	}
-}
-
 /* PARTNERS (about) */
 .ip_partners {
 	list-style: none;
@@ -1625,18 +1325,6 @@ html,
 	transform: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-	.partner-card:hover .partner-card__logo,
-	.partner-card:hover .partner-card__lockup {
-		transform: scale(1.15);
-	}
-
-	.partner-card:hover .partner-card__lockup .partner-card__logo {
-		transform: none;
-	}
-}
-
 /* "Открыть описание" – hover/focus with a pointer, always visible on touch.
    The overlay link stays the hit target. */
 .partner-card::after,
@@ -1662,10 +1350,6 @@ html,
 	background: var(--bg-color);
 }
 
-.ip_service .service-card .service-card__summary {
-	position: relative;
-}
-
 .ip_service .service-card .service-card__summary::after {
 	top: calc(100% + 8px);
 }
@@ -1674,144 +1358,8 @@ html,
 	color: var(--card-hover-summary);
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-	.partner-card::after,
-	.ip_service .service-card .service-card__summary::after {
-		transition: opacity .2s ease;
-	}
-
-	.partner-card:hover::after,
-	.partner-card:focus-within::after,
-	.ip_service .service-card:hover .service-card__summary::after,
-	.ip_service .service-card:focus-within .service-card__summary::after {
-		opacity: 1;
-	}
-}
-
-@media (hover: none) {
-	.partner-card::after {
-		opacity: 1;
-	}
-
-	/* Service cards: a corner glyph instead of the always-on caption.
-	   The whole card stays the hit target. */
-	.ip_service .service-card .service-card__summary::after {
-		content: none;
-	}
-
-	.ip_service .service-card::after {
-		content: "";
-		position: absolute;
-		z-index: 6;
-		right: 12px;
-		bottom: 12px;
-		width: 22px;
-		height: 22px;
-		background-color: var(--text-muted);
-		pointer-events: none;
-		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M419-80q-28 0-52.5-12T325-126L107-403l19-20q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v472l-97-60 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H461v-80h219q50 0 85 35t35 85v160q0 66-47 113T640-80H419ZM167-620q-13-22-20-47.5t-7-52.5q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52.5T513-620l-69-40q8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5l-69 40Zm335 280Z'/%3E%3C/svg%3E");
-		mask-repeat: no-repeat;
-		mask-position: center;
-		mask-size: contain;
-	}
-
-	.ip_service .service-card:hover::after {
-		background-color: var(--card-hover-summary);
-	}
-}
-
 .partner_hidden_details {
 	display: none;
-}
-
-@media (width >=640px) {
-	.ip_partners {
-		grid-template-columns: repeat(6, minmax(0, 1fr));
-		gap: 16px 20px;
-	}
-
-	.ip_partners>li {
-		grid-column: span 2;
-	}
-
-	.ip_partners>li:nth-last-child(2):nth-child(3n + 1) {
-		grid-column: 2 / span 2;
-	}
-
-	.ip_partners>li:last-child:nth-child(3n + 2) {
-		grid-column: 4 / span 2;
-	}
-
-	.ip_partners>li:last-child:nth-child(3n + 1) {
-		grid-column: 3 / span 2;
-	}
-
-	.partner-card {
-		--partner-logo-h: 48px;
-		min-height: 96px;
-	}
-
-	.partner-card__lockup {
-		gap: 10px;
-	}
-
-	.partner-card__mark {
-		height: 40px;
-	}
-
-	.partner-card__logo {
-		height: 48px;
-	}
-
-	.partner-card__lockup .partner-card__logo {
-		max-width: calc(100% - 50px);
-	}
-}
-
-@media (min-width: 1024px) {
-	.ip_partners {
-		gap: 22px 32px;
-	}
-
-	.partner-card {
-		--partner-logo-h: 58px;
-		min-height: 116px;
-		padding: 22px 18px;
-	}
-
-	.partner-card__lockup {
-		gap: 12px;
-	}
-
-	.partner-card__mark {
-		height: 48px;
-	}
-
-	.partner-card__logo {
-		height: 58px;
-	}
-
-	.partner-card__lockup .partner-card__logo {
-		max-width: calc(100% - 60px);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	.partner-card::after,
-	.ip_service .service-card .service-card__summary::after,
-	.partner-card__logo,
-	.partner-card__lockup {
-		transition: none;
-	}
-
-	.partner-card:hover .partner-card__logo,
-	.partner-card:hover .partner-card__lockup,
-	.partner-card:focus-within .partner-card__logo,
-	.partner-card:focus-within .partner-card__lockup {
-		transform: none;
-	}
 }
 
 /* TESTIMONIALS – stacked list on every viewport (same as the phone layout). */
@@ -1837,31 +1385,6 @@ html,
 	margin: 10px;
 }
 
-.testimonials .testimonial-quote:before {
-	position: absolute;
-	content: "";
-	height: 0;
-	width: 0;
-	top: 100%;
-	left: 50px;
-	border: solid transparent;
-	border-top-color: var(--quote-border);
-	border-width: 0;
-}
-
-.testimonials .testimonial-quote:after {
-	position: absolute;
-	content: "";
-	top: 100%;
-	left: 50px;
-	height: 0;
-	width: 0;
-	border: solid transparent;
-	border-top-color: var(--quote-fill);
-	border-width: 0;
-	margin-left: 2px;
-}
-
 .testimonials .testimonial-quote i {
 	position: absolute;
 	z-index: 1;
@@ -1881,6 +1404,7 @@ html,
 .testimonials .testimonial-author {
 	display: flex;
 	align-items: center;
+	margin: 20px 30px;
 	padding-left: 20px;
 }
 
@@ -1915,12 +1439,6 @@ html,
 	margin-bottom: 2px;
 	font-weight: 600;
 	color: var(--text-main);
-}
-
-@media (min-width: 1024px) {
-	.testimonials .testimonial-quote {
-		padding: 30px;
-	}
 }
 
 /*	SERVICES */
@@ -1982,6 +1500,7 @@ html,
 }
 
 .ip_service .service-card .service-card__summary {
+	position: relative;
 	font-size: max(.875rem, calc(16 * var(--dot)));
 }
 
@@ -1997,18 +1516,6 @@ html,
 .ip_service .popup_service_image,
 .ip_service .service_hidden_details {
 	display: none;
-}
-
-@media (width >=1024px) {
-	.ip_service .service_list ul li {
-		width: calc(50% - 5px);
-	}
-
-	/* A card is ~277u tall, so three 2-up rows take ~830u; the dvh term keeps
-	   them inside the viewport below the header/footer (~140px) when possible. */
-	.ip_service .service-card {
-		--dot: clamp(.8px, min(.294cqi, (100dvh - 140px) / 830), 1.15px);
-	}
 }
 
 /*	MODALBOX (service popup) */
@@ -2138,8 +1645,8 @@ html,
 
 .ip_modalbox .service_popup_informations .service-popup__close a {
 	display: block;
-	width: 44px;
-	height: 44px;
+	width: 40px;
+	height: 40px;
 	text-decoration: none;
 	color: #fff;
 	border: 2px solid rgba(255, 255, 255, .85);
@@ -2234,23 +1741,6 @@ html,
 	width: calc(100vw - 10px);
 }
 
-@media (width >=640px) {
-	.ip_modalbox.ip_modalbox--partner {
-		position: absolute;
-	}
-
-	.ip_modalbox.ip_modalbox--partner .box_inner {
-		left: calc(var(--ip-col-left) + clamp(20px, 2.8vw, 40px));
-		width: min(40rem, calc(var(--ip-col-right) - 2 * clamp(20px, 2.8vw, 40px)));
-		max-width: calc(100% - var(--ip-col-left) - clamp(20px, 2.8vw, 40px));
-		transform: translateY(-20px);
-	}
-
-	.ip_modalbox.opened.ip_modalbox--partner .box_inner {
-		transform: translateY(0);
-	}
-}
-
 .ip_modalbox.ip_modalbox--partner .description_wrap,
 .ip_modalbox.ip_modalbox--qr .description_wrap,
 .ip_modalbox.ip_modalbox--price .description_wrap {
@@ -2293,7 +1783,7 @@ html,
 	display: block;
 	width: auto;
 	max-width: min(220px, 46%);
-	height: 40px;
+	height: 44px;
 	object-fit: contain;
 	flex-shrink: 0;
 	background: #fff;
@@ -2304,8 +1794,8 @@ html,
 }
 
 .ip_modalbox .partner-popup__logo--mark {
-	width: 48px;
-	height: 48px;
+	width: 52px;
+	height: 52px;
 	max-width: none;
 	padding: 0;
 	background: transparent;
@@ -2320,10 +1810,15 @@ html,
 	flex: 1;
 }
 
-.ip_modalbox .partner-popup__title h3,
+.ip_modalbox .partner-popup__title h3 {
+	font-size: 1.25rem;
+	color: var(--text-main);
+	text-shadow: none;
+}
+
 .ip_modalbox .qr-popup__title h3,
 .ip_modalbox .price-popup__title h3 {
-	font-size: 1.25rem;
+	font-size: 1.2rem;
 	color: var(--text-main);
 	text-shadow: none;
 }
@@ -2404,10 +1899,6 @@ html,
 	color: #fff;
 	border-color: #fff;
 	background: rgba(0, 0, 0, .5);
-}
-
-.ip_modalbox.ip_modalbox--price .description_wrap {
-	overflow: visible;
 }
 
 .ip_modalbox.ip_modalbox--qr .service_popup_informations .descriptions {
@@ -2516,10 +2007,6 @@ html,
 	cursor: pointer;
 }
 
-/* .ip_modalbox .price-popup__choose:hover {
-	text-decoration-color: transparent;
-} */
-
 .ip_modalbox .price-popup__table tbody tr:last-child th,
 .ip_modalbox .price-popup__table tbody tr:last-child td {
 	padding-bottom: 0;
@@ -2569,26 +2056,11 @@ html,
 .ip_modalbox .qr-popup__title h3,
 .ip_modalbox .price-popup__title h3 {
 	margin: 0;
-	font-size: 1.2rem;
 	line-height: 1.25;
 }
 
-.ip_modalbox .partner-popup__logo {
-	height: 44px;
-}
-
-.ip_modalbox .partner-popup__logo--mark {
-	width: 52px;
-	height: 52px;
-}
-
-.ip_modalbox .service_popup_informations .service-popup__close a {
-	width: 40px;
-	height: 40px;
-}
-
-
 /*	MAGIC CURSOR (desktop only) */
+
 .mouse-cursor {
 	display: none;
 	position: fixed;
@@ -2665,12 +2137,6 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	border-color: var(--cursor-invert);
 }
 
-@media (min-width: 1024px) {
-	.mouse-cursor {
-		display: block;
-	}
-}
-
 /* SWIPE NAVIGATION (dots built by JS) */
 .ip_swipe_nav {
 	display: block;
@@ -2715,7 +2181,381 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
+/* Wide layout from 640px. */
+@media (width >=640px) {
+	.ip_footer {
+		display: grid;
+		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+		justify-content: stretch;
+	}
+
+	.ip_footer_fit {
+		width: 100%;
+		min-width: 0;
+		/* Column box, same width as the photo. The line inside reads this
+		   width: a container cannot size its own type from cqi. */
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.ip_footer .copyhuy {
+		justify-content: flex-start;
+		white-space: nowrap;
+		/* Keep 8px while the line fits, then shrink with the portrait so
+		   the INN never grows wider than the photo. */
+		font-size: min(var(--ip-footer-font-size), calc(100cqi / 26.2));
+	}
+
+	.ip_footer .copyhuy__mark {
+		margin-left: 1em;
+	}
+
+	.ip_header {
+		display: grid;
+		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+		column-gap: 0;
+	}
+
+	.ip_header .logo {
+		display: block;
+		min-width: 0;
+		width: 100%;
+		padding-left: var(--ip-logo-padding-left);
+		/* Column width is the photo width; the lockup reads that box and
+		   shrinks with it, the same way .author_photo does. */
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.ip_header .logo .text {
+		align-items: center;
+		max-width: 100%;
+		/* 9.8em covers the mark (1/0.6), the gap, and "Ivan Popov. Pro."
+		   Keep the designed size while the column is wide enough. */
+		font-size: min(var(--ip-logo-font-size), calc(100cqi / 9.8));
+	}
+
+	.ip_header .logo-mark {
+		width: calc(1em / .6);
+		height: calc(1em / .6);
+	}
+
+	.ip_header .logo-label {
+		position: relative;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+	}
+
+	.ip_header .menu {
+		grid-column: 2;
+	}
+
+	.ip_header .menu ul {
+		padding-left: calc(clamp(12px, 2vw, 32px) + var(--ip-menu-padding-right));
+		padding-right: var(--ip-menu-padding-right);
+	}
+
+	/* 640px+: side portrait replaces the stacked photo; content centers vertically. */
+	.ip_home {
+		height: 100%;
+		min-height: 0;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.ip_home_photo {
+		display: none;
+	}
+
+	.ip_partners {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 16px 20px;
+	}
+
+	.ip_partners>li {
+		grid-column: span 2;
+	}
+
+	.ip_partners>li:nth-last-child(2):nth-child(3n + 1) {
+		grid-column: 2 / span 2;
+	}
+
+	.ip_partners>li:last-child:nth-child(3n + 2) {
+		grid-column: 4 / span 2;
+	}
+
+	.ip_partners>li:last-child:nth-child(3n + 1) {
+		grid-column: 3 / span 2;
+	}
+
+	.partner-card {
+		--partner-logo-h: 48px;
+		min-height: 96px;
+	}
+
+	.partner-card__lockup {
+		gap: 10px;
+	}
+
+	.partner-card__mark {
+		height: 40px;
+	}
+
+	.partner-card__logo {
+		height: 48px;
+	}
+
+	.partner-card__lockup .partner-card__logo {
+		max-width: calc(100% - 50px);
+	}
+
+	.ip_modalbox.ip_modalbox--partner {
+		position: absolute;
+	}
+
+	.ip_modalbox.ip_modalbox--partner .box_inner {
+		left: calc(var(--ip-col-left) + clamp(20px, 2.8vw, 40px));
+		width: min(40rem, calc(var(--ip-col-right) - 2 * clamp(20px, 2.8vw, 40px)));
+		max-width: calc(100% - var(--ip-col-left) - clamp(20px, 2.8vw, 40px));
+		transform: translateY(-20px);
+	}
+
+	.ip_modalbox.opened.ip_modalbox--partner .box_inner {
+		transform: translateY(0);
+	}
+}
+
+/* Native pointer is replaced from 768px; the drawn cursor appears at 1024px. */
+@media (min-width: 768px) {
+
+	.ip_all_wrap[data-magic-cursor="show"],
+	.ip_all_wrap[data-magic-cursor="show"] * {
+		cursor: none !important;
+	}
+}
+
+/* Desktop enhancements from 1024px. */
+@media (min-width: 1024px) {
+	.ip_all_wrap {
+		/* Grows with the viewport and stops at the defined max size asset.
+			   Bar follows the mark, otherwise the square is clipped at the top. */
+		--ip-logo-mark-size: clamp(42px, 5vw, 54px);
+		--ip-bar-height: max(var(--ip-logo-mark-size), calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size) + var(--ip-menu-sub-size)) + var(--ip-bar-pad-block)));
+	}
+
+	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
+	.ip_header .menu ul {
+		padding-left: var(--ip-menu-padding-right);
+		justify-content: space-around;
+	}
+
+	.ip_section .section_inner {
+		padding: 0 20px 20px;
+	}
+
+	.ip_home_copy {
+		padding:50px;
+	}
+
+	.ip_headline {
+		font-size: 1.375rem;
+	}
+
+	.ip_headline_tagline {
+		font-size: 1.25rem;
+	}
+
+	/* Pull the title row (word + clipped hairline) off both column edges. */
+	.ip_title {
+		margin-inline: clamp(16px, 2.5vw, 40px);
+	}
+
+	.ip_title> :is(span, h2) {
+		letter-spacing: 3px;
+	}
+
+	.ip_title> :is(span, h2):after {
+		margin-left: 20px;
+	}
+
+	.ip_title--right> :is(span, h2):after {
+		margin-left: 0;
+		margin-right: 20px;
+	}
+
+	/* Single column below 1024px, two columns from there. */
+	.ip_info .wrapper {
+		display: flex;
+		justify-content: space-between;
+		gap: clamp(20px, 1vw, 30px);
+
+		>.left,
+		>.right {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
+
+	.ip_partners {
+		gap: 22px 32px;
+	}
+
+	.partner-card {
+		--partner-logo-h: 58px;
+		min-height: 116px;
+		padding: 22px 18px;
+	}
+
+	.partner-card__lockup {
+		gap: 12px;
+	}
+
+	.partner-card__mark {
+		height: 48px;
+	}
+
+	.partner-card__logo {
+		height: 58px;
+	}
+
+	.partner-card__lockup .partner-card__logo {
+		max-width: calc(100% - 60px);
+	}
+
+	.testimonials .testimonial-quote {
+		padding: 30px;
+	}
+
+	.ip_service .service_list ul li {
+		width: calc(50% - 5px);
+	}
+
+	/* A card is ~277u tall, so three 2-up rows take ~830u; the dvh term keeps
+	   them inside the viewport below the header/footer (~140px) when possible. */
+	.ip_service .service-card {
+		--dot: clamp(.8px, min(.294cqi, (100dvh - 140px) / 830), 1.15px);
+	}
+
+	.mouse-cursor {
+		display: block;
+	}
+}
+
+/* Below 1024px. */
+@media (width < 1024px) {
+	.ip_fold--narrow {
+		display: grid;
+		grid-template-rows: 0fr;
+	}
+
+	.ip_teaser.is-open .ip_fold--narrow {
+		grid-template-rows: 1fr;
+	}
+}
+
+/* Hover-capable pointers. */
+@media (hover: hover) {
+	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
+	.ip_header .menu ul li:not(.active) a:hover,
+	.ip_header .menu ul li:not(.active) a:focus-visible {
+		--ip-menu-scale: var(--ip-menu-hover-scale);
+		--ip-menu-rise: var(--ip-menu-rise-hover);
+		z-index: 1;
+		color: var(--logo-color);
+		font-weight: 600;
+	}
+
+	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
+	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
+		--ip-menu-sub-grow: 1.2;
+		opacity: 1;
+	}
+
+	.ip_contact_dock__actions a:hover {
+		opacity: 1;
+	}
+
+	.ip_contact_dock__actions a:hover img {
+		transform: scale(1.3);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.partner-card:hover .partner-card__logo,
+	.partner-card:hover .partner-card__lockup {
+		transform: scale(1.15);
+	}
+
+	.partner-card:hover .partner-card__lockup .partner-card__logo {
+		transform: none;
+	}
+
+	.partner-card::after,
+	.ip_service .service-card .service-card__summary::after {
+		transition: opacity .2s ease;
+	}
+
+	.partner-card:hover::after,
+	.partner-card:focus-within::after,
+	.ip_service .service-card:hover .service-card__summary::after,
+	.ip_service .service-card:focus-within .service-card__summary::after {
+		opacity: 1;
+	}
+}
+
+/* No-hover pointers. */
+@media (hover: none) {
+	.partner-card::after {
+		opacity: 1;
+	}
+
+	/* Service cards: a corner glyph instead of the always-on caption.
+	   The whole card stays the hit target. */
+	.ip_service .service-card .service-card__summary::after {
+		content: none;
+	}
+
+	.ip_service .service-card::after {
+		content: "";
+		position: absolute;
+		z-index: 6;
+		right: 12px;
+		bottom: 12px;
+		width: 22px;
+		height: 22px;
+		background-color: var(--text-muted);
+		pointer-events: none;
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M419-80q-28 0-52.5-12T325-126L107-403l19-20q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v472l-97-60 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H461v-80h219q50 0 85 35t35 85v160q0 66-47 113T640-80H419ZM167-620q-13-22-20-47.5t-7-52.5q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52.5T513-620l-69-40q8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5l-69 40Zm335 280Z'/%3E%3C/svg%3E");
+		mask-repeat: no-repeat;
+		mask-position: center;
+		mask-size: contain;
+	}
+
+	.ip_service .service-card:hover::after {
+		background-color: var(--card-hover-summary);
+	}
+}
+
+/* Dark-theme component overrides. Token values stay at the top. */
 @media (prefers-color-scheme: dark) {
+	.ip_headline_tagline {
+		--ip-tagline-shimmer-peak: #fff;
+		--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 12%, #fff 88%);
+	}
+
+	/* QR, price and mail glyphs are dark fills on transparent – <img>, so they
+	   can't inherit currentColor. Invert them in dark mode. */
+	.ip_home_social a.ip_qr_open img,
+	.ip_home_social a.ip_price_open img,
+	.ip_home_social a.ip_mail img {
+		filter: invert(1);
+	}
+
+	.ip_contact_dock__actions a.ip_mail img {
+		filter: invert(1);
+	}
 
 	/* Mirror light-theme dots: muted fill + contrasting halo instead of bright white. */
 	.ip_swipe_nav ul li .dot {
@@ -2729,7 +2569,71 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	}
 }
 
-/* Touch devices keep the dots at any width (higher specificity here). */
-.ip_all_wrap.has-touch .ip_swipe_nav {
-	display: block;
+/* Motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.ip_headline_tagline.is-shimmer {
+		background-image: linear-gradient(90deg,
+				var(--text-main) 0%,
+				var(--text-main) 32%,
+				var(--ip-tagline-shimmer-shoulder) 42%,
+				var(--ip-tagline-shimmer-peak) 50%,
+				var(--ip-tagline-shimmer-shoulder) 58%,
+				var(--text-main) 68%,
+				var(--text-main) 100%);
+		background-size: 340% 100%;
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+		animation: ip-tagline-shimmer 2000ms ease-out 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ip_contact_dock,
+	.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock,
+	.ip_contact_dock__bar,
+	.ip_contact_dock__actions,
+	.ip_contact_dock__actions a,
+	.ip_contact_dock__toggle {
+		transition: none;
+	}
+
+	.ip_contact_dock.is-transit .ip_contact_dock__bar {
+		opacity: 1;
+		transform: none;
+	}
+
+	.ip_contact_dock.is-demo.is-open .ip_contact_dock__actions {
+		transition: none;
+	}
+
+	.ip_contact_dock__actions a:hover,
+	.ip_contact_dock__actions a:hover img {
+		transform: none;
+	}
+
+	.ip_fold,
+	.ip_fold--narrow,
+	.ip_fold>.ip_fold__clip::after {
+		transition: none;
+	}
+
+	.ip_teaser .ip_title> :is(span, h2)::before {
+		transition: none;
+	}
+
+	.partner-card::after,
+	.ip_service .service-card .service-card__summary::after,
+	.partner-card__logo,
+	.partner-card__lockup {
+		transition: none;
+	}
+
+	.partner-card:hover .partner-card__logo,
+	.partner-card:hover .partner-card__lockup,
+	.partner-card:focus-within .partner-card__logo,
+	.partner-card:focus-within .partner-card__lockup {
+		transform: none;
+	}
 }

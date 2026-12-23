@@ -22,10 +22,6 @@
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
 	}
 
-	.ip_footer {
-		justify-content: center;
-	}
-
 	.ip_footer_fit {
 		width: 100%;
 		display: flex;
