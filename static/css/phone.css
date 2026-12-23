@@ -13,9 +13,10 @@
 		--ip-col-right: 100%;
 		/* Meets the base .875rem at 640px. A 1rem cap stayed flat at 16px
 		   from ~444px, then the base curve started again at .68rem. */
-		--ip-menu-font-size: clamp(.7rem, 3.5vw, .875rem);
-		--ip-menu-active-scale: 1.5;
+		--ip-menu-font-size: clamp(.7rem, 4vw, .75rem);
+		--ip-menu-active-scale: 1.4;
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
+
 	}
 
 	.ip_footer_fit {
@@ -34,7 +35,7 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		z-index: 11;
+		z-index: 1;
 	}
 
 	/* Mark is out of flow, so a shared end-gap parks the first item on it
