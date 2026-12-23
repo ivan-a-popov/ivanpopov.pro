@@ -266,7 +266,7 @@ h3 {
 	font-weight: 700;
 	position: relative;
 	display: inline-grid;
-	grid-template-rows: 1em;
+	/* grid-template-rows: 1em; */
 	align-items: end;
 	justify-items: first baseline;
 	transform: scale(var(--ip-menu-scale));
@@ -306,7 +306,6 @@ h3 {
 }
 
 @media (hover: hover) {
-
 	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
 	.ip_header .menu ul li:not(.active) a:hover,
 	.ip_header .menu ul li:not(.active) a:hover b,

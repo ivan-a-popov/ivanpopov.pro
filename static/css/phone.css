@@ -13,13 +13,11 @@
 		--ip-col-right: 100%;
 		/* Meets the base .875rem at 640px. A 1rem cap stayed flat at 16px
 		   from ~444px, then the base curve started again at .68rem. */
-		--ip-menu-font-size: clamp(.5rem, 3.5vw, .7rem);
+		/* --ip-menu-font-size: clamp(.5rem, 3.5vw, .7rem);
 		--ip-menu-sub-size: calc(var(--ip-menu-font-size) * .7);
 		--ip-menu-sub-slot: clamp(.54rem, calc(3.636px + 0.7319vw), .95rem);
-		--ip-menu-active-scale: 1.4;
-		--ip-menu-rise-active: calc(var(--ip-menu-font-size) * .3);
-		--ip-menu-rise-hover: calc(var(--ip-menu-font-size) * .18);
-		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
+		--ip-menu-active-scale: 1.4; */
+		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 	}
 
 	.ip_footer_fit {
