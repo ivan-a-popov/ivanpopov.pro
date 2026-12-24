@@ -2,25 +2,29 @@
    overrides win on narrow screens. Keep every rule inside a max-width
    query: an unscoped rule here would also apply on desktop.
 */
+@media (width < 1200px) {
+	.ip_all_wrap {
+		--ip-logo-mark-size: calc(var(--ip-bar-height) * .7);
+		--ip-menu-active-scale: 1.8;
+	}
+}
 @media (width < 1024px) {
-.ip_all_wrap {
-	--ip-menu-font-size: clamp(.7rem, 4vw, .875rem);
+	.ip_all_wrap {
+		--ip-logo-mark-size: calc(var(--ip-bar-height) * .6);
+		--ip-menu-active-scale: 1.7;
 	}
 }
 /* Phones: columns collapse, logo mark sits in the corner, menu fills the bar.
    inline-flex shrink-wraps to the link row, so space-between never sees the
    spare width and the items sit on the left. A definite bar width lets the
    floor gap grow into the row. */
+
 @media (width < 640px) {
 	.ip_all_wrap {
+		--ip-menu-active-scale: 1.6;
+		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 		--ip-col-left: 0%;
 		--ip-col-right: 100%;
-		/* Meets the base .875rem at 640px. A 1rem cap stayed flat at 16px
-		   from ~444px, then the base curve started again at .68rem. */
-		--ip-menu-font-size: clamp(.6rem, 3.5vw, .7rem);
-		--ip-menu-active-scale: 1.4;
-		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
-
 	}
 
 	.ip_footer_fit {
