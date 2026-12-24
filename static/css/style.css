@@ -458,8 +458,7 @@ h3 {
 
 
 /*	MAINPART + SECTIONS */
-/* Geometry is final from first paint. The fixed opaque preloader covers it
-   while the hero image settles. */
+
 .ip_mainpart {
 	position: absolute;
 	inset: var(--ip-bar-height) 0 var(--ip-footer-height) 0;
