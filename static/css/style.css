@@ -132,27 +132,21 @@ h3 {
 	   Phones override to 0/100 below 640px. Use width < 640 / width >= 640
 	   (not max-width: 639 / min-width: 640): that pair misses fractional
 	   viewports, which Firefox reports at a “640px” window. */
-	--ip-col-left: 30%;
-	--ip-col-right: 70%;
+	--ip-col-left: 33%;
+	--ip-col-right: 67%;
 	--ip-layout-max: 1500px;
 	--ip-footer-font-size: clamp(.3rem, 2.5vw, .45rem);
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
-	/* Header sizing chain: bar height -> logo mark size . The bar must
-	   hold the magnified active item (word + sub-label) plus a little air, and
-	   never drop below a 42px touch row. Override these knobs on .ip_all_wrap
-	   only: a descendant override would not reach --ip-bar-height, which
-	   .ip_mainpart and .ip_contact_dock also read. No em here – it would
-	   resolve against each consumer's font-size. */
 	--ip-menu-font-size: clamp(0.6rem, 10px + 1vw, .85rem);
-	/* Slot under the idle word. Phones draw a larger caption than this slot. */
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 1.9));
-	--ip-logo-mark-size: calc(var(--ip-bar-height) * .8);
-	--ip-logo-font-size: calc(var(--ip-logo-mark-size) * .7);
-	--ip-logo-padding-left: 2px;
+	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.9);
+	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.5);
+	--ip-logo-padding-left: clamp(1px, 0.2em, .5em);
+	--ip-logo-text-gap: clamp(0.1em, 0.1em + 0.8vw, 0.36em);
 }
 .ip_all_wrap * {
 	box-sizing: border-box;
@@ -172,15 +166,15 @@ h3 {
 }
 
 .ip_header .logo {
+  padding-left: var(--ip-logo-padding-left);
 	flex: 0 0 auto;
 	display: inline-flex;
-	align-items: center;
 	height: var(--ip-bar-height);
 	margin: 0;
-	padding-left: var(--ip-logo-padding-left);
 }
 
 .ip_header .logo .text {
+	letter-spacing: 0px;
 	text-decoration: none;
 	box-sizing: content-box;
 	color: var(--logo-color);
@@ -190,7 +184,7 @@ h3 {
 	   otherwise split it mid-word in the narrow 33% column (iPad portrait). */
 	white-space: nowrap;
 	display: inline-flex;
-	gap: var(--ip-logo-mark-gap);
+	gap: 0 var(--ip-logo-text-gap);
 	height: 100%;
 	position: relative;
 }
@@ -342,7 +336,7 @@ h3 {
 	align-items: center;
 }
 
-/* Filled mark from copyhuy.svg – 1em + currentColor keep it in step with footer type/theme. */
+/* Mark from copyhuy.svg filled currentColor in step with footer type/theme. */
 .ip_footer .copyhuy__mark {
 	display: block;
 	width: 1em;
@@ -352,6 +346,82 @@ h3 {
 	fill: var(--text-main);
 }
 /* BASE END */
+
+/*	MAGIC CURSOR (from 756px width) */
+.mouse-cursor {
+	display: none;
+	position: fixed;
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	border-radius: 50%;
+	transform: translateZ(0);
+	visibility: hidden;
+	z-index: 99990;
+}
+
+.cursor-inner {
+	width: 0;
+	height: 0;
+	z-index: 100;
+}
+
+.cursor-inner::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	margin-left: -3px;
+	margin-top: -3px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--accent);
+	transition: transform .3s ease-in-out, opacity .3s ease-in-out;
+}
+
+.cursor-inner.cursor-hover::before {
+	transform: scale(13.333);
+	opacity: .3;
+}
+
+.cursor-outer {
+	margin-left: -15px;
+	margin-top: -15px;
+	width: 30px;
+	height: 30px;
+	border: 2px solid var(--accent);
+	z-index: 100;
+	opacity: .5;
+	transition: transform .08s ease-out, opacity .08s ease-out;
+}
+
+.cursor-outer.cursor-hover {
+	opacity: 0.75;
+}
+
+body.ip_light_cursor .mouse-cursor.cursor-inner::before {
+	background-color: var(--cursor-invert);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+body.ip_light_cursor .mouse-cursor.cursor-outer {
+	border-color: var(--cursor-invert);
+	opacity: 0.9;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+body.ip_light_cursor .mouse-cursor.cursor-inner.cursor-hover::before {
+	background-color: var(--cursor-invert);
+	opacity: 0.55;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
+	opacity: 0.75;
+	border-color: var(--cursor-invert);
+}
+/*	MAGIC CURSOR END */
 
 /* ICONS */
 /* The icons are painted from inline SVG masks and inherit currentColor like a font glyph. */
@@ -387,7 +457,7 @@ h3 {
 }
 /* ICONS END*/
 
-/*	ANIMATION (rollIn / rollOut) */
+/* ANIMATION (rollIn / rollOut) */
 .animated {
 	animation-duration: 1.2s;
 	animation-fill-mode: both;
@@ -633,7 +703,7 @@ html,
 .ip_home_name {
 	font-size: clamp(24px, calc(20px + 2vw), 42px);
 	text-transform: uppercase;
-	margin: var(--ip-home-name-gap) 0;
+	margin: var(--ip-home-name-gap) 0 0.25em;
 }
 
 .ip_home_rule {
@@ -657,6 +727,7 @@ html,
 .ip_headline_words b {
 	display: inline-block;
 	position: absolute;
+	font-weight: 650;
 	left: 0;
 	top: 0;
 	white-space: nowrap;
@@ -681,10 +752,9 @@ html,
 
 
 .ip_headline_tagline {
-	margin-top: 8px;
-	margin-bottom: 0;
+	margin:0 0 1rem 0;
 	font-size: 1.2rem;
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 1.2;
 	--ip-tagline-shimmer-peak: color-mix(in srgb, var(--text-main) 6%, #fff 94%);
 	--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 35%, #fff 65%);
@@ -737,10 +807,10 @@ html,
 	overflow: hidden;
 	margin-bottom: 0.6em;
 }
-
 /* span and h2 are interchangeable here: inline-block anchors the rule at the
    end of the text. 1.5em is the user-agent h2 size, set explicitly so a span
    (about) matches an h2 (whyme) instead of inheriting body text. */
+
 .ip_title> :is(span, h2) {
 	display: inline-block;
 	position: relative;
@@ -787,6 +857,7 @@ html,
 	margin-bottom: 20px;
 }
 
+
 /* Long-read scan accents: same voice as headings, not extra "importance".
    <b> (not <strong>): attention without SR stress. Color does the work;
    600 sits between body 500 and title 700. */
@@ -815,10 +886,6 @@ html,
 	text-decoration-color: transparent;
 }
 
-.ip_teaser+.ip_teaser {
-	margin-top: clamp(1.75rem, 3.4vw, 2.75rem);
-}
-
 /* TEASERS (about / whyme). Fold height is CSS only – no JS measuring:
 
    .ip_fold          one-track grid: 0fr folded, 1fr once the teaser .is-open.
@@ -827,6 +894,9 @@ html,
    .ip_fold--narrow  same, but folds to nothing and only below 1024px.
 
    The transition and the fade follow this geometry. */
+
+
+
 .ip_info {
 	/* `lh` below resolves against this. */
 	line-height: normal;
@@ -864,6 +934,10 @@ html,
 	.ip_fold--lines {
 		--ip-peek: 4lh;
 	}
+}
+
+.ip_teaser+.ip_teaser {
+	margin-top: clamp(1.75rem, 3.4vw, 2.75rem);
 }
 
 .ip_teaser .ip_title> :is(span, h2) {
@@ -1133,7 +1207,6 @@ html,
 
 /*	SERVICES */
 .ip_service .service_list ul {
-	padding-inline-start: 0;
 	list-style-type: none;
 	display: flex;
 	flex-wrap: wrap;
@@ -1183,7 +1256,7 @@ html,
 }
 
 .ip_service .service-card .title {
-	font-weight: 500;
+	font-weight: 650;
 	font-size: calc(24 * var(--dot));
 	color: var(--text-main);
 	margin-bottom: calc(14 * var(--dot));
@@ -1749,85 +1822,10 @@ html,
 	line-height: 1.25;
 }
 
-/*	MAGIC CURSOR (desktop only) */
-
-.mouse-cursor {
-	display: none;
-	position: fixed;
-	left: 0;
-	top: 0;
-	pointer-events: none;
-	border-radius: 50%;
-	transform: translateZ(0);
-	visibility: hidden;
-	z-index: 99990;
-}
-
-.cursor-inner {
-	width: 0;
-	height: 0;
-	z-index: 100;
-}
+/* SWIPE NAVIGATION (dots built by JS) */
 
 /* The dot is drawn by a pseudo-element so its hover-grow uses transform: scale
    (GPU-composited). The element itself keeps the JS-set translate for tracking. */
-.cursor-inner::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0;
-	margin-left: -3px;
-	margin-top: -3px;
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background-color: var(--accent);
-	transition: transform .3s ease-in-out, opacity .3s ease-in-out;
-}
-
-.cursor-inner.cursor-hover::before {
-	transform: scale(13.333);
-	opacity: .3;
-}
-
-.cursor-outer {
-	margin-left: -15px;
-	margin-top: -15px;
-	width: 30px;
-	height: 30px;
-	border: 2px solid var(--accent);
-	z-index: 100;
-	opacity: .5;
-	transition: transform .08s ease-out, opacity .08s ease-out;
-}
-
-.cursor-outer.cursor-hover {
-	opacity: 0.75;
-}
-
-body.ip_light_cursor .mouse-cursor.cursor-inner::before {
-	background-color: var(--cursor-invert);
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
-}
-
-body.ip_light_cursor .mouse-cursor.cursor-outer {
-	border-color: var(--cursor-invert);
-	opacity: 0.9;
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
-}
-
-body.ip_light_cursor .mouse-cursor.cursor-inner.cursor-hover::before {
-	background-color: var(--cursor-invert);
-	opacity: 0.55;
-	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
-}
-
-body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
-	opacity: 0.75;
-	border-color: var(--cursor-invert);
-}
-
-/* SWIPE NAVIGATION (dots built by JS) */
 .ip_swipe_nav {
 	display: block;
 	position: fixed;
@@ -1878,9 +1876,6 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		cursor: none !important;
 	}
 
-	.ip_all_wrap {
-		--ip-logo-padding-left: .5rem;
-	}
 }
 
 /* Wide layout from 640px. */
@@ -1898,14 +1893,13 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		   width: a container cannot size its own type from cqi. */
 		container-type: inline-size;
 		overflow: hidden;
+		font-size: var(--ip-footer-font-size);
 	}
 
 	.ip_footer .copyhuy {
 		justify-content: flex-start;
 		white-space: nowrap;
-		/* Keep 8px while the line fits, then shrink with the portrait so
-		   the INN never grows wider than the photo. */
-		font-size: var(--ip-footer-font-size);
+
 	}
 
 	.ip_footer .copyhuy__mark {
@@ -1932,13 +1926,10 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	.ip_header .logo .text {
 		align-items: center;
 		max-width: 100%;
-		/* 9.8em covers the mark (1/0.6), the gap, and "Ivan Popov. Pro."
-		   Keep the designed size while the column is wide enough. */
-		font-size: ar(--ip-logo-font-size);
+		font-size: var(--ip-logo-font-size);
 	}
 
 	.ip_header .logo-label {
-		margin: 0 5px 0 2px;
 		position: relative;
 		width: auto;
 		height: auto;
@@ -2023,12 +2014,13 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
 
+
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
 	}
 
 	.ip_home_copy {
-		padding:50px;
+		padding: 50px;
 	}
 
 	.ip_headline {
@@ -2044,7 +2036,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		margin-inline: clamp(16px, 2.5vw, 40px);
 	}
 
-	.ip_title  {
+	.ip_title {
 		letter-spacing: 3px;
 	}
 
@@ -2055,19 +2047,6 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	.ip_title--right> :after {
 		margin-left: 0;
 		margin-right: 20px;
-	}
-
-	/* Single column below 1024px, two columns from here. */
-	.ip_info .wrapper {
-		display: flex;
-		justify-content: space-between;
-		gap: clamp(20px, 1vw, 30px);
-
-		>.left,
-		>.right {
-			flex: 1 1 0;
-			min-width: 0;
-		}
 	}
 
 	.ip_partners {
@@ -2084,6 +2063,18 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 		gap: 12px;
 	}
 
+	/* Single column below 1024px, two columns from here. */
+	.ip_info .wrapper {
+		display: flex;
+		justify-content: space-between;
+		gap: clamp(20px, 1vw, 30px);
+
+		>.left,
+		>.right {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
 	.partner-card__mark {
 		height: 48px;
 	}
@@ -2109,22 +2100,25 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	.ip_service .service-card {
 		--dot: clamp(.8px, min(.294cqi, (100dvh - 140px) / 830), 1.15px);
 	}
-
+	/* Native pointer is replaced with the drawn cursor at 1024px. */
+	.ip_all_wrap[data-magic-cursor="show"],
+	.ip_all_wrap[data-magic-cursor="show"] * {
+		cursor: none !important;
+	}
 	.mouse-cursor {
 		display: block;
 	}
 }
+
 /* Desktop enhancements from 1200px. */
 @media (min-width: 1200px) {
 	.ip_all_wrap {
-	/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
-	/* Grows with the viewport and stops at the defined max size asset.
+		/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
+		/* Grows with the viewport and stops at the defined max size asset.
 	   Bar follows the mark, otherwise the square is clipped at the top. */
 		--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size)) * 1.9));
-		--ip-logo-padding-left: 0.5rem
 	}
 }
-
 
 /* Below 1024px. */
 @media (width < 1024px) {
