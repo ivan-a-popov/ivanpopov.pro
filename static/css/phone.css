@@ -10,18 +10,13 @@
 
 @media (width < 640px) {
 	.ip_all_wrap {
-		--ip-menu-active-scale: 1.6;
+		--ip-menu-active-scale: 1.8;
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 		--ip-col-left: 0%;
 		--ip-col-right: 100%;
+		--ip-logo-padding-left: 0;
 	}
-
-	.ip_footer_fit {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-	}
-
+	
 	.ip_header {
 		display: flex;
 		width: 100%;
@@ -32,6 +27,8 @@
 		position: absolute;
 		top: 0;
 		left: 0;
+		width: var(--ip-logo-mark-size);
+		margin: 2px;
 		z-index: 1;
 		color: var(--text-muted);
 	}
@@ -40,7 +37,7 @@
 	   while the same gap sits unused on the right. Reserve the mark, then
 	   let space-between spend the spare width inside the row. */
 	.ip_header .menu ul {
-		padding: 0 var(--ip-menu-font-size);
+		margin: 0 var(--ip-menu-font-size); 
 		justify-content: space-between;
 	}
 
@@ -88,8 +85,14 @@
 		--ip-home-rule-gap: 6px;
 		--ip-home-social-gap: 20px;
 	}
-}
 
+	.ip_footer_fit {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+	}
+}
+	
 @media (hover: none) and (width < 640px) {
 	.partner-card {
 		min-height: 92px;

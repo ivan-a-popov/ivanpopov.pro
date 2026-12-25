@@ -135,16 +135,16 @@ h3 {
 	--ip-col-left: 33%;
 	--ip-col-right: 67%;
 	--ip-layout-max: 1500px;
-	--ip-footer-font-size: clamp(.3rem, 2.5vw, .45rem);
+	--ip-footer-font-size: clamp(.3rem, 1.45vw, .45rem);
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
-	--ip-menu-font-size: clamp(0.6rem, 10px + 1vw, .85rem);
+	--ip-menu-font-size: clamp(0.6rem, 9px + 1vw, .85rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
 	/* Baseline lift on top of the scale. Scale alone grows the word up from a
 	   fixed line; this actually moves that line. Hover is the shorter lift. */
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 1.9));
-	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.9);
-	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.5);
+	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.8);
+	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.45);
 	--ip-logo-padding-left: clamp(1px, 0.2em, .5em);
 	--ip-logo-text-gap: clamp(0.1em, 0.1em + 0.8vw, 0.36em);
 }
@@ -174,8 +174,9 @@ h3 {
 }
 
 .ip_header .logo .text {
-	letter-spacing: 0px;
+	letter-spacing: 1px;
 	text-decoration: none;
+	text-transform: uppercase;
 	box-sizing: content-box;
 	color: var(--logo-color);
 	font-size: var(--ip-logo-font-size);
@@ -254,9 +255,8 @@ h3 {
 	font-weight: 700;
 	position: relative;
 	display: inline-grid;
-	/* grid-template-rows: 1em; */
 	align-items: end;
-	justify-items: first baseline;
+	justify-items: center;
 	transform: scale(var(--ip-menu-scale));
 	transition: transform .32s cubic-bezier(.33, 1, .68, 1), color .2s ease;
 }
@@ -288,7 +288,7 @@ h3 {
 .ip_header .menu ul li.active a b,
 .ip_header .menu ul li.active .ip_menu_sub {
 	--ip-menu-scale: var(--ip-menu-active-scale);
-	z-index: 10;
+	z-index: 100;
 	color: var(--logo-color);
 	font-weight: 800;
 	opacity: 1;
@@ -302,7 +302,7 @@ h3 {
 	.ip_header .menu ul li:not(.active) a:hover .ip_menu_sub,
 	.ip_header .menu ul li:not(.active) a:focus-visible .ip_menu_sub {
 		--ip-menu-scale: var(--ip-menu-hover-scale);
-		z-index: 5;
+		z-index: 50;
 		color: var(--logo-color);
 		font-weight: 750;
 		opacity: 1;
@@ -396,9 +396,9 @@ h3 {
 	transition: transform .08s ease-out, opacity .08s ease-out;
 }
 
-.cursor-outer.cursor-hover {
+/* .cursor-outer.cursor-hover {
 	opacity: 0.75;
-}
+} */
 
 body.ip_light_cursor .mouse-cursor.cursor-inner::before {
 	background-color: var(--cursor-invert);
@@ -1210,7 +1210,8 @@ html,
 	list-style-type: none;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 10px;
+	gap: 10px 10px;
+	padding: 0;
 }
 
 /* 1-up below 1024px, 2-up from there. Each li is a size container so the card
@@ -1224,12 +1225,11 @@ html,
    the card keeps its proportions. The clamp stops cards from turning cramped
    on narrow 2-up rows or oversized on wide screens. */
 .ip_service .service-card {
-	--dot: clamp(.8px, .294cqi, 1.15px);
 	width: 100%;
 	height: 100%;
 	position: relative;
 	border: 1px solid var(--card-border);
-	padding: calc(60 * var(--dot)) calc(28 * var(--dot)) calc(54 * var(--dot));
+	padding: 40px 20px;
 	text-align: center;
 }
 
@@ -1245,10 +1245,10 @@ html,
 }
 
 .ip_service .service-card .svg {
-	width: calc(60 * var(--dot));
-	height: calc(60 * var(--dot));
+	width: 60px;
+	height: 60px;
 	color: var(--text-main);
-	margin-bottom: calc(24 * var(--dot));
+	margin-bottom: 20px;
 }
 
 .ip_service .service-card:hover .svg {
@@ -1257,14 +1257,14 @@ html,
 
 .ip_service .service-card .title {
 	font-weight: 650;
-	font-size: calc(24 * var(--dot));
+	font-size: 24px;
 	color: var(--text-main);
-	margin-bottom: calc(14 * var(--dot));
+	margin-bottom: 14px;
 }
 
 .ip_service .service-card .service-card__summary {
 	position: relative;
-	font-size: max(.875rem, calc(16 * var(--dot)));
+	font-size: max(.875rem, 16px);
 }
 
 .ip_service .service-card:hover .title {
@@ -1868,18 +1868,15 @@ html,
 	background: #fff;
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-/* Native pointer is replaced from 768px; the drawn cursor appears at 1024px. */
+/* Native pointer is replaced with the drawn cursor appears at 1024px. */
 @media (min-width: 768px) {
 
 	.ip_all_wrap[data-magic-cursor="show"],
 	.ip_all_wrap[data-magic-cursor="show"] * {
 		cursor: none !important;
 	}
-
 }
-
-/* Wide layout from 640px. */
-@media (width >=640px) {
+@media (min-width: 640px) {
 	.ip_footer {
 		display: grid;
 		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
@@ -2032,9 +2029,9 @@ html,
 	}
 
 	/* Pull the title row (word + clipped hairline) off both column edges. */
-	.ip_title {
+	/* .ip_title {
 		margin-inline: clamp(16px, 2.5vw, 40px);
-	}
+	} */
 
 	.ip_title {
 		letter-spacing: 3px;
@@ -2067,7 +2064,7 @@ html,
 	.ip_info .wrapper {
 		display: flex;
 		justify-content: space-between;
-		gap: clamp(20px, 1vw, 30px);
+		gap: clamp(10px, 1vw, 20px) clamp(10px, 1vw, 20px);
 
 		>.left,
 		>.right {
@@ -2182,11 +2179,7 @@ html,
 	.ip_service .service-card::after {
 		content: "";
 		position: absolute;
-		z-index: 6;
-		right: 12px;
-		bottom: 12px;
-		width: 22px;
-		height: 22px;
+		z-index: 160;
 		background-color: var(--text-muted);
 		pointer-events: none;
 		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M419-80q-28 0-52.5-12T325-126L107-403l19-20q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v472l-97-60 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H461v-80h219q50 0 85 35t35 85v160q0 66-47 113T640-80H419ZM167-620q-13-22-20-47.5t-7-52.5q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52.5T513-620l-69-40q8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5l-69 40Zm335 280Z'/%3E%3C/svg%3E");
