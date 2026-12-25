@@ -44,13 +44,14 @@
 		top: 0;
 		left: 0;
 		z-index: 1;
+		color: var(--text-muted);
 	}
 
 	/* Mark is out of flow, so a shared end-gap parks the first item on it
 	   while the same gap sits unused on the right. Reserve the mark, then
 	   let space-between spend the spare width inside the row. */
 	.ip_header .menu ul {
-		margin: 0 var(--ip-menu-padding-right);
+		margin: 0 var(--ip-menu-font-size);
 		justify-content: space-between;
 	}
 
