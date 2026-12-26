@@ -1830,7 +1830,7 @@ html,
 .ip_swipe_nav {
 	display: block;
 	position: fixed;
-	left: 45%;
+	left: 55%;
 	bottom: 14px;
 	transform: translateX(-50%);
 	z-index: 14;
