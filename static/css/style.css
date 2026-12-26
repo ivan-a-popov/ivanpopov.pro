@@ -357,7 +357,7 @@ h3 {
 	border-radius: 50%;
 	transform: translateZ(0);
 	visibility: hidden;
-	z-index: 99990;
+	z-index: 999;
 }
 
 .cursor-inner {
@@ -396,9 +396,9 @@ h3 {
 	transition: transform .08s ease-out, opacity .08s ease-out;
 }
 
-/* .cursor-outer.cursor-hover {
+.cursor-outer.cursor-hover {
 	opacity: 0.75;
-} */
+}
 
 body.ip_light_cursor .mouse-cursor.cursor-inner::before {
 	background-color: var(--cursor-invert);
@@ -587,7 +587,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	z-index: 8;
+	z-index: 2;
 	content-visibility: hidden;
 	/* Defer visibility:hidden so rollOut (1.2s) stays painted while exiting. */
 	transition: visibility 0s linear 1.2s;
@@ -1297,6 +1297,7 @@ html,
 	visibility: visible;
 	pointer-events: auto;
 	transition: opacity .3s ease, visibility 0s linear 0s;
+	z-index: 102;
 }
 
 .ip_modalbox .box_inner {
@@ -1323,6 +1324,7 @@ html,
 .ip_modalbox.opened .box_inner {
 	opacity: 1;
 	visibility: visible;
+	z-index: 101;
 	transform: translateX(-50%) translateY(0);
 	transition: opacity .3s ease .3s, transform .3s ease .3s, visibility 0s linear .3s;
 }
@@ -2028,9 +2030,6 @@ html,
 	}
 
 	/* Pull the title row (word + clipped hairline) off both column edges. */
-	/* .ip_title {
-		margin-inline: clamp(16px, 2.5vw, 40px);
-	} */
 
 	.ip_title {
 		letter-spacing: 3px;
