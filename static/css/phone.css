@@ -14,14 +14,12 @@
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 		--ip-col-left: 0%;
 		--ip-col-right: 100%;
-		--ip-logo-padding-left: 0;
 	}
 	
 	.ip_header {
 		display: flex;
 		width: 100%;
 	}
-
 	/* Tag sits flush in the viewport corner; same neutral square in both themes. */
 	.ip_header .logo {
 		position: absolute;
@@ -37,7 +35,7 @@
 	   while the same gap sits unused on the right. Reserve the mark, then
 	   let space-between spend the spare width inside the row. */
 	.ip_header .menu ul {
-		margin: 0 var(--ip-menu-font-size); 
+		margin: 0; 
 		justify-content: space-between;
 	}
 
@@ -86,7 +84,7 @@
 		--ip-home-social-gap: 20px;
 	}
 
-	.ip_footer_fit {
+	.ip_footer {
 		width: 100%;
 		display: flex;
 		justify-content: center;

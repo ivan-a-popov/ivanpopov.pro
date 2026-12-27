@@ -126,7 +126,7 @@ h3 {
 	height: 100vh;
 	height: 100dvh;
 	max-width: var(--ip-layout-max);
-	font-weight: 500;
+	font-weight: 550;
 	/* Desktop-first column split so the LCP portrait has a real box without
 	   waiting on a min-width query (Lantern's pessimistic graph ignores those).
 	   Phones override to 0/100 below 640px. Use width < 640 / width >= 640
@@ -140,11 +140,9 @@ h3 {
 	--ip-menu-font-size: clamp(0.6rem, 9px + 1vw, .85rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
-	/* Baseline lift on top of the scale. Scale alone grows the word up from a
-	   fixed line; this actually moves that line. Hover is the shorter lift. */
 	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 1.9));
 	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.8);
-	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.45);
+	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.25);
 	--ip-logo-padding-left: clamp(1px, 0.2em, .5em);
 	--ip-logo-text-gap: clamp(0.1em, 0.1em + 0.8vw, 0.36em);
 }
@@ -166,7 +164,6 @@ h3 {
 }
 
 .ip_header .logo {
-  padding-left: var(--ip-logo-padding-left);
 	flex: 0 0 auto;
 	display: inline-flex;
 	height: var(--ip-bar-height);
@@ -1828,7 +1825,6 @@ html,
 }
 
 /* SWIPE NAVIGATION (dots built by JS) */
-
 /* The dot is drawn by a pseudo-element so its hover-grow uses transform: scale
    (GPU-composited). The element itself keeps the JS-set translate for tracking. */
 .ip_swipe_nav {
@@ -1842,13 +1838,11 @@ html,
 	border-radius: 999px;
 	background: transparent;
 }
-
 .ip_swipe_nav ul {
 	list-style: none;
 	display: flex;
 	align-items: center;
 }
-
 .ip_swipe_nav ul li {
 	display: flex;
 	align-items: center;
@@ -1856,7 +1850,6 @@ html,
 	padding: 7px;
 	pointer-events: none;
 }
-
 .ip_swipe_nav ul li .dot {
 	display: block;
 	width: 7px;
@@ -2087,17 +2080,19 @@ html,
 	}
 
 	.testimonials .testimonial-quote {
-		padding: 30px 15px;
+		padding: 0 30px;
 	}
 
 	.ip_service .service_list ul li {
 		max-width: calc(50% - 10px);
 	}
+
 	/* Native pointer is replaced with the drawn cursor at 1024px. */
 	.ip_all_wrap[data-magic-cursor="show"],
 	.ip_all_wrap[data-magic-cursor="show"] * {
 		cursor: none !important;
 	}
+
 	.mouse-cursor {
 		display: block;
 	}
@@ -2140,7 +2135,7 @@ html,
 @media (hover: hover) and (pointer: fine) {
 	.partner-card:hover .partner-card__logo,
 	.partner-card:hover .partner-card__lockup {
-		transform: scale(1.2);
+		transform: scale(1.25);
 	}
 
 	.partner-card:hover .partner-card__lockup .partner-card__logo {

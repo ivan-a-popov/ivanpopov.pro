@@ -12,11 +12,10 @@ Run with no arguments from the site root (or any cwd – the script cds to
 its own directory). Edit the sources (style.css, phone.css, landing.css, and
 every static/js/*.js), not the *.min.* files. Stamps root index.html, 404.html,
 and every */index.html landing. Understands both static/... and /static/... hrefs.
-
-style.css, phone.css, and every static/js/*.js source are not written to
+css, and every static/js/*.js source are not written to
 *.min.* files: index.html embeds their minified text between
 <!-- INLINE:<path> --> and <!-- /INLINE:<path> --> markers (as <style> /
-<script>). phone.css is inlined after style.css so the phone overrides win.
+<script>). phone.css is inlined last so the phone overrides win.
 Everything between the markers is replaced on every run; the markers
 themselves are the only thing to keep. landing.css is still written to
 landing.min.css and linked.
