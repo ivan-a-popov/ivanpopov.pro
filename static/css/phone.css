@@ -90,9 +90,3 @@
 		justify-content: center;
 	}
 }
-	
-@media (hover: none) and (width < 640px) {
-	.partner-card {
-		min-height: 92px;
-	}
-}
