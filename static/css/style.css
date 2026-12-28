@@ -1880,9 +1880,9 @@ html::-webkit-scrollbar-button,
    (GPU-composited). The element itself keeps the JS-set translate for tracking. */
 .ip_swipe_nav {
 	display: block;
-	position: fixed;
-	left: 55%;
-	bottom: 14px;
+	position: absolute;
+	left: 50%;
+	bottom: 10px;
 	transform: translateX(-50%);
 	z-index: 14;
 	padding: 0;

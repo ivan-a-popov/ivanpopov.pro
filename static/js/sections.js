@@ -227,9 +227,11 @@ function ip_build_swipe_nav() {
 	var html = '<div class="ip_swipe_nav" aria-hidden="true">'
 		+ '<ul class="transition_link">' + dots + '</ul>'
 		+ '</div>'
-	var wrap = ip_one('.ip_all_wrap');
-	if (wrap) {
-		wrap.insertAdjacentHTML('beforeend', html);
+	// Park the dots in the content column so they stay centered on its
+	// bottom edge: full width on phones, the right column from 640px.
+	var host = ip_one('.ip_mainpart .main_content') || ip_one('.ip_all_wrap');
+	if (host) {
+		host.insertAdjacentHTML('beforeend', html);
 	}
 }
 function ip_swipe_navigation() {
