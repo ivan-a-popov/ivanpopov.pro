@@ -665,16 +665,9 @@ html,
 .ip_section,
 .ip_modalbox .service_popup_informations .descriptions {
 	scroll-behavior: smooth;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-	html,
-	.ip_section,
-	.ip_modalbox .service_popup_informations .descriptions {
-		scrollbar-width: thin;
-		scrollbar-color: rgba(153, 153, 153, 0.65) transparent;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(153, 153, 153, 0.65) transparent;
 	}
-}
 
 html::-webkit-scrollbar,
 .ip_section::-webkit-scrollbar,
