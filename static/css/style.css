@@ -1257,29 +1257,32 @@ html::-webkit-scrollbar-button,
 /*	SERVICES */
 .ip_service .service_list ul {
 	list-style-type: none;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px 10px;
+	display: grid;
+	/* auto-fit keeps as many columns as still leave a near-square card.
+	   15rem is wide enough for the summaries on one line; min(100%, …)
+	   lets a phone stay one column instead of overflowing. */
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 10px;
 	padding: 0;
 }
 
-/* 1-up below 1024px, 2-up from there. Each li is a size container so the card
-   internals scale with the card's own width, whatever the column count. */
+/* Each li is a size container so the card internals can follow the card width. */
 .ip_service .service_list ul li {
-	width: 100%;
 	container-type: inline-size;
 }
 
-/* --dot is 1px on a 340px-wide card; every inner size is a multiple of it, so
-   the card keeps its proportions. The clamp stops cards from turning cramped
-   on narrow 2-up rows or oversized on wide screens. */
 .ip_service .service-card {
 	width: 100%;
-	height: 100%;
+	aspect-ratio: 1 / 1;
+	height: auto;
 	position: relative;
 	border: 1px solid var(--card-border);
 	padding: 40px 20px;
 	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 }
 
 /* Keep card titles/summaries on natural word boundaries despite the
@@ -2129,10 +2132,6 @@ html::-webkit-scrollbar-button,
 
 	.testimonials .testimonial-quote {
 		padding: 0 30px;
-	}
-
-	.ip_service .service_list ul li {
-		max-width: calc(50% - 10px);
 	}
 
 	/* Native pointer is replaced with the drawn cursor at 1024px. */
