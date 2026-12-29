@@ -15,7 +15,7 @@
 	/* body copy – ≥4.5:1 on --bg-color (WCAG AA) */
 	--text-muted: #666;
 	/* secondary controls */
-	--logo-color: #000;
+	--logo-color: #333;
 	/* wordmark */
 	--accent: #333;
 	/* decorative line + magic cursor dot */
@@ -60,6 +60,7 @@
 	--preloader-grow-full-ms: 500;
 	--preloader-peel-ms: 500;
 }
+
 @media (prefers-color-scheme: dark) {
 	:root {
 		--bg-color: #131516;
@@ -90,6 +91,7 @@
 		/* darkreader #777 */
 	}
 }
+
 /* THEME TOKENS END */
 
 /* BASE */
@@ -97,6 +99,7 @@
 html {
 	background-color: var(--bg-color);
 }
+
 body {
 	margin: 0;
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
@@ -106,9 +109,11 @@ body {
 	color: var(--text-sub);
 	caret-color: transparent;
 }
+
 svg {
 	fill: currentcolor;
 }
+
 h2,
 h3 {
 	margin: 0;
@@ -134,18 +139,19 @@ h3 {
 	   viewports, which Firefox reports at a “640px” window. */
 	--ip-col-left: 33%;
 	--ip-col-right: 67%;
-	--ip-layout-max: 1500px;
+	--ip-layout-max: 1440px;
 	--ip-footer-font-size: clamp(.33rem, 1.45vw, .45rem);
 	--ip-footer-height: calc(var(--ip-footer-font-size) + 6px);
 	--ip-menu-font-size: clamp(0.6rem, 9px + 1vw, .85rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
-	--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 1.9));
+	--ip-bar-height: calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 2);
 	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.8);
 	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.25);
 	--ip-logo-padding-left: clamp(1px, 0.2em, .5em);
 	--ip-logo-text-gap: clamp(0.1em, 0.1em + 0.8vw, 0.36em);
 }
+
 .ip_all_wrap * {
 	box-sizing: border-box;
 }
@@ -169,6 +175,7 @@ h3 {
 	flex: 0 0 auto;
 	display: inline-flex;
 	height: var(--ip-bar-height);
+	padding-left: var(--ip-logo-padding-left);
 	margin: 0;
 }
 
@@ -190,24 +197,22 @@ h3 {
 }
 
 .ip_header .logo-mark {
-	display: block;
+	display: flex;
 	flex: 0 0 auto;
 	width: var(--ip-logo-mark-size);
 	height: var(--ip-logo-mark-size);
 }
 
 /* Phones: IP. tag in the bar; wordmark stays in the a11y tree. */
-.ip_header .logo-label {
+.ip_header .logo-name {
 	position: absolute;
-	width: 1px;
-	height: 1px;
 	margin: 0;
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
-	font-size: inherit;
-	font-weight: inherit;
-	line-height: inherit;
+	font-size: var(--ip-logo-font-size);
+	font-weight: 700;
+	line-height: var(--ip-bar-height);
 }
 
 /* Each link reserves the caption line under the word. Centering that box
@@ -243,7 +248,7 @@ h3 {
 	display: flex;
 }
 
-.ip_header .menu ul li a{
+.ip_header .menu ul li a {
 	/* The invisible sub slot is part of the box, so flex centering parks the
 	   idle word a little above the bar midline. Scale origin is the seam:
 	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
@@ -255,7 +260,7 @@ h3 {
 	/* Idle sits between body mute and the wordmark so it still reads on phones. */
 	color: color-mix(in srgb, var(--logo-color) 78%, var(--text-sub));
 	font-size: var(--ip-menu-font-size);
-	font-weight: 700;
+	font-weight: 650;
 	position: relative;
 	display: inline-grid;
 	align-items: end;
@@ -267,7 +272,7 @@ h3 {
 .ip_header .menu ul li a b {
 	position: relative;
 	display: inline-block;
-	font-weight: 700;
+	font-weight: 650;
 }
 
 .ip_header .menu ul li .ip_menu_sub {
@@ -293,11 +298,12 @@ h3 {
 	--ip-menu-scale: var(--ip-menu-active-scale);
 	z-index: 100;
 	color: var(--logo-color);
-	font-weight: 800;
+	font-weight: 750;
 	opacity: 1;
 }
 
 @media (hover: hover) {
+
 	/* Hover magnifies less than active; shared rem sub then inherits that scale. */
 	.ip_header .menu ul li:not(.active) a:hover,
 	.ip_header .menu ul li:not(.active) a:hover b,
@@ -307,7 +313,7 @@ h3 {
 		--ip-menu-scale: var(--ip-menu-hover-scale);
 		z-index: 50;
 		color: var(--logo-color);
-		font-weight: 750;
+		font-weight: 700;
 		opacity: 1;
 	}
 }
@@ -317,36 +323,33 @@ h3 {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	max-width: var(--ip-layout-max);
 	height: var(--ip-footer-height);
 	background: var(--bg-color);
 	z-index: 20;
 	font-size: var(--ip-footer-font-size);
 	display: flex;
-	align-items: center;
+	align-items: normal;
 	justify-content: center;
 }
 
-.ip_footer .copyhuy {
+.ip_footer .footer_content {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	color: var(--text-main);
 }
 
-.ip_footer .copyhuy a {
+.ip_footer .footer_content a {
 	display: flex;
 	align-items: center;
 }
 
 /* Mark from copyhuy.svg filled currentColor in step with footer type/theme. */
 .ip_footer .copyhuy__mark {
-	display: block;
-	/* width: 1em;
-	height: 1em; */
 	margin-inline-end: 0.3em;
 	fill: var(--text-main);
 }
+
 /* BASE END */
 
 /*	MAGIC CURSOR (from 756px width) */
@@ -422,6 +425,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	opacity: 0.75;
 	border-color: var(--cursor-invert);
 }
+
 /*	MAGIC CURSOR END */
 
 /* ICONS */
@@ -456,6 +460,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 .icon-quote-right:before {
 	transform: rotate(180deg);
 }
+
 /* ICONS END*/
 
 /* ANIMATION (rollIn / rollOut) */
@@ -525,6 +530,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 .rollOutBack {
 	animation-name: rollOutBack;
 }
+
 /*	ANIMATION END (rollIn / rollOut) */
 
 
@@ -535,6 +541,7 @@ body.ip_light_cursor .mouse-cursor.cursor-outer.cursor-hover {
 	overflow: hidden;
 	visibility: visible;
 }
+
 /* Side portrait: real box by default (desktop LCP). Phones collapse it. */
 .ip_mainpart .author_image {
 	position: absolute;
@@ -668,7 +675,7 @@ html,
 	scroll-behavior: smooth;
 	scrollbar-width: thin;
 	scrollbar-color: rgba(153, 153, 153, 0.65) transparent;
-	}
+}
 
 html::-webkit-scrollbar,
 .ip_section::-webkit-scrollbar,
@@ -794,13 +801,14 @@ html::-webkit-scrollbar-button,
 
 
 .ip_headline_tagline {
-	margin:0 0 1rem 0;
+	margin: 0 0 1rem 0;
 	font-size: 1.2rem;
 	font-weight: 600;
 	line-height: 1.2;
 	--ip-tagline-shimmer-peak: color-mix(in srgb, var(--text-main) 6%, #fff 94%);
 	--ip-tagline-shimmer-shoulder: color-mix(in srgb, var(--text-main) 35%, #fff 65%);
 }
+
 /* Left-to-right gleam on “с человеческим лицом” during each clip hold (see headline.js). */
 @keyframes ip-tagline-shimmer {
 	0% {
@@ -849,6 +857,7 @@ html::-webkit-scrollbar-button,
 	overflow: hidden;
 	margin-bottom: 0.6em;
 }
+
 /* span and h2 are interchangeable here: inline-block anchors the rule at the
    end of the text. 1.5em is the user-agent h2 size, set explicitly so a span
    (about) matches an h2 (whyme) instead of inheriting body text. */
@@ -892,9 +901,11 @@ html::-webkit-scrollbar-button,
 	text-align: justify;
 	hyphens: auto;
 }
+
 .ip_info .right p {
 	padding-right: 10px;
 }
+
 .ip_info .right p:last-child {
 	margin-bottom: 20px;
 }
@@ -1314,10 +1325,10 @@ html::-webkit-scrollbar-button,
 	position: absolute;
 	top: 10px;
 	bottom: var(--ip-footer-height);
-	width: min(28rem, calc(100vw - 16px));
-	max-width: calc(100vw - 16px);
+	/* width: min(28rem, calc(100vw - 16px)); */
+	/* max-width: calc(100vw - 16px); */
 	height: fit-content;
-	max-height: calc(100dvh - 10px - var(--ip-footer-height));
+	max-height: calc(100dvh - var(--ip-bar-height) - var(--ip-footer-height));
 	left: 50%;
 	transform: translateX(-50%) translateY(-20px);
 	background-color: var(--bg-color);
@@ -1702,6 +1713,7 @@ html::-webkit-scrollbar-button,
 	font-size: 0.5rem;
 	line-height: 1.45;
 }
+
 .ip_modalbox.ip_modalbox--price .descriptions .price-popup__rate {
 	display: flex;
 	flex-wrap: wrap;
@@ -1847,11 +1859,13 @@ html::-webkit-scrollbar-button,
 	border-radius: 999px;
 	background: transparent;
 }
+
 .ip_swipe_nav ul {
 	list-style: none;
 	display: flex;
 	align-items: center;
 }
+
 .ip_swipe_nav ul li {
 	display: flex;
 	align-items: center;
@@ -1859,6 +1873,7 @@ html::-webkit-scrollbar-button,
 	padding: 7px;
 	pointer-events: none;
 }
+
 .ip_swipe_nav ul li .dot {
 	display: block;
 	width: 7px;
@@ -1882,11 +1897,9 @@ html::-webkit-scrollbar-button,
 		display: block;
 		min-width: 0;
 		width: 100%;
-		padding-left: var(--ip-logo-padding-left);
+		color: color-mix(in srgb, var(--logo-color) 78%, var(--text-sub))
 		/* Column width is the photo width; the lockup reads that box and
-		   shrinks with it, the same way .author_photo does. */
-		container-type: inline-size;
-		overflow: hidden;
+		   shrinks with it, the same way .author_photo does. */;
 	}
 
 	.ip_header .logo .text {
@@ -1895,9 +1908,8 @@ html::-webkit-scrollbar-button,
 		font-size: var(--ip-logo-font-size);
 	}
 
-	.ip_header .logo-label {
+	.ip_header .logo-name {
 		position: relative;
-		width: auto;
 		height: auto;
 		overflow: visible;
 		clip-path: none;
@@ -1914,37 +1926,48 @@ html::-webkit-scrollbar-button,
 		flex-direction: row;
 		align-items: center;
 	}
+
 	.ip_home_photo {
 		display: none;
 	}
+
 	.ip_partners {
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 16px 20px;
 	}
+
 	.ip_partners>li {
 		grid-column: span 2;
 	}
+
 	.ip_partners>li:nth-last-child(2):nth-child(3n + 1) {
 		grid-column: 2 / span 2;
 	}
+
 	.ip_partners>li:last-child:nth-child(3n + 2) {
 		grid-column: 4 / span 2;
 	}
+
 	.ip_partners>li:last-child:nth-child(3n + 1) {
 		grid-column: 3 / span 2;
 	}
+
 	.partner-card {
 		min-height: 96px;
 	}
+
 	.partner-card__lockup {
 		gap: 10px;
 	}
+
 	.partner-card__mark {
 		height: 40px;
 	}
+
 	.partner-card__logo {
 		height: 48px;
 	}
+
 	.partner-card__lockup .partner-card__logo {
 		max-width: calc(100% - 50px);
 	}
@@ -1952,12 +1975,14 @@ html::-webkit-scrollbar-button,
 	.ip_modalbox.ip_modalbox--partner {
 		position: absolute;
 	}
+
 	.ip_modalbox.ip_modalbox--partner .box_inner {
 		left: calc(var(--ip-col-left) + clamp(20px, 2.8vw, 40px));
 		width: min(40rem, calc(var(--ip-col-right) - 2 * clamp(20px, 2.8vw, 40px)));
 		max-width: calc(100% - var(--ip-col-left) - clamp(20px, 2.8vw, 40px));
 		transform: translateY(-20px);
 	}
+
 	.ip_modalbox.opened.ip_modalbox--partner .box_inner {
 		transform: translateY(0);
 	}
@@ -1978,21 +2003,15 @@ html::-webkit-scrollbar-button,
 	.ip_footer {
 		display: grid;
 		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		justify-content: stretch;
+		margin-left: 0.5rem;
 	}
 
-	.ip_footer .copyhuy {
-		width: 100%;
-		min-width: 0;
-		/* Column box, same width as the photo. The line inside reads this
-		   width: a container cannot size its own type from cqi. */
-		container-type: inline-size;
-		overflow: hidden;
+	.ip_footer .footer_content {
+		display: flex;
 		font-size: var(--ip-footer-font-size);
-		justify-content: flex-start;
+		flex: 0 1 var(--ip-col-left);
 		white-space: nowrap;
 	}
-
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
 	}
@@ -2049,6 +2068,7 @@ html::-webkit-scrollbar-button,
 			min-width: 0;
 		}
 	}
+
 	.partner-card__mark {
 		height: 48px;
 	}
@@ -2078,15 +2098,6 @@ html::-webkit-scrollbar-button,
 
 /* Desktop enhancements from 1200px. */
 @media (min-width: 1200px) {
-	.ip_all_wrap {
-		/* Content-edge alignment + scale bleed so magnified last item is not clipped. */
-		/* Grows with the viewport and stops at the defined max size asset.
-	   Bar follows the mark, otherwise the square is clipped at the top. */
-		--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size)) * 1.9));
-	}
-	.ip_footer {
-		margin-left: 0.2rem;
-	}
 }
 
 /* Below 1024px. */
@@ -2121,6 +2132,7 @@ html::-webkit-scrollbar-button,
 }
 
 @media (hover: hover) and (pointer: fine) {
+
 	.partner-card:hover .partner-card__logo,
 	.partner-card:hover .partner-card__lockup {
 		transform: scale(1.25);
@@ -2183,6 +2195,7 @@ html::-webkit-scrollbar-button,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.ip_contact_dock,
 	.ip_all_wrap:has(.ip_modalbox.opened) .ip_contact_dock,
 	.ip_contact_dock__bar,
@@ -2191,36 +2204,29 @@ html::-webkit-scrollbar-button,
 	.ip_contact_dock__toggle {
 		transition: none;
 	}
-
 	.ip_contact_dock.is-transit .ip_contact_dock__bar {
 		opacity: 1;
 		transform: none;
 	}
-
 	.ip_contact_dock.is-demo.is-open .ip_contact_dock__actions {
 		transition: none;
 	}
-
 	.ip_contact_dock__actions a:hover,
 	.ip_contact_dock__actions a:hover img {
 		transform: none;
 	}
-
 	.ip_fold,
 	.ip_fold--narrow,
 	.ip_fold>.ip_fold__clip::after {
 		transition: none;
 	}
-
 	.ip_teaser .ip_title> :is(span, h2)::before {
 		transition: none;
 	}
-
 	.partner-card__logo,
 	.partner-card__lockup {
 		transition: none;
 	}
-
 	.partner-card:hover .partner-card__logo,
 	.partner-card:hover .partner-card__lockup,
 	.partner-card:focus-within .partner-card__logo,
