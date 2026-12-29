@@ -85,6 +85,26 @@ function ip_service_popup() {
 			return style.visibility !== 'hidden' && style.display !== 'none';
 		});
 	}
+	function popupScroller() {
+		return modalBox.querySelector('.descriptions');
+	}
+	function popupFocusTarget() {
+		var scroller = popupScroller();
+		if (scroller) {
+			if (!scroller.hasAttribute('tabindex')) {
+				scroller.setAttribute('tabindex', '-1');
+			}
+			return scroller;
+		}
+		return descWrap;
+	}
+	function isTypingTarget(el) {
+		if (!el) {
+			return false;
+		}
+		var tag = (el.tagName || '').toLowerCase();
+		return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+	}
 	function setLightCursor(on) {
 		document.body.classList.toggle('ip_light_cursor', !!on);
 	}
@@ -95,59 +115,44 @@ function ip_service_popup() {
 		}
 	}
 	function focusPopup() {
-		if (!descWrap || !modalBox.classList.contains('opened')) {
+		var target = popupFocusTarget();
+		if (!target || !modalBox.classList.contains('opened')) {
 			return;
 		}
 		if (boxInner && getComputedStyle(boxInner).visibility === 'hidden') {
 			return;
 		}
 		var focused = document.activeElement;
-		if (focused && focused !== descWrap) {
+		if (focused && focused !== target) {
 			if (focused.closest && focused.closest('.ip_section')) {
 				focused.blur();
 			} else if (ip_modal_return_focus && focused === ip_modal_return_focus) {
 				focused.blur();
 			}
 		}
-		descWrap.focus({ preventScroll: true });
+		target.focus({ preventScroll: true });
 	}
 	function schedulePopupFocus() {
 		clearPopupFocusTimer();
-		if (!boxInner) {
-			focusPopup();
-			return;
-		}
-		var settled = false;
-		function run() {
-			if (settled || !modalBox.classList.contains('opened')) {
+		var tries = 0;
+		function attempt() {
+			popupFocusTimer = null;
+			if (!modalBox.classList.contains('opened')) {
 				return;
 			}
-			settled = true;
-			clearPopupFocusTimer();
-			boxInner.removeEventListener('transitionend', onEnd);
-			focusPopup();
+			var visible = !boxInner || getComputedStyle(boxInner).visibility !== 'hidden';
+			if (visible) {
+				focusPopup();
+				var target = popupFocusTarget();
+				if (target && document.activeElement === target) {
+					return;
+				}
+			}
+			if (tries++ < 40) {
+				popupFocusTimer = setTimeout(attempt, 50);
+			}
 		}
-		function onEnd(e) {
-			if (e.target !== boxInner) {
-				return;
-			}
-			if (e.propertyName === 'visibility') {
-				run();
-			}
-		}
-		function poll() {
-			if (settled || !modalBox.classList.contains('opened')) {
-				return;
-			}
-			if (getComputedStyle(boxInner).visibility === 'visible') {
-				run();
-				return;
-			}
-			popupFocusTimer = setTimeout(poll, 40);
-		}
-		boxInner.addEventListener('transitionend', onEnd);
-		poll();
-		popupFocusTimer = setTimeout(run, 500);
+		attempt();
 	}
 	function closePopupModal() {
 		clearPopupFocusTimer();
@@ -270,14 +275,34 @@ function ip_service_popup() {
 		}
 	});
 	document.addEventListener('keydown', function (e) {
-		if (e.key !== 'Tab' || !modalBox.classList.contains('opened')) {
+		if (!modalBox.classList.contains('opened')) {
+			return;
+		}
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			if (isTypingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) {
+				return;
+			}
+			var scroller = popupScroller();
+			if (!scroller || scroller.scrollHeight <= scroller.clientHeight + 1) {
+				return;
+			}
+			var overflowY = getComputedStyle(scroller).overflowY;
+			if (overflowY !== 'auto' && overflowY !== 'scroll') {
+				return;
+			}
+			e.preventDefault();
+			scroller.scrollTop += e.key === 'ArrowDown' ? 48 : -48;
+			return;
+		}
+		if (e.key !== 'Tab') {
 			return;
 		}
 		var list = popupTabbables();
+		var focusRoot = popupFocusTarget();
 		if (!list.length) {
 			e.preventDefault();
-			if (descWrap) {
-				descWrap.focus({ preventScroll: true });
+			if (focusRoot) {
+				focusRoot.focus({ preventScroll: true });
 			}
 			return;
 		}
@@ -286,7 +311,7 @@ function ip_service_popup() {
 		var active = document.activeElement;
 		var inside = modalBox.contains(active);
 		if (e.shiftKey) {
-			if (!inside || active === first || active === descWrap) {
+			if (!inside || active === first || active === descWrap || active === focusRoot) {
 				e.preventDefault();
 				last.focus();
 			}

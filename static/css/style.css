@@ -1369,7 +1369,8 @@ html::-webkit-scrollbar-button,
 	overflow: hidden;
 }
 
-.ip_modalbox .description_wrap:focus {
+.ip_modalbox .description_wrap:focus,
+.ip_modalbox .descriptions:focus {
 	outline: none;
 	caret-color: transparent;
 }
