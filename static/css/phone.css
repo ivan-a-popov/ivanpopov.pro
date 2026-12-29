@@ -10,7 +10,7 @@
 
 @media (width < 640px) {
 	.ip_all_wrap {
-		--ip-menu-active-scale: 1.8;
+		--ip-menu-active-scale: 1.7;
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 		--ip-col-left: 0%;
 		--ip-col-right: 100%;
