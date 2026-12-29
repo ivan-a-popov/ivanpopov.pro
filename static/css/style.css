@@ -2120,6 +2120,13 @@ html::-webkit-scrollbar-button,
 	.ip_teaser.is-open .ip_fold--narrow {
 		grid-template-rows: 1fr;
 	}
+
+	/* Right titles anchor the hairline with `right`, so the shared
+	   margin-left never opens a gap. Mirror the 30px left-title gap. */
+	.ip_title--right> :is(span, h2):after {
+		margin-left: 0;
+		margin-right: 30px;
+	}
 }
 
 /* Hover-capable pointers. */
