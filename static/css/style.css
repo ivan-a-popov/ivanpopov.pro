@@ -135,8 +135,8 @@ h3 {
 	--ip-col-left: 33%;
 	--ip-col-right: 67%;
 	--ip-layout-max: 1500px;
-	--ip-footer-font-size: clamp(.3rem, 1.45vw, .45rem);
-	--ip-footer-height: calc(var(--ip-footer-font-size) + 10px);
+	--ip-footer-font-size: clamp(.33rem, 1.45vw, .45rem);
+	--ip-footer-height: calc(var(--ip-footer-font-size) + 6px);
 	--ip-menu-font-size: clamp(0.6rem, 9px + 1vw, .85rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
@@ -1874,14 +1874,7 @@ html::-webkit-scrollbar-button,
 	background: #fff;
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-/* Native pointer is replaced with the drawn cursor appears at 1024px. */
-@media (min-width: 768px) {
 
-	.ip_all_wrap[data-magic-cursor="show"],
-	.ip_all_wrap[data-magic-cursor="show"] * {
-		cursor: none !important;
-	}
-}
 @media (min-width: 640px) {
 	.ip_footer {
 		display: grid;
@@ -1889,7 +1882,7 @@ html::-webkit-scrollbar-button,
 		justify-content: stretch;
 	}
 
-	.ip_footer_fit {
+	.ip_footer .copyhuy {
 		width: 100%;
 		min-width: 0;
 		/* Column box, same width as the photo. The line inside reads this
@@ -1897,16 +1890,12 @@ html::-webkit-scrollbar-button,
 		container-type: inline-size;
 		overflow: hidden;
 		font-size: var(--ip-footer-font-size);
-	}
-
-	.ip_footer .copyhuy {
 		justify-content: flex-start;
 		white-space: nowrap;
-
 	}
 
-	.ip_footer .copyhuy__mark {
-		margin-left: 1em;
+	.ip_footer {
+		margin-left: .5em;
 	}
 
 	.ip_header {
@@ -2010,6 +1999,15 @@ html::-webkit-scrollbar-button,
 
 	.ip_modalbox.opened.ip_modalbox--partner .box_inner {
 		transform: translateY(0);
+	}
+}
+
+/* Native pointer is replaced with the drawn cursor appears at 1024px. */
+@media (min-width: 768px) {
+
+	.ip_all_wrap[data-magic-cursor="show"],
+	.ip_all_wrap[data-magic-cursor="show"] * {
+		cursor: none !important;
 	}
 }
 

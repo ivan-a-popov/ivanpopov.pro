@@ -21,14 +21,13 @@
 		width: 100%;
 	}
 	/* Tag sits flush in the viewport corner; same neutral square in both themes. */
-	.ip_header .logo {
+	.ip_header .logo .logo-mark {
 		position: absolute;
 		top: 0;
 		left: 0;
-		width: var(--ip-logo-mark-size);
-		margin: 2px;
+		margin: 0;
 		z-index: 1;
-		color: var(--text-muted);
+		color: var(--text-muted);	
 	}
 
 	/* Mark is out of flow, so a shared end-gap parks the first item on it
