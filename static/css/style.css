@@ -140,8 +140,8 @@ h3 {
 	--ip-col-left: 33%;
 	--ip-col-right: 67%;
 	--ip-layout-max: 1440px;
-	--ip-footer-font-size: clamp(.33rem, 1.45vw, .45rem);
-	--ip-footer-height: calc(var(--ip-footer-font-size) + 6px);
+	--ip-footer-font-size: clamp(.4rem, 5px + .45vw, .45rem);
+	--ip-footer-height: calc(var(--ip-footer-font-size) * 2);
 	--ip-menu-font-size: clamp(0.6rem, 9px + 1vw, .85rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
