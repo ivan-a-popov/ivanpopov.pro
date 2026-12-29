@@ -154,11 +154,13 @@ h3 {
 	top: 0;
 	left: 0;
 	right: 0;
+	display: grid;
+	grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+	column-gap: 0;
 	max-width: var(--ip-layout-max);
 	height: var(--ip-bar-height);
 	background: var(--bg-color);
 	z-index: 10;
-	display: flex;
 	align-items: center;
 	overflow: clip;
 }
@@ -340,10 +342,9 @@ h3 {
 /* Mark from copyhuy.svg filled currentColor in step with footer type/theme. */
 .ip_footer .copyhuy__mark {
 	display: block;
-	width: 1em;
-	height: 1em;
+	/* width: 1em;
+	height: 1em; */
 	margin-inline-end: 0.3em;
-	margin-left: 0.5rem;
 	fill: var(--text-main);
 }
 /* BASE END */
@@ -1876,33 +1877,6 @@ html::-webkit-scrollbar-button,
 }
 
 @media (min-width: 640px) {
-	.ip_footer {
-		display: grid;
-		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		justify-content: stretch;
-	}
-
-	.ip_footer .copyhuy {
-		width: 100%;
-		min-width: 0;
-		/* Column box, same width as the photo. The line inside reads this
-		   width: a container cannot size its own type from cqi. */
-		container-type: inline-size;
-		overflow: hidden;
-		font-size: var(--ip-footer-font-size);
-		justify-content: flex-start;
-		white-space: nowrap;
-	}
-
-	.ip_footer {
-		margin-left: .5em;
-	}
-
-	.ip_header {
-		display: grid;
-		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		column-gap: 0;
-	}
 
 	.ip_header .logo {
 		display: block;
@@ -1940,48 +1914,37 @@ html::-webkit-scrollbar-button,
 		flex-direction: row;
 		align-items: center;
 	}
-
 	.ip_home_photo {
 		display: none;
 	}
-
 	.ip_partners {
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 16px 20px;
 	}
-
 	.ip_partners>li {
 		grid-column: span 2;
 	}
-
 	.ip_partners>li:nth-last-child(2):nth-child(3n + 1) {
 		grid-column: 2 / span 2;
 	}
-
 	.ip_partners>li:last-child:nth-child(3n + 2) {
 		grid-column: 4 / span 2;
 	}
-
 	.ip_partners>li:last-child:nth-child(3n + 1) {
 		grid-column: 3 / span 2;
 	}
-
 	.partner-card {
 		min-height: 96px;
 	}
-
 	.partner-card__lockup {
 		gap: 10px;
 	}
-
 	.partner-card__mark {
 		height: 40px;
 	}
-
 	.partner-card__logo {
 		height: 48px;
 	}
-
 	.partner-card__lockup .partner-card__logo {
 		max-width: calc(100% - 50px);
 	}
@@ -1989,14 +1952,12 @@ html::-webkit-scrollbar-button,
 	.ip_modalbox.ip_modalbox--partner {
 		position: absolute;
 	}
-
 	.ip_modalbox.ip_modalbox--partner .box_inner {
 		left: calc(var(--ip-col-left) + clamp(20px, 2.8vw, 40px));
 		width: min(40rem, calc(var(--ip-col-right) - 2 * clamp(20px, 2.8vw, 40px)));
 		max-width: calc(100% - var(--ip-col-left) - clamp(20px, 2.8vw, 40px));
 		transform: translateY(-20px);
 	}
-
 	.ip_modalbox.opened.ip_modalbox--partner .box_inner {
 		transform: translateY(0);
 	}
@@ -2014,6 +1975,23 @@ html::-webkit-scrollbar-button,
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
 
+	.ip_footer {
+		display: grid;
+		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+		justify-content: stretch;
+	}
+
+	.ip_footer .copyhuy {
+		width: 100%;
+		min-width: 0;
+		/* Column box, same width as the photo. The line inside reads this
+		   width: a container cannot size its own type from cqi. */
+		container-type: inline-size;
+		overflow: hidden;
+		font-size: var(--ip-footer-font-size);
+		justify-content: flex-start;
+		white-space: nowrap;
+	}
 
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
@@ -2105,6 +2083,9 @@ html::-webkit-scrollbar-button,
 		/* Grows with the viewport and stops at the defined max size asset.
 	   Bar follows the mark, otherwise the square is clipped at the top. */
 		--ip-bar-height: max(42px, calc(var(--ip-menu-active-scale) * (var(--ip-menu-font-size)) * 1.9));
+	}
+	.ip_footer {
+		margin-left: 0.2rem;
 	}
 }
 
