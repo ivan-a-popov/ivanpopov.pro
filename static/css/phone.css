@@ -87,6 +87,14 @@
 		width: 100%;
 		display: flex;
 		justify-content: center;
-		margin-left: 0;	
+		margin-left: 0;
+		container-type: normal;
+	}
+
+	.ip_footer .footer_content {
+		width: auto;
+		justify-content: center;
+		white-space: nowrap;
+		font-size: var(--ip-footer-font-size);
 	}
 }

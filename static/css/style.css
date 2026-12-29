@@ -323,12 +323,14 @@ h3 {
 	bottom: 0;
 	left: 0;
 	right: 0;
+	width: 100%;
+	max-width: var(--ip-layout-max);
 	height: var(--ip-footer-height);
 	background: var(--bg-color);
 	z-index: 20;
 	font-size: var(--ip-footer-font-size);
 	display: flex;
-	align-items: normal;
+	align-items: center;
 	justify-content: center;
 }
 
@@ -1893,6 +1895,29 @@ html::-webkit-scrollbar-button,
 
 @media (min-width: 640px) {
 
+	/* Left column exists from here. The footer line fills that column and
+	   the type scales with the column so the INN stays fully visible.
+	   24.7 is the measured line width in em, including the mark. */
+	.ip_all_wrap {
+		--ip-footer-font-size: calc(min(100vw, var(--ip-layout-max)) * 0.33 / 24.7);
+	}
+
+	.ip_footer {
+		display: grid;
+		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
+		justify-content: stretch;
+		align-items: center;
+		container-type: inline-size;
+	}
+
+	.ip_footer .footer_content {
+		width: 100%;
+		min-width: 0;
+		justify-content: flex-start;
+		white-space: nowrap;
+		font-size: calc(100cqi * 0.33 / 24.7);
+	}
+
 	.ip_header .logo {
 		display: block;
 		min-width: 0;
@@ -2000,18 +2025,6 @@ html::-webkit-scrollbar-button,
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
 
-	.ip_footer {
-		display: grid;
-		grid-template-columns: var(--ip-col-left) minmax(0, var(--ip-col-right));
-		margin-left: 0.5rem;
-	}
-
-	.ip_footer .footer_content {
-		display: flex;
-		font-size: var(--ip-footer-font-size);
-		flex: 0 1 var(--ip-col-left);
-		white-space: nowrap;
-	}
 	.ip_section .section_inner {
 		padding: 0 20px 20px;
 	}
