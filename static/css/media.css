@@ -127,9 +127,6 @@
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
 
-  /* .ip_section .section_inner {
-    padding: 0 20px 20px;
-  } */
 
   .ip_home_copy {
     padding: 50px;
@@ -197,7 +194,7 @@
     padding: 0 30px;
   }
 
-  /* Native pointer is replaced with the drawn cursor at 1024px. */
+  /* Native pointer is replaced with the drawn cursor. */
   .ip_all_wrap[data-magic-cursor="show"],
   .ip_all_wrap[data-magic-cursor="show"] * {
     cursor: none !important;
@@ -224,7 +221,7 @@
 
   /* Right titles anchor the hairline with `right`, so the shared
 	   margin-left never opens a gap. Mirror the 30px left-title gap. */
-  .ip_title--right> :is(span, h2):after {
+  .ip_title--right> :after {
     margin-left: 0;
     margin-right: 30px;
   }
@@ -325,7 +322,7 @@
     transition: none;
   }
 
-  .ip_teaser .ip_title> :is(span, h2)::before {
+  .ip_teaser .ip_title> ::before {
     transition: none;
   }
 
