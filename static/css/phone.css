@@ -14,6 +14,7 @@
 		--ip-logo-mark-size: calc(var(--ip-bar-height) * .5);
 		--ip-col-left: 0%;
 		--ip-col-right: 100%;
+		--ip-logo-padding-left: 0;
 	}
 	.ip_header {
 		display: flex;
@@ -24,7 +25,6 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		margin: 0;
 		z-index: 1;
 		color: var(--text-muted);	
 	}

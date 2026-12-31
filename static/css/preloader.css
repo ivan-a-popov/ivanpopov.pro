@@ -1,4 +1,11 @@
 /* PRELOADER */
+:root {
+	--preloader-grow-half-ms: 500;
+	--preloader-blink-ms: 500;
+	--preloader-grow-full-ms: 500;
+	--preloader-peel-ms: 500;
+  }
+ 
 #preloader {
   position: fixed;
   left: 0;
