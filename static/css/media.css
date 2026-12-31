@@ -277,17 +277,6 @@
   .ip_contact_dock__actions a.ip_mail img {
     filter: invert(1);
   }
-
-  /* Mirror light-theme dots: muted fill + contrasting halo instead of bright white. */
-  .ip_swipe_nav ul li .dot {
-    background: rgba(0, 0, 0, 0.55);
-    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.45);
-  }
-
-  .ip_swipe_nav ul li.active .dot {
-    background: #000;
-    box-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
-  }
 }
 
 /* Motion. */

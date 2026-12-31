@@ -70,8 +70,8 @@ function ip_goto(href, opts) {
 	var enter = backward ? enterFwd : enterBack;
 	var exit = backward ? exitFwd : exitBack;
 	var allAnim = [enterFwd, exitFwd, enterBack, exitBack].filter(Boolean).join(' ');
-	// Every element (header link, decorative swipe dot) pointing to this section.
-	var parents = ip_all('.transition_link a[href="' + href + '"], .transition_link li[data-href="' + href + '"]').map(function (el) {
+	// Every header link pointing to this section.
+	var parents = ip_all('.transition_link a[href="' + href + '"]').map(function (el) {
 		return el.closest('li');
 	}).filter(Boolean);
 	if (parents.some(function (li) { return li.classList.contains('active'); })) {
@@ -147,17 +147,16 @@ function ip_init_section_focus() {
 }
 // Shared by swipe + keyboard section navigation.
 var IP_NAV_LINKS_HEADER = '.ip_header .menu .transition_link a';
-var IP_NAV_LINKS_SWIPE = '.ip_swipe_nav .transition_link li';
 function ip_nav_section_order(linkSelector) {
 	return ip_all(linkSelector).map(function (el) {
-		return el.getAttribute('href') || el.getAttribute('data-href');
+		return el.getAttribute('href');
 	});
 }
 function ip_current_section_href(opts) {
 	opts = opts || {};
 	var active = ip_one(opts.activeLink || '.transition_link li.active a');
 	if (active) {
-		return active.getAttribute('href') || active.getAttribute('data-href');
+		return active.getAttribute('href');
 	}
 	var visible = ip_all('.ip_section.active').filter(function (s) {
 		return !s.classList.contains('hidden');
@@ -206,34 +205,6 @@ function ip_mark_touch_device() {
 		wrap.classList.add('has-touch');
 	}
 }
-// Build the bottom dots indicator (mobile only, hidden by CSS on desktop)
-function ip_build_swipe_nav() {
-	if (ip_one('.ip_swipe_nav')) {
-		return;
-	}
-	var links = ip_all('.ip_header .menu .transition_link a');
-	if (!links.length) {
-		return;
-	}
-	var hasActiveSection = !!ip_one('.ip_section.active');
-	var dots = '';
-	links.forEach(function (a, i) {
-		var href = a.getAttribute('href');
-		var targetEl = href ? ip_section_from_href(href) : null;
-		var active = (targetEl && targetEl.classList.contains('active')) || (i === 0 && !hasActiveSection);
-		// Dots are decorative position indicators, not touch targets: no anchor.
-		dots += '<li class="' + (active ? 'active' : '') + '" data-href="' + href + '"><span class="dot"></span></li>';
-	});
-	var html = '<div class="ip_swipe_nav" aria-hidden="true">'
-		+ '<ul class="transition_link">' + dots + '</ul>'
-		+ '</div>'
-	// Park the dots in the content column so they stay centered on its
-	// bottom edge: full width on phones, the right column from 640px.
-	var host = ip_one('.ip_mainpart .main_content') || ip_one('.ip_all_wrap');
-	if (host) {
-		host.insertAdjacentHTML('beforeend', html);
-	}
-}
 function ip_swipe_navigation() {
 	var mainpart = ip_one('.ip_mainpart');
 	var wrap = ip_one('.ip_all_wrap');
@@ -242,7 +213,7 @@ function ip_swipe_navigation() {
 	}
 	var startX = 0, startY = 0, startTime = 0, tracking = false;
 	var swipeHrefOpts = {
-		activeLink: '.ip_swipe_nav .transition_link li.active',
+		activeLink: '.ip_header .menu .transition_link li.active a',
 		fallbackAnimated: true
 	};
 	mainpart.addEventListener('touchstart', function (e) {
@@ -272,7 +243,7 @@ function ip_swipe_navigation() {
 		if (Date.now() - startTime > 900) { return; }
 		if (Math.abs(dx) < 60) { return; }
 		if (Math.abs(dx) < Math.abs(dy) * 1.4) { return; }
-		ip_navigate_section(dx < 0 ? 1 : -1, IP_NAV_LINKS_SWIPE, swipeHrefOpts);
+		ip_navigate_section(dx < 0 ? 1 : -1, IP_NAV_LINKS_HEADER, swipeHrefOpts);
 	}, { passive: true });
 }
 
