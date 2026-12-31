@@ -474,6 +474,7 @@ def _stamp(html: str) -> str:
 # Order is cascade order: phone.css must follow style.css.
 _INLINE_CSS = (
     Path("static/css/style.css"),
+    Path("static/css/media.css"),
     Path("static/css/preloader.css"),
     Path("static/css/dock.css"),
     Path("static/css/phone.css"),

@@ -94,6 +94,5 @@
 		width: auto;
 		justify-content: center;
 		white-space: nowrap;
-		font-size: var(--ip-footer-font-size);
 	}
 }
