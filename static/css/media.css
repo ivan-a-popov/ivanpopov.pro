@@ -119,27 +119,22 @@
 
 /* Native pointer is replaced with the drawn cursor appears at 1024px. */
 @media (min-width: 768px) {
-
-  .ip_all_wrap[data-magic-cursor="show"],
-  .ip_all_wrap[data-magic-cursor="show"] * {
-    cursor: none !important;
+  .ip_headline {
+    font-size: 1.375rem;
   }
 }
 
 /* Desktop enhancements from 1024px. */
 @media (min-width: 1024px) {
 
-  .ip_section .section_inner {
+  /* .ip_section .section_inner {
     padding: 0 20px 20px;
-  }
+  } */
 
   .ip_home_copy {
     padding: 50px;
   }
 
-  .ip_headline {
-    font-size: 1.375rem;
-  }
 
   .ip_headline_tagline {
     font-size: 1.25rem;
