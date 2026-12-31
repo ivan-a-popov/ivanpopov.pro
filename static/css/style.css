@@ -91,8 +91,7 @@
 		/* darkreader #777 */
 	}
 }
-
-/* THEME TOKENS END */
+/* /THEME TOKENS END */
 
 /* BASE */
 /* Layout shell – wrapper variables, fixed header and footer */
@@ -125,10 +124,8 @@ h3 {
 	box-sizing: border-box;
 	position: relative;
 	width: 100%;
-	/* 100vh includes mobile browser chrome; 100dvh tracks the visible viewport. */
-	min-height: 100vh;
+	/* 100dvh tracks the visible viewport. */
 	min-height: 100dvh;
-	height: 100vh;
 	height: 100dvh;
 	max-width: var(--ip-layout-max);
 	font-weight: 550;
@@ -140,16 +137,16 @@ h3 {
 	--ip-col-left: 33%;
 	--ip-col-right: 67%;
 	--ip-layout-max: 1440px;
-	--ip-footer-font-size: clamp(.4rem, 5px + .45vw, .45rem);
-	--ip-footer-height: calc(var(--ip-footer-font-size) * 2);
 	--ip-menu-font-size: clamp(0.5rem, 9px + 1vw, .75rem);
 	--ip-menu-active-scale: 1.9;
 	--ip-menu-hover-scale: 1.3;
 	--ip-bar-height: calc(var(--ip-menu-active-scale) * var(--ip-menu-font-size) * 2);
 	--ip-logo-font-size: calc(var(--ip-menu-font-size) * 1.8);
 	--ip-logo-mark-size: calc(var(--ip-logo-font-size) * 1.25);
-	--ip-logo-padding-left: clamp(1px, 0.2em, .5em);
+	--ip-logo-padding-left: clamp(1px, 0.5em, 1em);
 	--ip-logo-text-gap: clamp(0.1em, 0.1em + 0.8vw, 0.36em);
+	--ip-footer-font-size: clamp(.4rem, 5px + .45vw, .45rem);
+	--ip-footer-height: calc(var(--ip-footer-font-size) * 2);
 }
 
 .ip_all_wrap * {
@@ -203,7 +200,6 @@ h3 {
 	height: var(--ip-logo-mark-size);
 }
 
-/* Phones: IP. tag in the bar; wordmark stays in the a11y tree. */
 .ip_header .logo-name {
 	position: absolute;
 	margin: 0;
@@ -215,8 +211,6 @@ h3 {
 	line-height: var(--ip-bar-height);
 }
 
-/* Each link reserves the caption line under the word. Centering that box
-   lifts the idle word; the scale origin is the seam between the two lines. */
 .ip_header .menu {
 	position: relative;
 	flex: 1 1 auto;
@@ -225,6 +219,7 @@ h3 {
 	display: contents;
 }
 
+/* Each link reserves the caption line under the word; the scale origin is the seam between the two lines. */
 .ip_header .menu ul {
 	margin: 0;
 	padding: 0 calc(var(--ip-menu-font-size) * var(--ip-menu-active-scale) * 1.5);
@@ -251,13 +246,11 @@ h3 {
 .ip_header .menu ul li a {
 	/* The invisible sub slot is part of the box, so flex centering parks the
 	   idle word a little above the bar midline. Scale origin is the seam:
-	   the initial word grows up, the caption grows down. --ip-menu-rise then lifts
-	   that seam, so the line itself shifts up instead of only stretching. */
+	   the initial word grows up, the caption grows down. */
 	padding-bottom: var(--ip-menu-font-size);
 	text-decoration: none;
 	text-transform: uppercase;
 	line-height: 1;
-	/* Idle sits between body mute and the wordmark so it still reads on phones. */
 	color: color-mix(in srgb, var(--logo-color) 78%, var(--text-sub));
 	font-size: var(--ip-menu-font-size);
 	font-weight: 650;
@@ -338,7 +331,7 @@ h3 {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: var(--text-main);
+	color: var(--text-sub);
 }
 
 .ip_footer .footer_content a {
@@ -349,10 +342,10 @@ h3 {
 /* Mark from copyhuy.svg filled currentColor in step with footer type/theme. */
 .ip_footer .copyhuy__mark {
 	margin-inline-end: 0.3em;
-	fill: var(--text-main);
+	margin-left: var(--ip-logo-padding-left);
+	fill: var(--text-sub);
 }
-
-/* BASE END */
+/* /BASE END */
 
 /*	MAGIC CURSOR (from 756px width) */
 .mouse-cursor {
@@ -1332,7 +1325,7 @@ html::-webkit-scrollbar-button,
 	height: fit-content;
 	max-height: 100%;
 	left: 50%;
-	transform: translateX(-50%) translateY(-20px);
+	transform: translateX(-50%) translateY(-10px);
 	background-color: var(--bg-color);
 	z-index: 1;
 	opacity: 0;
@@ -1909,11 +1902,12 @@ html::-webkit-scrollbar-button,
 	}
 
 	.ip_footer .footer_content {
-		width: 100%;
-		min-width: 0;
+		width: auto; 
+		min-width: var(--ip-col-left);
 		justify-content: flex-start;
 		white-space: nowrap;
 		font-size: var(--ip-footer-font-size);
+		padding-left: var(--ip-logo-padding-left);
 	}
 
 	.ip_header .logo {
